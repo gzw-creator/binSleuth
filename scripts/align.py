@@ -93,7 +93,7 @@ def align_functions(strip_data, unstrip_data):
     
     print(f"[✓] Matched: {matched_count} functions")
     print(f"[!] Unmatched: {unmatched_count} functions")
-    
+     
     return aligned_results
 
 
