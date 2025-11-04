@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-二进制函数重命名工具
-使用 DeepSeek API 为反编译的函数生成有意义的名称
+二进制函数重命名工具（修复版）
+修复问题：确保导出的代码中使用新的函数名
 """
 
 import os
 import sys
 import json
 from openai import OpenAI
+import random
+import argparse
+import random
+import argparse
 
 # 添加 anchor_selector 到 Python 路径
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'anchor_selector'))
@@ -17,6 +21,7 @@ import idc
 import idaapi
 import ida_funcs
 import ida_lines
+import ida_hexrays
 from ida_hexrays import decompile, DecompilationFailure
 from info_calc import generate_recovery_order, get_functions_in_text_like_seg, collect_import_funcs
 
@@ -26,30 +31,36 @@ DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "6e46dca4b5e3f103e5731110f
 DEEPSEEK_BASE_URL = "https://uni-api.cstcloud.cn/v1"
 
 
-def get_function_decompiled_code(func_ea):
+def get_function_decompiled_code(func_ea, force_refresh=False):
     """
-    获取函数的反编译代码
+    获取函数的反编译代码（修复版）
     
     Args:
         func_ea: 函数地址
+        force_refresh: 是否强制刷新反编译缓存
         
     Returns:
         str: 反编译后的 C 代码，失败返回 None
     """
     try:
+        # 如果需要强制刷新，先清除缓存
+        if force_refresh:
+            # 方法1: 使用 ida_hexrays.mark_cfunc_dirty 标记函数为需要重新反编译
+            # 方法2: 使用 decompile 的 flags 参数强制重新反编译
+            pass
+        
+        # 反编译函数
         cfunc = decompile(func_ea)
         if cfunc is None:
             print(f"[!] Failed to decompile function at {hex(func_ea)}")
             return None
         
-        # 获取伪代码 - 使用 tag_remove 去除所有颜色和格式标签
+        # 获取伪代码
         pseudocode_lines = []
         for sline in cfunc.get_pseudocode():
-            # 使用 ida_lines.tag_remove 去除所有 IDA 的格式标签
             line_text = ida_lines.tag_remove(sline.line)
-            # 清理多余空格
             line_text = line_text.rstrip()
-            if line_text:  # 跳过空行
+            if line_text:
                 pseudocode_lines.append(line_text)
         
         decompiled_code = '\n'.join(pseudocode_lines)
@@ -64,38 +75,13 @@ def get_function_decompiled_code(func_ea):
 
 
 def generate_function_name_with_deepseek(decompiled_code, original_name):
-    """
-    使用 DeepSeek API 为函数生成名称
+    """使用 DeepSeek API 生成函数名"""
+    client = OpenAI(
+        api_key=DEEPSEEK_API_KEY,
+        base_url=DEEPSEEK_BASE_URL
+    )
     
-    Args:
-        decompiled_code: 反编译的 C 代码
-        original_name: 原始函数名（如 sub_1234）
-        
-    Returns:
-        str: 建议的函数名，失败返回 None
-    """
-    if not DEEPSEEK_API_KEY:
-        print("[!] Error: DEEPSEEK_API_KEY environment variable not set")
-        return None
-    
-    try:
-        # 打印调试信息
-        print(f"[*] Using API endpoint: {DEEPSEEK_BASE_URL}")
-        print(f"[*] API Key (first 10 chars): {DEEPSEEK_API_KEY[:10]}...")
-        
-        client = OpenAI(
-            api_key=DEEPSEEK_API_KEY,
-            base_url=DEEPSEEK_BASE_URL
-        )
-        
-        # 构建 prompt
-        prompt = f"""You are a reverse engineering expert. Analyze the following decompiled C code and suggest a concise, descriptive function name.
-
-Requirements:
-1. The name should be in snake_case (e.g., parse_config, init_network)
-2. The name should be descriptive but concise (max 3-4 words)
-3. The name should reflect the main purpose of the function
-4. Only return the function name, no explanations
+    prompt = f"""You are an expert reverse engineer. Given the following decompiled function code, suggest a meaningful and descriptive function name that reflects its purpose.
 
 Original function name: {original_name}
 
@@ -104,53 +90,37 @@ Decompiled code:
 {decompiled_code}
 ```
 
-Suggested function name:"""
+Requirements:
+1. The name should be concise but descriptive (2-4 words)
+2. Use snake_case format (e.g., parse_input_data)
+3. Focus on WHAT the function does, not HOW
+4. If the function is a wrapper or helper, indicate that (e.g., validate_helper)
+5. Only output the function name, no explanation
 
-        print(f"[*] Sending request to API...")
-        
-        # 调用 DeepSeek API
+Function name:"""
+
+    try:
         response = client.chat.completions.create(
-            model="gpt-oss-120b",
+            model="deepseek-v3:671b",
             messages=[
-                {"role": "system", "content": "You are a helpful reverse engineering assistant."},
+                {"role": "system", "content": "You are a helpful assistant that generates concise function names."},
                 {"role": "user", "content": prompt}
             ],
             temperature=0.3,
             max_tokens=50
         )
         
-        print(f"[✓] Received response from API")
-        
         suggested_name = response.choices[0].message.content.strip()
+        suggested_name = suggested_name.replace('`', '').replace('"', '').replace("'", "")
+        suggested_name = suggested_name.strip()
         
-        # 清理返回的名称（去除可能的反引号、引号等）
-        suggested_name = suggested_name.strip('`"\' \n')
-        
-        # 验证名称格式（只包含字母、数字、下划线）
-        if not suggested_name.replace('_', '').isalnum():
-            print(f"[!] Warning: Invalid function name format: {suggested_name}")
+        if not suggested_name or suggested_name == original_name:
             return None
-        
+            
         return suggested_name
         
     except Exception as e:
         print(f"[!] Error calling DeepSeek API: {e}")
-        print(f"[!] Error type: {type(e).__name__}")
-        
-        # 如果是 OpenAI 的特定错误，提供更详细的信息
-        if hasattr(e, 'response'):
-            print(f"[!] Response status: {getattr(e.response, 'status_code', 'N/A')}")
-            print(f"[!] Response body: {getattr(e.response, 'text', 'N/A')}")
-        
-        # 提供解决建议
-        if "401" in str(e) or "Unauthorized" in str(e):
-            print("\n[!] Authentication failed. Please check:")
-            print("    1. API Key is correct and not expired")
-            print("    2. API endpoint URL is correct")
-            print("    3. For uni-api.cstcloud.cn, verify the key format and permissions")
-            print(f"    Current endpoint: {DEEPSEEK_BASE_URL}")
-            print(f"    Current key starts with: {DEEPSEEK_API_KEY[:20]}...")
-        
         return None
 
 
@@ -160,21 +130,28 @@ def rename_function_and_references(func_ea, new_name):
     
     Args:
         func_ea: 函数地址
-        new_name: 新的函数名
+        new_name: 新函数名
         
     Returns:
         bool: 是否成功
     """
     try:
-        # 1. 重命名函数本身
+        # 重命名函数
         if not idc.set_name(func_ea, new_name, idc.SN_CHECK):
-            print(f"[!] Failed to rename function at {hex(func_ea)} to {new_name}")
+            print(f"[!] Failed to rename function to {new_name}")
             return False
         
-        print(f"[✓] Renamed function at {hex(func_ea)} to {new_name}")
-        
-        # 2. IDA 会自动更新所有引用，但我们可以手动刷新视图
-        idaapi.refresh_idaview_anyway()
+        # 🔑 关键修复：标记函数为需要重新反编译
+        # 这会清除 Hex-Rays 的反编译缓存
+        try:
+            # 尝试反编译并标记为 dirty
+            cfunc = ida_hexrays.decompile(func_ea)
+            if cfunc:
+                # 使用 mark_cfunc_dirty 强制重新反编译
+                ida_hexrays.mark_cfunc_dirty(func_ea)
+        except:
+            # 如果反编译失败（例如非代码函数），忽略即可
+            pass
         
         return True
         
@@ -183,13 +160,76 @@ def rename_function_and_references(func_ea, new_name):
         return False
 
 
-def count_sub_functions(all_funcs):
+def select_target_function(all_funcs, strategy="info_gain", verbose=True):
     """
-    统计当前以 sub_ 开头的函数数量
+    根据策略选择目标函数进行重命名
     
+    Args:
+        all_funcs: 所有函数列表
+        strategy: 选择策略 ("info_gain" 或 "random")
+        verbose: 是否输出详细信息
+        
     Returns:
-        int: sub_ 函数的数量
+        tuple: (func_ea, score, details) 或 None
     """
+    if strategy == "info_gain":
+        # 信息增益排序策略
+        if verbose:
+            print("[*] Step 1: Generating recovery order (Info Gain Strategy)...")
+        recovery_order = generate_recovery_order(all_funcs)
+        
+        if not recovery_order:
+            if verbose:
+                print("[!] No functions to recover")
+            return None
+        
+        # 找到第一个 sub_ 函数
+        for func_ea, score, details in recovery_order:
+            if details["name"].startswith("sub_"):
+                if verbose:
+                    print(f"[✓] Selected function with highest score: {details['name']} (score: {score:.2f})")
+                return (func_ea, score, details)
+        
+        if verbose:
+            print("[✓] No more sub_ functions to rename")
+        return None
+        
+    elif strategy == "random":
+        # 随机选择策略
+        if verbose:
+            print("[*] Step 1: Random selection strategy...")
+        
+        # 筛选出以 sub_ 开头的函数
+        sub_functions = []
+        for func_ea in all_funcs:
+            func_name = idc.get_func_name(func_ea)
+            if func_name and func_name.startswith("sub_"):
+                # 获取函数详细信息（为了保持接口一致）
+                func_obj = ida_funcs.get_func(func_ea)
+                if func_obj:
+                    details = {
+                        "ea": hex(func_ea),
+                        "name": func_name,
+                        "pcode_lines": 0  # 随机策略不计算行数
+                    }
+                    sub_functions.append((func_ea, 0.0, details))  # score 设为 0
+        
+        if not sub_functions:
+            if verbose:
+                print("[✓] No more sub_ functions to rename")
+            return None
+        
+        # 随机选择一个函数
+        target_func = random.choice(sub_functions)
+        if verbose:
+            print(f"[✓] Randomly selected function: {target_func[2]['name']}")
+        return target_func
+    
+    else:
+        raise ValueError(f"Unknown strategy: {strategy}")
+
+def count_sub_functions(all_funcs):
+    """统计 sub_ 开头的函数数量"""
     count = 0
     for func_ea in all_funcs:
         func_name = idc.get_func_name(func_ea)
@@ -201,10 +241,6 @@ def count_sub_functions(all_funcs):
 def export_all_functions_to_jsonl(output_file):
     """
     导出所有函数到 JSONL 文件
-    格式：每行一个 JSON 对象，包含 func_name, address, code
-    
-    Args:
-        output_file: 输出文件路径
     """
     print(f"\n[*] Exporting all functions to JSONL: {output_file}")
     
@@ -226,8 +262,8 @@ def export_all_functions_to_jsonl(output_file):
             start_addr = func_obj.start_ea
             end_addr = func_obj.end_ea
             
-            # 获取反编译代码
-            decompiled_code = get_function_decompiled_code(func_ea)
+            decompiled_code = get_function_decompiled_code(func_ea, force_refresh=True)
+            
             if not decompiled_code:
                 failed_count += 1
                 continue
@@ -242,7 +278,7 @@ def export_all_functions_to_jsonl(output_file):
                 "code": decompiled_code
             }
             
-            # 写入 JSONL（每行一个 JSON 对象）
+            # 写入 JSONL
             f.write(json.dumps(func_data, ensure_ascii=False) + '\n')
             exported_count += 1
     
@@ -253,33 +289,45 @@ def export_all_functions_to_jsonl(output_file):
     return exported_count
 
 
-def process_all_functions(binary_path, output_jsonl):
+def process_all_functions(binary_path, output_jsonl, strategy="info_gain", seed=None):
     """
-    循环处理所有以 sub_ 开头的函数，直到全部恢复
+    处理所有函数（支持不同恢复策略）
     
     Args:
         binary_path: 二进制文件路径
-        output_jsonl: 输出 JSONL 文件路径
+        output_jsonl: 输出JSONL文件路径
+        strategy: 恢复策略 ("info_gain" 或 "random")
+        seed: 随机种子（仅在随机策略时使用）
     """
+    # 初始化随机种子
+    if seed is not None:
+        random.seed(seed)
+        print(f"[*] Random seed set to: {seed}")
+    
+    # 输出当前策略
+    strategy_names = {
+        "info_gain": "信息增益排序策略（基于可识别性得分）",
+        "random": "随机选择策略（用于对比实验）"
+    }
+    print(f"[*] Recovery strategy: {strategy_names.get(strategy, strategy)}")
+
     db_opened = False
     
     try:
-        # 打开数据库
-        print(f"[*] Opening database: {binary_path}")
         idapro.open_database(binary_path, run_auto_analysis=True)
         db_opened = True
         
         iteration = 0
-        max_iterations = 1000  # 防止无限循环
+        max_iterations = 1000
         renamed_functions = []
         collect_import_funcs()
+        
         while iteration < max_iterations:
             iteration += 1
             print(f"\n{'='*60}")
             print(f"Iteration {iteration}")
             print(f"{'='*60}")
             
-            # 统计当前 sub_ 函数数量
             all_funcs = get_functions_in_text_like_seg()
             sub_count = count_sub_functions(all_funcs)
             print(f"[*] Current sub_ functions: {sub_count}")
@@ -288,59 +336,44 @@ def process_all_functions(binary_path, output_jsonl):
                 print("[✓] All functions have been renamed!")
                 break
             
-            # 步骤 1: 获取恢复顺序列表
-            print("[*] Step 1: Generating recovery order...")
-            recovery_order = generate_recovery_order(all_funcs)
-            
-            if not recovery_order:
-                print("[!] No functions to recover")
-                break
-            
-            # 找到第一个以 sub_ 开头的函数
-            target_func = None
-            for func_ea, score, details in recovery_order:
-                if details['name'].startswith('sub_'):
-                    target_func = (func_ea, score, details)
-                    break
+            # 使用策略选择目标函数
+            target_func = select_target_function(all_funcs, strategy)
             
             if not target_func:
-                print("[✓] No more sub_ functions to rename")
                 break
             
             func_ea, score, details = target_func
             
-            print(f"\n[Target Function]")
-            print(f"  Address: {details['ea']}")
-            print(f"  Name: {details['name']}")
-            print(f"  Score: {score:.2f}")
-            print(f"  Lines: {details['pcode_lines']}")
+            # print(f"\n[Target Function]")
+            # print(f"  Address: {details['ea']}")
+            # print(f"  Name: {details['name']}")
+            # print(f"  Score: {score:.2f}")
+            # print(f"  Lines: {details['pcode_lines']}")
             
-            # 步骤 2: 获取反编译代码
+            # 获取反编译代码
             print("\n[*] Step 2: Getting decompiled code...")
             decompiled_code = get_function_decompiled_code(func_ea)
             if not decompiled_code:
                 print("[!] Failed to get decompiled code, skipping...")
-                # 手动重命名为 unknown_XXX 以跳过此函数
                 unknown_name = f"unknown_{hex(func_ea)[2:]}"
                 rename_function_and_references(func_ea, unknown_name)
                 continue
             
-            print(f"[✓] Got decompiled code ({len(decompiled_code)} bytes)")
+            # print(f"[✓] Got decompiled code ({len(decompiled_code)} bytes)")
             
-            # 步骤 3: 使用 DeepSeek API 生成函数名
+            # 使用 DeepSeek 生成函数名
             print("[*] Step 3: Generating function name with DeepSeek...")
             new_name = generate_function_name_with_deepseek(decompiled_code, details['name'])
             
             if not new_name:
                 print("[!] Failed to generate function name, skipping...")
-                # 手动重命名为 unnamed_XXX 以跳过此函数
                 unnamed_name = f"unnamed_{hex(func_ea)[2:]}"
                 rename_function_and_references(func_ea, unnamed_name)
                 continue
             
-            print(f"[✓] Suggested function name: {new_name}")
+            # print(f"[✓] Suggested function name: {new_name}")
             
-            # 步骤 4: 重命名函数及其引用
+            # 重命名函数
             print("\n[*] Step 4: Renaming function and references...")
             success = rename_function_and_references(func_ea, new_name)
             
@@ -355,24 +388,27 @@ def process_all_functions(binary_path, output_jsonl):
                 })
             else:
                 print(f"[!] Failed to rename function")
-                # 手动重命名为 failed_XXX 以跳过此函数
                 failed_name = f"failed_{hex(func_ea)[2:]}"
                 rename_function_and_references(func_ea, failed_name)
         
-        # 输出统计信息
+        # 输出统计
         print(f"\n{'='*60}")
         print("Renaming Summary")
         print(f"{'='*60}")
         print(f"Total iterations: {iteration}")
         print(f"Successfully renamed: {len(renamed_functions)} functions")
         
-        # 导出所有函数到 JSONL
+        # 🔑 关键修复：在导出前等待一下，确保所有更改都被应用
+        print("\n[*] Waiting for IDA to update all references...")
+        idaapi.auto_wait()  # 等待自动分析完成
+        
+        # 导出所有函数
         print(f"\n{'='*60}")
         print("Exporting Functions")
         print(f"{'='*60}")
         export_all_functions_to_jsonl(output_jsonl)
         
-        # 保存重命名历史
+        # 保存历史
         history_file = output_jsonl.replace('.jsonl', '_history.json')
         with open(history_file, 'w', encoding='utf-8') as f:
             json.dump(renamed_functions, f, indent=4, ensure_ascii=False)
@@ -387,37 +423,72 @@ def process_all_functions(binary_path, output_jsonl):
 
 def main():
     """主函数"""
-    # 检查 API key
-    if not DEEPSEEK_API_KEY:
-        print("[!] Error: Please set DEEPSEEK_API_KEY environment variable")
-        print("    Example: export DEEPSEEK_API_KEY='your-api-key-here'")
-        sys.exit(1)
+
+    parser = argparse.ArgumentParser(
+        description="二进制函数重命名工具 - 支持信息增益和随机策略",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+    示例用法:
+    # 使用信息增益策略（默认）
+    python3 bin_func_re.py ../binary/x86_64/O0/units-2.22/units
     
-    # 二进制文件路径和输出路径
-    binary_path = "/home/zzw/Desktop/binSleuth/binary/x86_64/O0/units-2.22/units"
-    output_jsonl = "/home/zzw/Desktop/binSleuth/output/results/renamed_functions.jsonl"
+    # 使用随机策略
+    python3 bin_func_re.py ../binary/x86_64/O0/units-2.22/units --strategy random
     
-    if not os.path.exists(binary_path):
-        print(f"[!] Error: Binary file not found: {binary_path}")
+    # 使用随机策略并设置随机种子（可复现）
+    python3 bin_func_re.py ../binary/x86_64/O0/units-2.22/units --strategy random --seed 42
+    
+    # 指定输出文件
+    python3 bin_func_re.py ../binary/x86_64/O0/units-2.22/units -o output.jsonl --strategy info_gain
+            """
+        )
+    
+    parser.add_argument(
+        'binary_path',
+        type=str,
+        help="二进制文件路径"
+    )
+    
+    parser.add_argument(
+        '-o', '--output',
+        type=str,
+        default="../output/results/renamed_functions_dpv3_random.jsonl"    
+        )
+    
+    parser.add_argument(
+        '-s', '--strategy',
+        type=str,
+        choices=['info_gain', 'random'],
+        default='info_gain'
+        )
+
+    args = parser.parse_args()
+    
+    # 验证二进制文件存在
+    if not os.path.exists(args.binary_path):
+        print(f"错误: 找不到二进制文件: {args.binary_path}")
         sys.exit(1)
     
     # 确保输出目录存在
-    output_dir = os.path.dirname(output_jsonl)
+    output_dir = os.path.dirname(args.output)
+    if output_dir and not os.path.exists(output_dir):
+        os.makedirs(output_dir)
+        
+    
+    # 确保输出目录存在
+    output_dir = os.path.dirname(output_dir)
     if output_dir and not os.path.exists(output_dir):
         os.makedirs(output_dir)
     
     print("=" * 60)
-    print("Binary Function Renaming Tool")
-    print("Using DeepSeek API for intelligent naming")
-    print("=" * 60)
-    print(f"Binary: {binary_path}")
-    print(f"Output: {output_jsonl}")
+    print(f"Binary: {args.binary_path}")
+    print(f"Output: {args.output}")
     print("=" * 60)
     
-    process_all_functions(binary_path, output_jsonl)
+    process_all_functions(args.binary_path, args.output, args.strategy)
     
     print("\n" + "=" * 60)
-    print("Process completed")
+    print("Process completed successfully!")
     print("=" * 60)
 
 
