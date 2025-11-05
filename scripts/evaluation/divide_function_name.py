@@ -6,6 +6,7 @@ from nltk.stem.wordnet import WordNetLemmatizer
 from nltk.corpus import wordnet
 import nltk
 from typing import Dict, List, Tuple
+from pathlib import Path
 
 
 nltk.download('averaged_perceptron_tagger_eng', quiet=True)
@@ -196,38 +197,349 @@ def load_predictions(filepath: str) -> Dict[str, str]:
     print(f"[✓] 成功加载 {len(predictions)} 个预测函数")
     return predictions
 
-def main(args):
+def extract_relative_path_and_filename(gt_path, pred_path):
+    """
+    从 ground-truth 路径和预测路径中提取相对路径和文件名信息
     
-    """主函数"""
-    print("="*80)
-    print("函数名恢复性能评估")
-    print("="*80)
+    Args:
+        gt_path: ground-truth 文件路径
+        pred_path: 预测结果文件路径
+        
+    Returns:
+        tuple: (relative_path, output_filename)
+        例如: ("x86_64/O0/units-2.22", "re_units_info_gain_deepseek-v3.txt")
+    """
+    # 从 gt_path 提取相对路径
+    # 例如: output/aligned/x86_64/O0/units-2.22/units.json
+    # 提取: x86_64/O0/units-2.22
+    gt_parts = Path(gt_path).parts
     
-    gt_path = "/home/zzw/Desktop/binSleuth/output/aligned/x86_64/O0/units-2.22/units.json"
-    pred_path = "/home/zzw/Desktop/binSleuth/output/results/renamed_functions_dpv3_random.jsonl"
+    # 找到 'aligned' 后的路径部分
+    try:
+        aligned_idx = gt_parts.index('aligned')
+        # 获取 aligned 之后到文件名之前的路径
+        relative_parts = gt_parts[aligned_idx + 1:-1]  # 去掉最后的文件名
+        relative_path = os.path.join(*relative_parts)
+    except (ValueError, IndexError):
+        # 如果找不到 'aligned'，使用父目录名
+        relative_path = Path(gt_path).parent.name
     
+    # 从 pred_path 提取文件名信息
+    # 例如: /path/to/units_info_gain_deepseek-v3.jsonl
+    # 提取策略和模型信息
+    pred_filename = Path(pred_path).stem  # units_info_gain_deepseek-v3
+    
+    # 移除 .jsonl 扩展名，提取基础名和策略信息
+    # 假设格式为: {basename}_{strategy}_{model}
+    parts = pred_filename.split('_')
+    
+    if len(parts) >= 3:
+        # 例如: ['units', 'info', 'gain', 'deepseek-v3']
+        # 构造输出文件名: re_units_info_gain_deepseek-v3.txt
+        output_filename = f"re_{pred_filename}.txt"
+    else:
+        # 如果格式不匹配，使用默认命名
+        output_filename = f"re_{pred_filename}.txt"
+    
+    return relative_path, output_filename
+
+
+def create_output_path(output_root, relative_path, filename):
+    """
+    创建输出目录并返回完整的输出文件路径
+    
+    Args:
+        output_root: 输出根目录
+        relative_path: 相对路径 (如 "x86_64/O0/units-2.22")
+        filename: 输出文件名 (如 "re_units_info_gain_deepseek-v3.txt")
+        
+    Returns:
+        str: 完整的输出文件路径
+    """
+    # 创建完整的输出目录
+    output_dir = os.path.join(output_root, relative_path)
+    os.makedirs(output_dir, exist_ok=True)
+    
+    # 构建完整的输出文件路径
+    output_file = os.path.join(output_dir, filename)
+    
+    return output_file
+
+
+def find_json_files(root_dir):
+    """
+    递归查找目录下的所有 JSON 文件
+    
+    Args:
+        root_dir: 根目录路径
+        
+    Returns:
+        list: JSON 文件路径列表，包含相对路径信息
+    """
+    json_files = []
+    
+    for root, dirs, files in os.walk(root_dir):
+        for file in files:
+            if file.endswith('.json'):
+                file_path = os.path.join(root, file)
+                # 获取相对于根目录的路径
+                rel_path = os.path.relpath(file_path, root_dir)
+                json_files.append((file_path, rel_path))
+    
+    return json_files
+
+
+def find_jsonl_files(root_dir):
+    """
+    递归查找目录下的所有 JSONL 文件（排除 .json 文件）
+    
+    Args:
+        root_dir: 根目录路径
+        
+    Returns:
+        list: JSONL 文件路径列表，包含相对路径信息
+    """
+    jsonl_files = []
+    
+    for root, dirs, files in os.walk(root_dir):
+        for file in files:
+            # 只匹配 .jsonl 结尾的文件，排除 .json
+            if file.endswith('.jsonl') and not file.endswith('.json'):
+                file_path = os.path.join(root, file)
+                # 获取相对于根目录的路径
+                rel_path = os.path.relpath(file_path, root_dir)
+                jsonl_files.append((file_path, rel_path))
+    
+    return jsonl_files
+
+
+def match_files(gt_files, pred_files):
+    """
+    匹配 ground-truth 和预测文件
+    
+    匹配规则：
+    - GT 文件: aligned/x86_64/O0/units-2.22/units.json
+    - Pred 文件: results/x86_64/O0/units-2.22/units_info_gain_deepseek-v3.jsonl
+    - 匹配条件: 相对路径的目录部分相同（x86_64/O0/units-2.22）
+    
+    Args:
+        gt_files: ground-truth 文件列表 [(path, rel_path), ...]
+        pred_files: 预测文件列表 [(path, rel_path), ...]
+        
+    Returns:
+        list: 匹配的文件对 [(gt_path, pred_path, relative_dir), ...]
+    """
+    matches = []
+    
+    for gt_path, gt_rel in gt_files:
+        # 提取 GT 文件的目录部分
+        # 例如: aligned/x86_64/O0/units-2.22/units.json -> x86_64/O0/units-2.22
+        gt_parts = Path(gt_rel).parts
+        
+        # 去掉第一个目录（如 'aligned'）和文件名
+        if len(gt_parts) > 2:
+            gt_dir = os.path.join(*gt_parts[1:-1])
+        else:
+            continue
+        
+        # 查找匹配的预测文件
+        for pred_path, pred_rel in pred_files:
+            # 提取预测文件的目录部分
+            pred_parts = Path(pred_rel).parts
+            
+            # 去掉第一个目录（如 'results'）和文件名
+            if len(pred_parts) > 2:
+                pred_dir = os.path.join(*pred_parts[1:-1])
+            else:
+                continue
+            
+            # 检查目录是否匹配
+            if gt_dir == pred_dir:
+                matches.append((gt_path, pred_path, gt_dir))
+    
+    return matches
+
+
+def extract_output_filename(pred_path):
+    """
+    从预测文件路径提取输出文件名
+    
+    Args:
+        pred_path: 预测文件路径
+        
+    Returns:
+        str: 输出文件名
+    """
+    pred_filename = Path(pred_path).stem  # units_info_gain_deepseek-v3
+    return f"re_{pred_filename}.txt"
+
+
+def process_file_pair(gt_path, pred_path, output_file):
+    """
+    处理一对 GT 和预测文件
+    
+    Args:
+        gt_path: ground-truth 文件路径
+        pred_path: 预测文件路径
+        output_file: 输出文件路径
+    """
+    print(f"\n[*] Processing pair:")
+    print(f"    GT:   {gt_path}")
+    print(f"    Pred: {pred_path}")
+    print(f"    Out:  {output_file}")
+    
+    # 加载数据
     gt_names = load_ground_truth(gt_path)
     pred_names = load_predictions(pred_path)
     
     if not gt_names or not pred_names:
-        print("[!] 数据加载失败，评估中止。")
-        return
+        print("[!] 数据加载失败，跳过此文件对。")
+        return False
+    
+    # 清空或创建输出文件
+    with open(output_file, 'w', encoding='utf-8') as f:
+        pass  # 清空文件
+    
+    # 处理并写入结果
+    matched_count = 0
+    processed_count = 0
     
     for addr, gt_name in gt_names.items():
         if addr in pred_names:
+            matched_count += 1
             pred_name = pred_names[addr]
-            gt_name = func_name_preprocessing(gt_name)
-            pred_name = func_name_preprocessing(pred_name)
-            with open(os.path.join(args.output_dir, 'processed_dpv3_random_predicted_function_name.txt'), 'a') as file:
-                file.write(f"{gt_name}, {pred_name},\n")
+            
+            # 预处理函数名
+            gt_processed = func_name_preprocessing(gt_name)
+            pred_processed = func_name_preprocessing(pred_name)
+            
+            if gt_processed and pred_processed:
+                processed_count += 1
+                with open(output_file, 'a', encoding='utf-8') as file:
+                    file.write(f"{gt_processed}, {pred_processed},\n")
+    
+    print(f"[✓] 处理完成:")
+    print(f"    GT 函数总数: {len(gt_names)}")
+    print(f"    预测函数总数: {len(pred_names)}")
+    print(f"    地址匹配数:   {matched_count}")
+    print(f"    成功处理数:   {processed_count}")
+    
+    return True
+
+
+def main(args):
+    """主函数"""
+    print("="*80)
+    print("函数名恢复性能评估 - 批量处理")
+    print("="*80)
+    
+    gt_root = args.gt_path
+    pred_root = args.pred_path
+    output_root = args.output_dir
+    
+    # 验证输入目录存在
+    if not os.path.exists(gt_root):
+        print(f"[!] Ground-Truth 根目录不存在: {gt_root}")
+        return
+    
+    if not os.path.exists(pred_root):
+        print(f"[!] 预测结果根目录不存在: {pred_root}")
+        return
+    
+    # 查找所有文件
+    print(f"\n[*] 扫描 Ground-Truth 目录: {gt_root}")
+    gt_files = find_json_files(gt_root)
+    print(f"[✓] 找到 {len(gt_files)} 个 JSON 文件")
+    
+    print(f"\n[*] 扫描预测结果目录: {pred_root}")
+    pred_files = find_jsonl_files(pred_root)
+    print(f"[✓] 找到 {len(pred_files)} 个 JSONL 文件")
+    
+    # 匹配文件
+    print(f"\n[*] 匹配文件对...")
+    matches = match_files(gt_files, pred_files)
+    print(f"[✓] 找到 {len(matches)} 对匹配的文件")
+    
+    if not matches:
+        print("[!] 未找到匹配的文件对，退出。")
+        return
+    
+    # 处理每对文件
+    print("\n" + "="*80)
+    print("开始批量处理")
+    print("="*80)
+    
+    success_count = 0
+    failed_count = 0
+    
+    for idx, (gt_path, pred_path, relative_dir) in enumerate(matches, 1):
+        print(f"\n{'='*80}")
+        print(f"[{idx}/{len(matches)}] 处理文件对")
+        print(f"{'='*80}")
+        
+        # 提取输出文件名
+        output_filename = extract_output_filename(pred_path)
+        
+        # 创建输出路径
+        output_file = create_output_path(output_root, relative_dir, output_filename)
+        
+        # 处理文件对
+        success = process_file_pair(gt_path, pred_path, output_file)
+        
+        if success:
+            success_count += 1
+        else:
+            failed_count += 1
+    
+    # 输出总结
+    print("\n" + "="*80)
+    print("批量处理总结")
+    print("="*80)
+    print(f"总文件对数:   {len(matches)}")
+    print(f"成功处理数:   {success_count}")
+    print(f"失败数:       {failed_count}")
+    print(f"输出目录:     {output_root}")
+    print("="*80)
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Preprocess the predicted function name for evaluation.')
-    parser.add_argument('-o', '--output_dir', type=str, required=True,
-        # default='',
-        help='Directory to save the evaluation results.')
-    args = parser.parse_args()
-
-    main(args)
+    parser = argparse.ArgumentParser(
+        description='预处理预测的函数名用于评估（批量处理）',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+示例用法:
+  python divide_function_name.py \\
+    --gt_path output/aligned \\
+    --pred_path output/results \\
+    --output_dir output/evaluation
     
+  程序将自动查找并匹配：
+    - GT:   output/aligned/x86_64/O0/units-2.22/units.json
+    - Pred: output/results/x86_64/O0/units-2.22/units_info_gain_deepseek-v3.jsonl
+    - Out:  output/evaluation/x86_64/O0/units-2.22/re_units_info_gain_deepseek-v3.txt
+        """
+    )
+    
+    parser.add_argument(
+        '--gt_path',
+        type=str,
+        required=True,
+        help='Ground-Truth 根目录（将递归查找所有 .json 文件）'
+    )
+    
+    parser.add_argument(
+        '--pred_path',
+        type=str,
+        required=True,
+        help='预测结果根目录（将递归查找所有 .jsonl 文件）'
+    )
+    
+    parser.add_argument(
+        '-o', '--output_dir',
+        type=str,
+        required=True,
+        help='输出根目录（将自动创建子目录结构）'
+    )
+    
+    args = parser.parse_args()
+    main(args)

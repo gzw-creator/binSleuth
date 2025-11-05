@@ -4,909 +4,1111 @@
         "old_name": "sub_367D",
         "new_name": "allocate_or_die",
         "address": "0x367d",
-        "score": 8.236897707043655
+        "score": 8.236897707043655,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 2,
         "old_name": "sub_36E0",
-        "new_name": "dup_string",
+        "new_name": "duplicate_string",
         "address": "0x36e0",
-        "score": 9.424311055513229
+        "score": 9.424311055513229,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 3,
         "old_name": "sub_11028",
         "new_name": "initialize_log_file",
         "address": "0x11028",
-        "score": 7.208261222452141
+        "score": 7.208261222452141,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 4,
         "old_name": "sub_377C",
         "new_name": "calculate_string_width",
         "address": "0x377c",
-        "score": 6.62920198863323
+        "score": 6.62920198863323,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 5,
         "old_name": "sub_AC2B",
-        "new_name": "validate_number_format_spec",
+        "new_name": "validate_number_format",
         "address": "0xac2b",
-        "score": 6.510860386738301
+        "score": 6.510860386738301,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 6,
         "old_name": "sub_E6AA",
         "new_name": "print_version_and_config_info",
         "address": "0xe6aa",
-        "score": 6.347137344329624
+        "score": 6.347137344329624,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 7,
+        "old_name": "sub_E2E7",
+        "new_name": "open_env_or_default_file",
+        "address": "0xe2e7",
+        "score": 6.973084582119037,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 8,
         "old_name": "sub_D73E",
         "new_name": "resolve_program_path",
         "address": "0xd73e",
-        "score": 6.448122898842597
+        "score": 6.448122898842597,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 9,
         "old_name": "sub_AB2A",
-        "new_name": "generate_num_format_string",
+        "new_name": "generate_number_format",
         "address": "0xab2a",
-        "score": 6.279588775126798
+        "score": 6.279588775126798,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 10,
         "old_name": "sub_10C80",
         "new_name": "init_locale_settings",
         "address": "0x10c80",
-        "score": 6.088523941852176
+        "score": 6.088523941852176,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 11,
         "old_name": "sub_3BE4",
         "new_name": "trim_whitespace",
         "address": "0x3be4",
-        "score": 5.908162714835042
+        "score": 5.908162714835042,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 12,
         "old_name": "sub_DB68",
         "new_name": "locate_units_file",
         "address": "0xdb68",
-        "score": 5.860315674183992
+        "score": 5.860315674183992,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 13,
         "old_name": "sub_E0B3",
         "new_name": "validate_home_directory",
         "address": "0xe0b3",
-        "score": 5.649648571209908
+        "score": 5.649648571209908,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 14,
         "old_name": "sub_DB11",
         "new_name": "log_check_status",
         "address": "0xdb11",
-        "score": 5.570694919557607
+        "score": 5.570694919557607,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 15,
         "old_name": "sub_2FD9",
-        "new_name": "log_formatted_message",
+        "new_name": "log_vprintf_wrapper",
         "address": "0x2fd9",
-        "score": 5.337496231263624
+        "score": 5.337496231263624,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 16,
         "old_name": "sub_65C2",
         "new_name": "is_slash_character",
         "address": "0x65c2",
-        "score": 5.244965268260727
+        "score": 5.244965268260727,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 17,
         "old_name": "sub_2F36",
-        "new_name": "check_and_open_file",
+        "new_name": "check_or_open_file",
         "address": "0x2f36",
-        "score": 5.023187238654347
+        "score": 5.023187238654347,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 18,
+        "old_name": "sub_144A0",
+        "new_name": "get_file_stats",
+        "address": "0x144a0",
+        "score": 5.736631471031645,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 19,
         "old_name": "sub_F16A",
         "new_name": "validate_and_print_error",
         "address": "0xf16a",
-        "score": 5.000387521985418
+        "score": 5.000387521985418,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 20,
         "old_name": "sub_14246",
-        "new_name": "parse_units_with_error",
+        "new_name": "parse_string_with_error",
         "address": "0x14246",
-        "score": 5.223519471088455
+        "score": 5.223519471088455,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 21,
         "old_name": "sub_7728",
-        "new_name": "initialize_array_fields",
+        "new_name": "init_array_fields",
         "address": "0x7728",
-        "score": 4.99848437031306
+        "score": 4.99848437031306,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 22,
         "old_name": "sub_F91F",
         "new_name": "validate_unit_definitions",
         "address": "0xf91f",
-        "score": 5.004925571096226
+        "score": 5.004925571096226,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 23,
         "old_name": "sub_3103",
-        "new_name": "write_char_or_stdout",
+        "new_name": "write_char_or_log",
         "address": "0x3103",
-        "score": 4.915840761115238
+        "score": 4.915840761115238,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 24,
         "old_name": "sub_14490",
         "new_name": "register_atexit_handler",
         "address": "0x14490",
-        "score": 4.892747958065194
+        "score": 4.892747958065194,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 25,
         "old_name": "sub_D960",
-        "new_name": "get_units_data_path",
+        "new_name": "get_units_data_dir",
         "address": "0xd960",
-        "score": 4.882379501273701
+        "score": 4.882379501273701,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 26,
         "old_name": "sub_3726",
         "new_name": "duplicate_substring",
         "address": "0x3726",
-        "score": 4.669725097552847
+        "score": 4.669725097552847,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 27,
         "old_name": "sub_E674",
         "new_name": "show_usage_and_exit",
         "address": "0xe674",
-        "score": 4.657365474878375
+        "score": 4.657365474878375,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 28,
         "old_name": "sub_D55E",
-        "new_name": "prompt_user_input_loop",
+        "new_name": "prompt_and_validate_input",
         "address": "0xd55e",
-        "score": 4.607745227780784
+        "score": 4.607745227780784,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 29,
         "old_name": "sub_B918",
         "new_name": "compare_rounded_values",
         "address": "0xb918",
-        "score": 4.4052078386115605
+        "score": 4.4052078386115605,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 30,
         "old_name": "sub_D67B",
-        "new_name": "truncate_exe_extension",
+        "new_name": "trim_exe_extension",
         "address": "0xd67b",
-        "score": 4.3025942415884755
+        "score": 4.3025942415884755,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 31,
         "old_name": "sub_3145",
-        "new_name": "write_output_duplicate",
+        "new_name": "print_to_stdout_and_file",
         "address": "0x3145",
-        "score": 4.2818138111855415
+        "score": 4.2818138111855415,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 32,
         "old_name": "sub_9BC4",
-        "new_name": "parse_and_validate_input",
+        "new_name": "parse_and_print_input",
         "address": "0x9bc4",
-        "score": 4.423856035928795
+        "score": 4.423856035928795,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 33,
         "old_name": "sub_7C1A",
-        "new_name": "stem_word_or_compound",
+        "new_name": "c\nnormalize_word_form",
         "address": "0x7c1a",
-        "score": 4.344553457871573
+        "score": 4.344553457871573,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 34,
+        "old_name": "sub_2E6A",
+        "new_name": "c\ngrow_or_alloc_buffer",
+        "address": "0x2e6a",
+        "score": 4.276866877586084,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 35,
         "old_name": "sub_10D26",
-        "new_name": "validate_and_update_unit_list",
+        "new_name": "validate_and_adjust_unit_list",
         "address": "0x10d26",
-        "score": 4.683168100523424
+        "score": 4.683168100523424,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 36,
         "old_name": "sub_D08E",
         "new_name": "get_paged_output_stream",
         "address": "0xd08e",
-        "score": 4.236007513196882
+        "score": 4.236007513196882,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 37,
         "old_name": "sub_D185",
         "new_name": "search_and_display_units",
         "address": "0xd185",
-        "score": 4.3329234130221534
+        "score": 4.3329234130221534,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 38,
         "old_name": "sub_CCFE",
-        "new_name": "add_filtered_item_to_list",
+        "new_name": "filter_and_add_to_list",
         "address": "0xccfe",
-        "score": 4.445151931429911
+        "score": 4.445151931429911,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 39,
         "old_name": "sub_7768",
-        "new_name": "free_double_array_contents",
+        "new_name": "free_array_pairs",
         "address": "0x7768",
-        "score": 4.357349567970115
+        "score": 4.357349567970115,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 40,
         "old_name": "sub_11F15",
         "new_name": "free_object_and_decrement",
         "address": "0x11f15",
-        "score": 6.3725697337661025
+        "score": 6.3725697337661025,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 41,
         "old_name": "sub_C14E",
         "new_name": "validate_function_definition",
         "address": "0xc14e",
-        "score": 4.8192536614301975
+        "score": 4.8192536614301975,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 42,
         "old_name": "sub_F376",
         "new_name": "parse_unit_list_or_validate",
         "address": "0xf376",
-        "score": 4.604090307123713
+        "score": 4.604090307123713,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 43,
         "old_name": "sub_F834",
         "new_name": "validate_unit_lists",
         "address": "0xf834",
-        "score": 5.1900338537261925
+        "score": 5.1900338537261925,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 44,
         "old_name": "sub_10737",
         "new_name": "handle_unit_commands",
         "address": "0x10737",
-        "score": 4.3127873657143745
+        "score": 4.3127873657143745,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 45,
         "old_name": "sub_A831",
-        "new_name": "log_conformability_error",
+        "new_name": "report_conformability_error",
         "address": "0xa831",
-        "score": 4.282283646430712
+        "score": 4.282283646430712,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 46,
         "old_name": "sub_3E06",
         "new_name": "is_char_in_table",
         "address": "0x3e06",
-        "score": 4.150987402299391
+        "score": 4.150987402299391,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 47,
         "old_name": "sub_D012",
         "new_name": "get_terminal_width",
         "address": "0xd012",
-        "score": 4.116958067654232
+        "score": 4.116958067654232,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 48,
         "old_name": "sub_BB3D",
         "new_name": "format_math_expression",
         "address": "0xbb3d",
-        "score": 4.067482640194945
+        "score": 4.067482640194945,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 49,
         "old_name": "sub_BCEA",
-        "new_name": "calculate_reciprocal_conversion",
+        "new_name": "display_reciprocal_conversion",
         "address": "0xbcea",
-        "score": 4.185069178258095
+        "score": 4.185069178258095,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 50,
         "old_name": "sub_10FE9",
-        "new_name": "close_log_file",
+        "new_name": "close_and_flush_file",
         "address": "0x10fe9",
-        "score": 4.010108241328224
+        "score": 4.010108241328224,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 51,
         "old_name": "sub_3E36",
         "new_name": "validate_unit_name",
         "address": "0x3e36",
-        "score": 4.003613457551715
+        "score": 4.003613457551715,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 52,
         "old_name": "sub_F131",
         "new_name": "print_indented_caret",
         "address": "0xf131",
-        "score": 3.9896194964353375
+        "score": 3.9896194964353375,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 53,
         "old_name": "sub_A4FE",
-        "new_name": "handle_function_error_or_eval",
+        "new_name": "handle_function_evaluation",
         "address": "0xa4fe",
-        "score": 3.983263549341155
+        "score": 3.983263549341155,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 54,
         "old_name": "sub_7817",
-        "new_name": "format_and_count_strings",
+        "new_name": "print_compressed_strings",
         "address": "0x7817",
-        "score": 4.529376064987607
+        "score": 4.529376064987607,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 55,
+        "old_name": "sub_65DB",
+        "new_name": "c\nparse_units_file",
+        "address": "0x65db",
+        "score": 3.953084178347998,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 56,
         "old_name": "sub_42D4",
-        "new_name": "redefine_prefix_entry",
+        "new_name": "update_or_add_prefix",
         "address": "0x42d4",
-        "score": 5.50571103703243
+        "score": 5.50571103703243,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 57,
         "old_name": "sub_4056",
-        "new_name": "validate_or_register_unit",
+        "new_name": "validate_and_register_unit",
         "address": "0x4056",
-        "score": 5.405128695515841
+        "score": 5.405128695515841,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 58,
         "old_name": "sub_6363",
-        "new_name": "validate_or_redefine_alias",
+        "new_name": "validate_or_update_alias",
         "address": "0x6363",
-        "score": 5.309534574088121
+        "score": 5.309534574088121,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 59,
         "old_name": "sub_3520",
-        "new_name": "read_and_trim_lines",
+        "new_name": "read_and_process_file",
         "address": "0x3520",
-        "score": 4.712993591658998
+        "score": 4.712993591658998,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 60,
         "old_name": "sub_33A3",
         "new_name": "read_continuation_lines",
         "address": "0x33a3",
-        "score": 4.858407778441375
+        "score": 4.858407778441375,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 61,
         "old_name": "sub_5D8C",
-        "new_name": "parse_units_table_definition",
+        "new_name": "parse_units_table",
         "address": "0x5d8c",
-        "score": 4.580442656537658
+        "score": 4.580442656537658,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 62,
         "old_name": "sub_3D6C",
-        "new_name": "parse_command_args",
+        "new_name": "c\nparse_command_args",
         "address": "0x3d6c",
-        "score": 4.205744912330909
+        "score": 4.205744912330909,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 63,
+        "old_name": "sub_A90C",
+        "new_name": "validate_pipe_number",
+        "address": "0xa90c",
+        "score": 3.9102865492807832,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 64,
         "old_name": "sub_64EB",
         "new_name": "check_env_var_in_list",
         "address": "0x64eb",
-        "score": 3.767172995649051
+        "score": 3.767172995649051,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 65,
         "old_name": "sub_F7D2",
         "new_name": "dispatch_command_or_parse",
         "address": "0xf7d2",
-        "score": 3.737996992180236
+        "score": 3.737996992180236,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 66,
         "old_name": "sub_FE6C",
-        "new_name": "format_rounded_value_with_units",
+        "new_name": "format_rounded_value",
         "address": "0xfe6c",
-        "score": 3.609040839861753
+        "score": 3.609040839861753,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 67,
         "old_name": "sub_E57B",
-        "new_name": "display_usage_help",
+        "new_name": "display_help_message",
         "address": "0xe57b",
-        "score": 3.547628756616187
+        "score": 3.547628756616187,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 68,
         "old_name": "sub_3210",
-        "new_name": "sanitize_string_with_dashes",
+        "new_name": "sanitize_string_blacklist",
         "address": "0x3210",
-        "score": 3.505726658992841
+        "score": 3.505726658992841,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 69,
         "old_name": "sub_A47E",
         "new_name": "print_unit_list",
         "address": "0xa47e",
-        "score": 3.422456790074384
+        "score": 3.422456790074384,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 70,
         "old_name": "sub_A11E",
         "new_name": "print_interpolation_table",
         "address": "0xa11e",
-        "score": 3.3464406452423345
+        "score": 3.3464406452423345,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 71,
+        "old_name": "sub_398A",
+        "new_name": "lookup_string_in_table",
+        "address": "0x398a",
+        "score": 3.32200839176514,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 72,
         "old_name": "sub_49D7",
         "new_name": "redefine_or_create_function",
         "address": "0x49d7",
-        "score": 3.3902832677001986
+        "score": 3.3902832677001986,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 73,
         "old_name": "sub_3A4C",
         "new_name": "update_pointer_table",
         "address": "0x3a4c",
-        "score": 4.0208845754350575
+        "score": 4.0208845754350575,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 74,
         "old_name": "sub_486A",
         "new_name": "copy_object_data",
         "address": "0x486a",
-        "score": 3.7773439419314134
+        "score": 3.7773439419314134,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 75,
         "old_name": "sub_3A9B",
         "new_name": "free_struct_members",
         "address": "0x3a9b",
-        "score": 3.5766489633211926
+        "score": 3.5766489633211926,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 76,
         "old_name": "sub_9CB7",
-        "new_name": "print_variable_definition",
+        "new_name": "print_quantity_definition",
         "address": "0x9cb7",
-        "score": 3.269630918565366
+        "score": 3.269630918565366,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 77,
         "old_name": "sub_A3E6",
-        "new_name": "format_localized_string_or_wrapper",
+        "new_name": "format_and_process_locale",
         "address": "0xa3e6",
-        "score": 4.260509724183167
+        "score": 4.260509724183167,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 78,
         "old_name": "sub_8A28",
-        "new_name": "process_string_array",
+        "new_name": "validate_and_clean_input",
         "address": "0x8a28",
-        "score": 3.705549914951175
+        "score": 3.705549914951175,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 79,
         "old_name": "sub_3CC9",
-        "new_name": "extract_comment_or_null",
+        "new_name": "extract_after_hash",
         "address": "0x3cc9",
-        "score": 3.266631471031645
+        "score": 3.266631471031645,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 80,
         "old_name": "sub_EB69",
         "new_name": "parse_command_line_options",
         "address": "0xeb69",
-        "score": 3.2415824952965644
+        "score": 3.2415824952965644,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 81,
         "old_name": "sub_A9D3",
         "new_name": "set_significant_digits",
         "address": "0xa9d3",
-        "score": 4.740193372403203
+        "score": 4.740193372403203,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 82,
         "old_name": "sub_EB2F",
         "new_name": "print_units_data_or_error",
         "address": "0xeb2f",
-        "score": 4.249320413658485
+        "score": 4.249320413658485,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 83,
         "old_name": "sub_3C89",
-        "new_name": "validate_and_process_data",
+        "new_name": "validate_or_process_tilde",
         "address": "0x3c89",
-        "score": 3.2367749079948904
+        "score": 3.2367749079948904,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 84,
         "old_name": "sub_B864",
-        "new_name": "normalize_to_precision",
+        "new_name": "c\nround_to_precision",
         "address": "0xb864",
-        "score": 3.234663658846903
+        "score": 3.234663658846903,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 85,
         "old_name": "sub_4D4F",
-        "new_name": "parse_function_definition",
+        "new_name": "c\nparse_function_definition",
         "address": "0x4d4f",
-        "score": 3.168807483056689
+        "score": 3.168807483056689,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 86,
         "old_name": "sub_472D",
         "new_name": "parse_interval_bounds",
         "address": "0x472d",
-        "score": 3.411150327440689
+        "score": 3.411150327440689,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 87,
         "old_name": "sub_4499",
         "new_name": "parse_definition_brackets",
         "address": "0x4499",
-        "score": 3.0943796584843297
+        "score": 3.0943796584843297,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 88,
         "old_name": "sub_3D12",
         "new_name": "write_string_compressed",
         "address": "0x3d12",
-        "score": 2.9827894662610968
+        "score": 2.9827894662610968,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 89,
         "old_name": "sub_10E61",
-        "new_name": "parse_locale_map",
+        "new_name": "parse_locale_map_file",
         "address": "0x10e61",
-        "score": 2.8881214062473095
+        "score": 2.8881214062473095,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 90,
         "old_name": "sub_39F6",
-        "new_name": "find_entry_by_name",
+        "new_name": "find_node_by_name",
         "address": "0x39f6",
-        "score": 2.849456132927764
+        "score": 2.849456132927764,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 91,
         "old_name": "sub_6573",
-        "new_name": "extract_filename_from_path",
+        "new_name": "extract_filename",
         "address": "0x6573",
-        "score": 2.819456132927764
+        "score": 2.819456132927764,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 92,
         "old_name": "sub_38F3",
         "new_name": "find_longest_matching_entry",
         "address": "0x38f3",
-        "score": 2.789456132927764
+        "score": 2.789456132927764,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 93,
         "old_name": "sub_3355",
-        "new_name": "replace_non_digits_with_space",
+        "new_name": "replace_nonprintable_with_space",
         "address": "0x3355",
-        "score": 2.6090586796179616
+        "score": 2.6090586796179616,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 94,
         "old_name": "sub_388C",
         "new_name": "find_string_in_table",
         "address": "0x388c",
-        "score": 2.5167902622074676
+        "score": 2.5167902622074676,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 95,
         "old_name": "sub_1209B",
         "new_name": "process_angle_conversion",
         "address": "0x1209b",
-        "score": 2.2628145208310206
+        "score": 2.2628145208310206,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 96,
         "old_name": "sub_937B",
-        "new_name": "validate_and_transform_input",
+        "new_name": "validate_and_transform_value",
         "address": "0x937b",
-        "score": 2.260548312871881
+        "score": 2.260548312871881,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 97,
+        "old_name": "sub_931B",
+        "new_name": "linear_interpolate_value",
+        "address": "0x931b",
+        "score": 3.394256297451787,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 98,
         "old_name": "sub_B42C",
         "new_name": "format_rounded_number",
         "address": "0xb42c",
-        "score": 2.2326004703847393
+        "score": 2.2326004703847393,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 99,
         "old_name": "sub_11FA9",
-        "new_name": "compute_logarithm",
+        "new_name": "calculate_logarithm_base",
         "address": "0x11fa9",
-        "score": 2.122520635741073
+        "score": 2.122520635741073,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 100,
         "old_name": "sub_CFE7",
         "new_name": "compare_string_pointers",
         "address": "0xcfe7",
-        "score": 1.7584916606134073
+        "score": 1.7584916606134073,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 101,
         "old_name": "sub_13A4E",
         "new_name": "compute_factorial",
         "address": "0x13a4e",
-        "score": 1.7584916606134073
+        "score": 1.7584916606134073,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 102,
         "old_name": "sub_82A1",
-        "new_name": "process_command_arguments",
+        "new_name": "process_string_array_or_wrapper",
         "address": "0x82a1",
-        "score": 1.7360521493043783
+        "score": 1.7360521493043783,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 103,
         "old_name": "sub_87BC",
-        "new_name": "process_or_validate_input",
+        "new_name": "process_and_validate_input",
         "address": "0x87bc",
-        "score": 1.6636051240926388
+        "score": 1.6636051240926388,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 104,
         "old_name": "sub_84B7",
         "new_name": "validate_or_cleanup_resource",
         "address": "0x84b7",
-        "score": 2.3404112716312535
+        "score": 2.3404112716312535,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 105,
         "old_name": "sub_8C6E",
-        "new_name": "compute_powered_value",
+        "new_name": "compute_powered_values_wrapper",
         "address": "0x8c6e",
-        "score": 2.257619120592709
+        "score": 2.257619120592709,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 106,
         "old_name": "sub_7B22",
-        "new_name": "compare_and_free_strings",
+        "new_name": "merge_and_free_strings",
         "address": "0x7b22",
-        "score": 2.22677490799489
+        "score": 2.22677490799489,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 107,
         "old_name": "sub_8B58",
         "new_name": "process_string_groups",
         "address": "0x8b58",
-        "score": 1.6317749079948902
+        "score": 1.6317749079948902,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 108,
         "old_name": "sub_8565",
-        "new_name": "check_dimensionless_value",
+        "new_name": "is_dimensionless_value",
         "address": "0x8565",
-        "score": 2.7415080095258686
+        "score": 2.7415080095258686,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 109,
         "old_name": "sub_3195",
         "new_name": "check_trailing_underscore",
         "address": "0x3195",
-        "score": 1.6136704093648329
+        "score": 1.6136704093648329,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 110,
         "old_name": "sub_123BE",
-        "new_name": "parse_expression_stack",
+        "new_name": "c\nparse_expression_stack",
         "address": "0x123be",
-        "score": 1.58554368068295
+        "score": 1.58554368068295,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 111,
         "old_name": "sub_909C",
         "new_name": "compute_power_or_error",
         "address": "0x909c",
-        "score": 3.4002750484387465
+        "score": 3.4002750484387465,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 112,
         "old_name": "sub_14237",
         "new_name": "noop_wrapper",
         "address": "0x14237",
-        "score": 3.394256297451787
+        "score": 3.394256297451787,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 113,
         "old_name": "sub_8AD3",
-        "new_name": "validate_or_clear_input",
+        "new_name": "validate_and_clean_input",
         "address": "0x8ad3",
-        "score": 3.3508541350373795
+        "score": 3.3508541350373795,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 114,
         "old_name": "sub_13A81",
-        "new_name": "parse_token_or_literal",
+        "new_name": "parse_math_expression",
         "address": "0x13a81",
-        "score": 3.0206521355578255
+        "score": 3.0206521355578255,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 115,
         "old_name": "sub_11EAE",
-        "new_name": "allocate_new_unit_or_null",
+        "new_name": "allocate_new_unit",
         "address": "0x11eae",
-        "score": 2.5307566957727263
+        "score": 2.5307566957727263,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 116,
         "old_name": "sub_8801",
         "new_name": "process_string_arrays_or_reset",
         "address": "0x8801",
-        "score": 2.2670879012711453
+        "score": 2.2670879012711453,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 117,
         "old_name": "sub_1230E",
-        "new_name": "handle_special_cases_or_offset",
+        "new_name": "handle_special_cases_or_default",
         "address": "0x1230e",
-        "score": 2.2285321423325835
+        "score": 2.2285321423325835,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 118,
         "old_name": "sub_9277",
-        "new_name": "merge_and_cleanup_objects",
+        "new_name": "merge_object_values",
         "address": "0x9277",
-        "score": 2.20677490799489
+        "score": 2.20677490799489,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 119,
         "old_name": "sub_8756",
-        "new_name": "compare_string_pairs_or",
+        "new_name": "compare_string_pairs",
         "address": "0x8756",
-        "score": 1.8470034774069353
+        "score": 1.8470034774069353,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 120,
+        "old_name": "sub_8EE7",
+        "new_name": "approximate_fraction",
+        "address": "0x8ee7",
+        "score": 1.8358658170857993,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 121,
         "old_name": "sub_11F51",
         "new_name": "alloc_and_init_buffer",
         "address": "0x11f51",
-        "score": 1.5894146247318615
+        "score": 1.5894146247318615,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 122,
         "old_name": "sub_7A79",
-        "new_name": "sort_array_sections",
+        "new_name": "sort_two_arrays",
         "address": "0x7a79",
-        "score": 1.5594146247318614
+        "score": 1.5594146247318614,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 123,
         "old_name": "sub_B785",
-        "new_name": "calculate_log_based_metric",
+        "new_name": "calculate_log_based_value",
         "address": "0xb785",
-        "score": 1.1618388671561037
+        "score": 1.1618388671561037,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 124,
         "old_name": "sub_81A8",
         "new_name": "multiply_and_compare_values",
         "address": "0x81a8",
-        "score": 1.0529763313330982
+        "score": 1.0529763313330982,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 125,
         "old_name": "sub_D637",
-        "new_name": "file_exists",
+        "new_name": "check_file_exists",
         "address": "0xd637",
-        "score": 0.6150641162066981
+        "score": 0.6150641162066981,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 126,
         "old_name": "sub_8627",
-        "new_name": "compare_strings_with_filter",
+        "new_name": "compare_strings_with_skip",
         "address": "0x8627",
-        "score": 0.45002068533792106
+        "score": 0.45002068533792106,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 127,
         "old_name": "sub_8224",
-        "new_name": "divide_and_compare_values",
+        "new_name": "compare_ratios_or_values",
         "address": "0x8224",
-        "score": 0.2609644723143566
+        "score": 0.2609644723143566,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 128,
         "old_name": "sub_85BF",
         "new_name": "return_zero",
         "address": "0x85bf",
-        "score": 0.23
+        "score": 0.23,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 129,
         "old_name": "sub_814A",
         "new_name": "copy_struct_fields",
         "address": "0x814a",
-        "score": -0.07943298099544571
+        "score": -0.07943298099544571,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 130,
         "old_name": "sub_80D2",
-        "new_name": "copy_string_array_terminated",
+        "new_name": "copy_string_array_with_special",
         "address": "0x80d2",
-        "score": 0.9227479580651946
+        "score": 0.9227479580651946,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 131,
         "old_name": "sub_7FF8",
-        "new_name": "transfer_string_array",
+        "new_name": "transfer_string_blocks",
         "address": "0x7ff8",
-        "score": -0.4318601895817621
+        "score": -0.4318601895817621,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 132,
         "old_name": "sub_8DFC",
-        "new_name": "swap_and_normalize_arrays",
+        "new_name": "swap_array_elements",
         "address": "0x8dfc",
-        "score": -0.49186018958176214
+        "score": -0.49186018958176214,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 133,
         "old_name": "sub_D148",
         "new_name": "count_newlines",
         "address": "0xd148",
-        "score": -0.7618601895817619
+        "score": -0.7618601895817619,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 134,
         "old_name": "sub_3832",
-        "new_name": "compute_string_hash",
+        "new_name": "calculate_string_hash",
         "address": "0x3832",
-        "score": -0.791860189581762
+        "score": -0.791860189581762,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 135,
         "old_name": "sub_85CE",
-        "new_name": "check_contains_exclamation",
+        "new_name": "check_string_exclamation",
         "address": "0x85ce",
-        "score": -1.0289099608854684
+        "score": -1.0289099608854684,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 136,
         "old_name": "sub_2E60",
         "new_name": "call_sub_2dd0_wrapper",
         "address": "0x2e60",
-        "score": -1.6357437025482127
+        "score": -1.6357437025482127,
+        "model": "deepseek-v3:671b"
+    },
+    {
+        "iteration": 137,
+        "old_name": "sub_2DD0",
+        "new_name": "return_zero",
+        "address": "0x2dd0",
+        "score": -1.6357437025482127,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 138,
         "old_name": "sub_2E20",
         "new_name": "finalize_and_set_flag",
         "address": "0x2e20",
-        "score": -1.9915083393865924
+        "score": -1.9915083393865924,
+        "model": "deepseek-v3:671b"
     },
     {
         "iteration": 139,
         "old_name": "sub_2D90",
-        "new_name": "get_byte_ptr",
+        "new_name": "get_static_buffer",
         "address": "0x2d90",
-        "score": -1.6357437025482127
+        "score": -1.6357437025482127,
+        "model": "deepseek-v3:671b"
     }
 ]
