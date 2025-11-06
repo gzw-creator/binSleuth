@@ -1,0 +1,582 @@
+================================================================================
+Data Flow Analysis for: main @ 0x1114a
+Tracked variables: a2, a3, a1, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, v34, v35, v36, v37, v38, v39, v40, v41, v42, v43, v44, v45, i, dest, s, v49, v50, v51, v52, v53
+================================================================================
+
+---- Callee Trace (Forward) ----
+main@L0x1114a| [DECLARATION]
+main@L0x1114a| void __fastcall __noreturn main(int a1, const char **a2, char **a3)
+main@L0x1114c| __int64 v3; // rsi
+main@L0x1114d| int v4; // eax
+main@L0x1114e| int v5; // eax
+main@L0x1114f| size_t v6; // rax
+main@L0x11150| size_t v7; // rax
+main@L0x11151| unsigned int v8; // eax
+main@L0x11152| __int64 v9; // rdx
+main@L0x11153| __int64 v10; // rcx
+main@L0x11154| int v11; // r8d
+main@L0x11155| int v12; // r9d
+main@L0x11156| __int64 v13; // rdx
+main@L0x11157| __int64 v14; // rcx
+main@L0x11158| int v15; // r8d
+main@L0x11159| int v16; // r9d
+main@L0x1115a| int v17; // edx
+main@L0x1115b| int v18; // ecx
+main@L0x1115c| int v19; // r8d
+main@L0x1115d| int v20; // r9d
+main@L0x1115e| const char *v21; // rsi
+main@L0x1115f| int v22; // edx
+main@L0x11160| int v23; // ecx
+main@L0x11161| int v24; // r8d
+main@L0x11162| int v25; // r9d
+main@L0x11163| __int64 v26; // rdx
+main@L0x11164| __int64 v27; // rcx
+main@L0x11165| int v28; // r8d
+main@L0x11166| int v29; // r9d
+main@L0x11167| __int64 v30; // rdx
+main@L0x11168| __int64 v31; // rcx
+main@L0x11169| int v32; // r8d
+main@L0x1116a| int v33; // r9d
+main@L0x1116b| int v34; // [rsp+18h] [rbp-78h] BYREF
+main@L0x1116c| int v35; // [rsp+1Ch] [rbp-74h] BYREF
+main@L0x1116d| unsigned int v36; // [rsp+20h] [rbp-70h] BYREF
+main@L0x1116e| int v37; // [rsp+24h] [rbp-6Ch] BYREF
+main@L0x1116f| int v38; // [rsp+28h] [rbp-68h] BYREF
+main@L0x11170| int v39; // [rsp+2Ch] [rbp-64h] BYREF
+main@L0x11171| int v40; // [rsp+30h] [rbp-60h]
+main@L0x11172| unsigned int v41; // [rsp+34h] [rbp-5Ch]
+main@L0x11173| unsigned int v42; // [rsp+38h] [rbp-58h]
+main@L0x11174| int v43; // [rsp+3Ch] [rbp-54h]
+main@L0x11175| char *v44; // [rsp+40h] [rbp-50h] BYREF
+main@L0x11176| char *v45; // [rsp+48h] [rbp-48h] BYREF
+main@L0x11177| const char **i; // [rsp+50h] [rbp-40h]
+main@L0x11178| char *dest; // [rsp+58h] [rbp-38h]
+main@L0x11179| void *s; // [rsp+60h] [rbp-30h]
+main@L0x1117a| char *v49; // [rsp+68h] [rbp-28h]
+main@L0x1117b| char *v50; // [rsp+70h] [rbp-20h]
+main@L0x1117c| __int64 v51; // [rsp+78h] [rbp-18h]
+main@L0x1117d| _QWORD *v52; // [rsp+80h] [rbp-10h]
+main@L0x1117e| unsigned __int64 v53; // [rsp+88h] [rbp-8h]
+main@L0x11180| v53 = __readfsqword(0x28u);
+main@L0x11181| v44 = 0;
+main@L0x11182| v45 = 0;
+main@L0x11183| v34 = 0;
+main@L0x11184| v35 = 0;
+main@L0x11185| v36 = 0;
+main@L0x11186| v37 = 0;
+main@L0x11187| v38 = 0;
+main@L0x11196| unk_21C708 = sub_D67B((__int64)*a2);
+main@L0x11197| if ( (unsigned int)sub_65C2(
+main@L0x11198| "/home/xin/Downloads/gnu_projects/compilation/x86_64/O0/compile_projects_copy/units-2.22/build/sha"
+main@L0x11199| "re/units/definitions.units")
+main@L0x1119a| && (unsigned int)sub_65C2(
+main@L0x1119b| "/home/xin/Downloads/gnu_projects/compilation/x86_64/O0/compile_projects_copy/units-2.22/build/sha"
+main@L0x1119c| "re/units/locale_map.txt") )
+main@L0x111a1| else
+main@L0x111a3| unk_21D5A8 = sub_D73E(*a2, &qword_21D5A0);
+main@L0x111a5| unk_21CD68 = sub_D960();
+main@L0x111a6| sub_10C80();
+main@L0x111a7| qword_21B9A0 = (const char *)sub_E0B3(&qword_21B9A8);
+main@L0x111ab| if ( !unk_21D9C8 )
+main@L0x111ac| unk_21D9C8 = "/usr/bin/pager";
+main@L0x111ad| unk_21D9E0 = sub_EB69(a1, (char *const *)a2, &v44, &v45);
+main@L0x111ae| __sysv_signal(2, handler);
+main@L0x111af| v3 = (__int64)handler;
+main@L0x111b0| __sysv_signal(15, handler);
+main@L0x111b1| if ( qword_21B9B0 )
+main@L0x111b3| if ( unk_21D9E0 )
+main@L0x111b5| sub_11028();
+main@L0x111b7| else
+main@L0x111b9| v3 = (__int64)"Log file '%s' ignored in non-interactive mode.\n";
+main@L0x111ba| fprintf(stderr, "Log file '%s' ignored in non-interactive mode.\n", qword_21B9B0);
+main@L0x111bd| if ( qword_21C6F0 )
+main@L0x111bf| if ( (unsigned int)sub_AC2B() )
+main@L0x111c0| exit(1);
+main@L0x111c2| else
+main@L0x111c4| sub_AB2A();
+main@L0x111c6| if ( !dword_21DA04 )
+main@L0x111c8| if ( !qword_21D0C0[0] )
+main@L0x111ca| v49 = sub_DB68(-3);
+main@L0x111cb| if ( !v49 )
+main@L0x111cc| exit(1);
+main@L0x111cd| qword_21D0C0[0] = v49;
+main@L0x111ce| v3 = (__int64)off_21B178[0];
+main@L0x111cf| qword_21D0C0[1] = sub_E2E7("MYUNITSFILE", off_21B178[0], 0, &v39);
+main@L0x111d2| for ( i = (const char **)qword_21D0C0; *i; ++i )
+main@L0x111d4| v3 = (__int64)stderr;
+main@L0x111d5| v43 = sub_65DB(*i, stderr, &v36, &v37, &v38, 0);
+main@L0x111d6| if ( v43 == 18 || v43 == 16 )
+main@L0x111d7| exit(1);
+main@L0x111d9| if ( unk_21D9EC )
+main@L0x111db| s = (void *)locale;
+main@L0x111dc| dest = (char *)locale;
+main@L0x111de| else
+main@L0x111e0| if ( qword_21B9C0 )
+main@L0x111e2| v4 = strlen(qword_21B9C0);
+main@L0x111e3| dest = (char *)sub_367D(v4 + 11, "(main)");
+main@L0x111e4| v5 = strlen(qword_21B9C0);
+main@L0x111e5| s = sub_367D(v5 + 11, "(main)");
+main@L0x111e6| strcpy(dest, qword_21B9C0);
+main@L0x111e7| strcat(dest, "You have: ");
+main@L0x111e8| v6 = strlen(qword_21B9C0);
+main@L0x111e9| memset(s, 32, v6);
+main@L0x111ea| v7 = strlen(qword_21B9C0);
+main@L0x111eb| strcpy((char *)s + v7, "You want: ");
+main@L0x111ed| else
+main@L0x111ef| dest = "You have: ";
+main@L0x111f0| s = "You want: ";
+main@L0x111f2| v3 = v36; // alias: v36
+main@L0x111f3| printf("%d units, %d prefixes, %d nonlinear units\n\n", v36, v37, v38); // alias: v36
+main@L0x111f5| v41 = sub_377C(dest);
+main@L0x111f6| v42 = sub_377C((char *)s);
+main@L0x111f7| if ( unk_21DA00 )
+main@L0x111f9| v8 = unk_21DA00 == 2 || dword_21DA04 == 2;
+main@L0x111fa| sub_F91F(v8);
+main@L0x111fb| exit(0);
+main@L0x111fd| if ( !unk_21D9E0 )
+main@L0x111ff| sub_3355(v44);
+main@L0x11200| if ( v45 )
+main@L0x11201| sub_3355(v45);
+main@L0x11202| if ( (sub_377C(v44) & 0x80000000) != 0LL )
+main@L0x11204| printf("Error: %s on input\n", off_21B270);
+main@L0x11205| exit(1);
+main@L0x11207| if ( v45 && (sub_377C(v45) & 0x80000000) != 0LL )
+main@L0x11209| printf("Error: %s on input\n", off_21B270);
+main@L0x1120a| exit(1);
+main@L0x1120c| sub_3210(v44);
+main@L0x1120d| sub_3BE4(v44);
+main@L0x1120e| if ( v45 )
+main@L0x11210| sub_3210(v45);
+main@L0x11211| sub_3BE4(v45);
+main@L0x11213| v52 = (_QWORD *)sub_398A(v44);
+main@L0x11214| if ( v52 )
+main@L0x11216| sub_A3E6(v52, 0, v9, v10, v11, v12);
+main@L0x11217| exit(0);
+main@L0x11219| v52 = (_QWORD *)sub_3C89(v44);
+main@L0x1121a| if ( v52 )
+main@L0x1121c| sub_A3E6(v52, 1u, v13, v14, v15, v16);
+main@L0x1121d| exit(0);
+main@L0x1121f| v51 = sub_39F6(v44);
+main@L0x11220| if ( v51 )
+main@L0x11222| sub_A47E(v51, v3, v17, v18, v19, v20); // alias: v36
+main@L0x11223| exit(0);
+main@L0x11225| if ( (unsigned int)sub_F16A(&unk_21BA20, v44, 0xFFFFFFFFLL) )
+main@L0x11226| exit(1);
+main@L0x11227| if ( unk_21D9F4 == 1 )
+main@L0x11229| sub_D185((__int64)&unk_21BA20, 0);
+main@L0x1122a| exit(0);
+main@L0x1122c| if ( !v45 )
+main@L0x1122e| sub_9BC4(v44, (__int64)&unk_21BA20);
+main@L0x1122f| exit(0);
+main@L0x11231| if ( (unsigned int)sub_10D26(&v45, 0) )
+main@L0x11232| exit(1);
+main@L0x11233| v52 = (_QWORD *)sub_398A(v45);
+main@L0x11234| if ( v52 )
+main@L0x11236| if ( (unsigned int)sub_A4FE((int)v44, (__int64)&unk_21BA20, v52) )
+main@L0x11237| exit(1);
+main@L0x11238| exit(0);
+main@L0x1123a| if ( (unsigned int)sub_F7D2(&unk_21C080, v45, 0xFFFFFFFFLL) )
+main@L0x1123b| exit(1);
+main@L0x1123c| if ( strchr(v45, 59) )
+main@L0x1123e| if ( (unsigned int)sub_FE6C(v44, (__int64)&unk_21BA20, v45) )
+main@L0x1123f| exit(1);
+main@L0x11240| exit(0);
+main@L0x11242| if ( (unsigned int)sub_BCEA(v44, &unk_21BA20, (__int64)v45, (__int64)&unk_21C080) )
+main@L0x11243| exit(1);
+main@L0x11244| exit(0);
+main@L0x11246| while ( 1 )
+main@L0x11248| fflush(stdout);
+main@L0x11249| sub_D55E(&v44, (__int64)&v34, dest); // alias: v36
+main@L0x1124a| sub_3210(v44);
+main@L0x1124b| v50 = sub_3CC9(v44);
+main@L0x1124c| sub_3BE4(v44);
+main@L0x1124d| if ( qword_21B9B8 && v50 && !*v44 )
+main@L0x1124e| fprintf(qword_21B9B8, "#%s\n", v50);
+main@L0x1124f| if ( *v44 )
+main@L0x11251| v21 = 0;
+main@L0x11252| if ( !(unsigned int)sub_10737((__int64)v44, 0) )
+main@L0x11254| if ( sub_398A(v44)
+main@L0x11255| || sub_3C89(v44)
+main@L0x11256| || sub_39F6(v44)
+main@L0x11257| || (v21 = v44, !(unsigned int)sub_F16A(&unk_21BA20, v44, v41)) )
+main@L0x11259| if ( qword_21B9B8 )
+main@L0x1125b| if ( v50 )
+main@L0x1125d| v21 = "%s%s\t#%s\n";
+main@L0x1125e| fprintf(qword_21B9B8, "%s%s\t#%s\n", "From: ", v44, v50);
+main@L0x11260| else
+main@L0x11262| v21 = "%s%s\n";
+main@L0x11263| fprintf(qword_21B9B8, "%s%s\n", "From: ", v44);
+main@L0x11266| v51 = sub_39F6(v44);
+main@L0x11267| if ( v51 )
+main@L0x11269| sub_A47E(v51, (__int64)v21, v22, v23, v24, v25);
+main@L0x1126b| else
+main@L0x1126d| v52 = (_QWORD *)sub_398A(v44);
+main@L0x1126e| if ( v52 )
+main@L0x11270| sub_A3E6(v52, 0, v26, v27, v28, v29);
+main@L0x11272| else
+main@L0x11274| v52 = (_QWORD *)sub_3C89(v44);
+main@L0x11275| if ( v52 )
+main@L0x11277| sub_A3E6(v52, 1u, v30, v31, v32, v33); // alias: v36
+main@L0x11279| else
+main@L0x1127d| v40 = 0;
+main@L0x1127e| fflush(stdout);
+main@L0x1127f| sub_D55E(&v45, (__int64)&v35, (const char *)s); // alias: v36
+main@L0x11280| sub_3210(v45);
+main@L0x11281| v50 = sub_3CC9(v45);
+main@L0x11282| sub_3BE4(v45);
+main@L0x11283| if ( qword_21B9B8 && v50 && !*v45 )
+main@L0x11285| fprintf(qword_21B9B8, "#%s\n", v50);
+main@L0x11286| v40 = 1;
+main@L0x11288| if ( (unsigned int)sub_10737((__int64)v45, (const char *)&unk_21BA20) )
+main@L0x1128a| v40 = 1;
+main@L0x1128b| printf("%s%s\n", dest, v44);
+main@L0x1128e| while ( v40
+main@L0x1128f| || (unsigned int)sub_10D26(&v45, &v35) // alias: v36
+main@L0x11290| || !sub_398A(v45) && (unsigned int)sub_F7D2(&unk_21C080, v45, v42) );
+main@L0x11291| if ( qword_21B9B8 )
+main@L0x11293| fwrite("To:   ", 1u, 6u, qword_21B9B8);
+main@L0x11294| sub_3D12(qword_21B9B8, v45);
+main@L0x11295| if ( v50 )
+main@L0x11296| fprintf(qword_21B9B8, "\t#%s", v50);
+main@L0x11299| if ( *v45 )
+main@L0x1129b| if ( strchr(v45, 59) )
+main@L0x1129d| sub_FE6C(v44, (__int64)&unk_21BA20, v45);
+main@L0x1129f| else
+main@L0x112a1| v52 = (_QWORD *)sub_398A(v45);
+main@L0x112a2| if ( v52 )
+main@L0x112a4| sub_A4FE((int)v44, (__int64)&unk_21BA20, v52);
+main@L0x112a6| else
+main@L0x112a8| sub_BCEA(v44, &unk_21BA20, (__int64)v45, (__int64)&unk_21C080);
+main@L0x112a9| sub_7768((void **)&unk_21C080);
+main@L0x112ad| else
+main@L0x112af| sub_9BC4(v44, (__int64)&unk_21BA20);
+main@L0x112b1| sub_814A((__int64)&unk_21C720, (__int64)&unk_21BA20);
+main@L0x112b3| sub_7768((void **)&unk_21BA20);
+	sub_10D26@L0x10d26| [DECLARATION] // alias: v4
+	sub_10D26@L0x10d26| __int64 __fastcall sub_10D26(char **a1, int *a2) // alias: v4
+	sub_10D26@L0x10d2e| v3 = a2 == 0; // alias: v35
+	sub_10D26@L0x10d2f| if ( *a1 ) // alias: v4
+	sub_10D26@L0x10d31| if ( **a1 ) // alias: v4
+	sub_10D26@L0x10d33| v4 = *a1; // alias: v4
+	sub_10D26@L0x10d34| sub_3BE4(*a1); // alias: v4
+	sub_10D26@L0x10d3f| free(*a1); // alias: v4
+	sub_10D26@L0x10d40| *a1 = sub_36E0(*(const char **)(v5 + 8)); // alias: v4
+	sub_10D26@L0x10d44| while ( strlen(*(const char **)(v5 + 8)) > *a2 ) // alias: v35
+	sub_10D26@L0x10d45| sub_2E6A((void **)a1, a2); // alias: v4
+	sub_10D26@L0x10d46| strcpy(*a1, *(const char **)(v5 + 8)); // alias: v4
+	sub_3210@L0x3210| [DECLARATION] // alias: v4
+	sub_3210@L0x3210| unsigned __int64 __fastcall sub_3210(char *a1) // alias: v4
+	sub_3210@L0x3225| v8 = a1; // alias: v4
+	sub_3210@L0x3226| haystack = a1; // alias: v4
+	sub_3210@L0x3238| if ( haystack > a1 ) // alias: v4
+	sub_3355@L0x3355| [DECLARATION] // alias: v4
+	sub_3355@L0x3355| __int64 __fastcall sub_3355(_BYTE *a1) // alias: v4
+	sub_3355@L0x335b| result = (unsigned __int8)*a1; // alias: v4
+	sub_3355@L0x335e| if ( ((*__ctype_b_loc())[(char)*a1] & 2) != 0 ) // alias: v4
+	sub_3355@L0x335f| *a1 = 32; // alias: v4
+	sub_3355@L0x3360| ++a1; // alias: v4
+	sub_367D@L0x367d| [DECLARATION] // alias: i
+	sub_367D@L0x367d| void *__fastcall sub_367D(int a1, const char *a2) // alias: i
+	sub_367D@L0x3681| v3 = malloc(a1); // alias: i
+	sub_367D@L0x3684| fprintf(stderr, "%s: memory allocation error %s\n", unk_21C708, a2); // alias: v4
+	sub_377C@L0x377c| [DECLARATION] // alias: dest
+	sub_377C@L0x377c| size_t __fastcall sub_377C(char *a1) // alias: dest
+	sub_377C@L0x3782| s = a1; // alias: dest
+	sub_398A@L0x398a| [DECLARATION] // alias: v4
+	sub_398A@L0x398a| __int64 __fastcall sub_398A(const char *a1) // alias: v4
+	sub_398A@L0x398e| for ( i = qword_21D5C0[*a1 & 0x7F]; i; i = *(_QWORD *)(i + 128) ) // alias: v4
+	sub_398A@L0x3990| if ( !strcmp(*(const char **)i, a1) ) // alias: v4
+	sub_39F6@L0x39f6| [DECLARATION] // alias: v4
+	sub_39F6@L0x39f6| __int64 __fastcall sub_39F6(const char *a1) // alias: v4
+	sub_39F6@L0x39fc| if ( !strcmp(*(const char **)i, a1) ) // alias: v4
+	sub_3BE4@L0x3be4| [DECLARATION] // alias: v4
+	sub_3BE4@L0x3be4| unsigned __int64 __fastcall sub_3BE4(char *a1) // alias: v4
+	sub_3BE4@L0x3beb| result = (unsigned __int8)*a1; // alias: v4
+	sub_3BE4@L0x3bee| for ( i = &a1[strlen(a1) - 1]; *i == 32; --i ) // alias: v4
+	sub_3BE4@L0x3bf1| result = (unsigned __int8)*a1; // alias: v4
+	sub_3BE4@L0x3bf4| v4 = &a1[strspn(a1, " ")]; // alias: v4
+	sub_3BE4@L0x3bf6| return (unsigned __int64)memmove(a1, v4, v2 + 1); // alias: v4
+	sub_3C89@L0x3c89| [DECLARATION] // alias: v4
+	sub_3C89@L0x3c89| __int64 __fastcall sub_3C89(_BYTE *a1) // alias: v4
+	sub_3C89@L0x3c8b| if ( *a1 != 126 ) // alias: v4
+	sub_3C89@L0x3c8d| sub_3BE4(a1 + 1); // alias: v4
+	sub_3C89@L0x3c8e| return sub_398A(a1 + 1); // alias: v4
+	sub_3CC9@L0x3cc9| [DECLARATION] // alias: v4
+	sub_3CC9@L0x3cc9| char *__fastcall sub_3CC9(const char *a1) // alias: v4
+	sub_3CC9@L0x3ccf| s = strchr(a1, 35); // alias: v4
+	sub_65DB@L0x65db| [DECLARATION] // alias: v3
+	sub_65DB@L0x65db| __int64 __fastcall sub_65DB(char *a1, FILE *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5, int a6) // alias: v3
+	sub_65DB@L0x660b| v39 = sub_2F36(a1, "rt"); // alias: i
+	sub_65DB@L0x660e| if ( a2 ) // alias: s
+	sub_65DB@L0x6612| fprintf(a2, "%s: Unable to read units file '%s': %s\n", unk_21C708, a1, v7); // alias: i
+	sub_65DB@L0x6617| v40 = sub_36E0(a1); // alias: i
+	sub_65DB@L0x6629| if ( a2 ) // alias: s
+	sub_65DB@L0x662a| fprintf(a2, "%s: %s on line %d of '%s'\n", unk_21C708, off_21B270, v18, a1); // alias: i
+	sub_65DB@L0x6640| if ( a2 ) // alias: s
+	sub_65DB@L0x6641| fprintf(a2, "%s: nested var statements not allowed, line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x664a| if ( a2 ) // alias: s
+	sub_65DB@L0x664b| fprintf(a2, "%s: environment variable %s not set at line %d of '%s'\n", unk_21C708, name, v18, a1); // alias: i
+	sub_65DB@L0x6657| if ( a2 ) // alias: s
+	sub_65DB@L0x665e| if ( a2 ) // alias: s
+	sub_65DB@L0x6667| if ( a2 ) // alias: s
+	sub_65DB@L0x6668| fprintf(a2, "%s: unmatched !endvar on line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x6675| if ( a2 ) // alias: s
+	sub_65DB@L0x6676| fprintf(a2, "%s: nested locales not allowed, line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x6682| if ( a2 ) // alias: s
+	sub_65DB@L0x6683| fprintf(a2, "%s: no locale specified on line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x668b| if ( a2 ) // alias: s
+	sub_65DB@L0x668c| fprintf(a2, "%s: unmatched !endlocale on line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x6696| if ( a2 ) // alias: s
+	sub_65DB@L0x6697| fprintf(a2, "%s: nested utf8 not allowed, line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x66a3| if ( a2 ) // alias: s
+	sub_65DB@L0x66a4| fprintf(a2, "%s: unmatched !endutf8 on line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x66cb| if ( a2 ) // alias: s
+	sub_65DB@L0x66cd| fprintf(a2, "%s: no value specified on line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x66d3| if ( a2 ) // alias: s
+	sub_65DB@L0x66d5| fprintf(a2, "%s: no variable name specified on line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x66dd| if ( (unsigned int)sub_6363(name, value, v18, v40, a2) ) // alias: s
+	sub_65DB@L0x66e3| if ( a2 ) // alias: s
+	sub_65DB@L0x66ee| v9 = strlen(a1); // alias: i
+	sub_65DB@L0x66f7| strcpy(dest, a1); // alias: i
+	sub_65DB@L0x66fc| v33 = sub_65DB(dest, a2, a3, a4, a5, a6 + 1); // alias: v3
+	sub_65DB@L0x6707| if ( a2 ) // alias: s
+	sub_65DB@L0x6708| fprintf(a2, "%s:   file was included at line %d of file '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x6711| if ( a2 ) // alias: s
+	sub_65DB@L0x6712| fprintf(a2, "%s: missing include filename on line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x6718| if ( a2 ) // alias: s
+	sub_65DB@L0x6719| fprintf(a2, "%s: max include depth of %d exceeded in file '%s' line %d\n", unk_21C708, 5, a1, v18); // alias: i
+	sub_65DB@L0x671f| if ( a2 ) // alias: s
+	sub_65DB@L0x6721| fprintf(a2, "%s: error in units file '%s' line %d\n", unk_21C708, a1, v18); // alias: i
+	sub_65DB@L0x6728| if ( a2 ) // alias: s
+	sub_65DB@L0x673e| if ( a2 ) // alias: s
+	sub_65DB@L0x673f| fprintf(a2, "%s: expecting prefix name before '-' at line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x674c| (_DWORD)a2, // alias: s
+	sub_65DB@L0x6752| v32 = sub_5D8C((_DWORD)name, (_DWORD)value, (unsigned int)&v22, v18, (_DWORD)v40, (_DWORD)a2, v24); // alias: s
+	sub_65DB@L0x6766| (_DWORD)a2, // alias: s
+	sub_65DB@L0x6770| (_DWORD)a2, // alias: s
+	sub_65DB@L0x6779| if ( a2 ) // alias: s
+	sub_65DB@L0x677a| fprintf(a2, "%s: unit '%s' lacks a definition at line %d of '%s'\n", unk_21C708, name, v18, a1); // alias: i
+	sub_65DB@L0x6780| if ( a2 ) // alias: s
+	sub_65DB@L0x6781| fprintf(a2, "%s: expecting name of unit to redefine after '+' at line %d of '%s'\n", unk_21C708, v18, a1); // alias: i
+	sub_65DB@L0x6789| if ( a3 ) // alias: v3
+	sub_65DB@L0x678a| *a3 += v20; // alias: v3
+	sub_65DB@L0x678b| if ( a4 ) // alias: v3
+	sub_65DB@L0x678c| *a4 += v21; // alias: v3
+	sub_65DB@L0x678d| if ( a5 ) // alias: v3
+	sub_65DB@L0x678e| *a5 += v22; // alias: v3
+	sub_7768@L0x7768| [DECLARATION] // alias: i
+	sub_7768@L0x7768| void **__fastcall sub_7768(void **a1) // alias: i
+	sub_7768@L0x776e| for ( i = a1; *i; ++i ) // alias: i
+	sub_7768@L0x7773| for ( j = a1 + 100; *j; ++j ) // alias: i
+	sub_7768@L0x7778| *a1 = 0; // alias: i
+	sub_7768@L0x7779| result = a1; // alias: i
+	sub_7768@L0x777a| a1[100] = 0; // alias: i
+	sub_814A@L0x814a| [DECLARATION] // alias: i
+	sub_814A@L0x814a| __int64 __fastcall sub_814A(__int64 a1, __int64 a2) // alias: i
+	sub_814A@L0x814c| *(_QWORD *)(a1 + 1600) = *(_QWORD *)(a2 + 1600); // alias: i
+	sub_814A@L0x814d| sub_80D2(a1, a2); // alias: i
+	sub_814A@L0x814e| return sub_80D2(a1 + 800, a2 + 800); // alias: i
+	sub_9BC4@L0x9bc4| [DECLARATION] // alias: v4
+	sub_9BC4@L0x9bc4| int __fastcall sub_9BC4(char *a1, __int64 a2) // alias: v4
+	sub_9BC4@L0x9bcb| a1 = (char *)sub_7C1A(a1, 1); // alias: v4
+	sub_9BC4@L0x9bcc| if ( !a1 ) // alias: v4
+	sub_9BC4@L0x9bce| v2 = strspn(a1, off_21B190); // alias: v4
+	sub_9BC4@L0x9bcf| if ( v2 == strlen(a1) || strchr(a1, 33) ) // alias: v4
+	sub_9BC4@L0x9bd1| sub_3D12(stdout, a1); // alias: v4
+	sub_9BC4@L0x9bd3| sub_3D12(qword_21B9B8, a1); // alias: v4
+	sub_9BC4@L0x9bd6| sub_7817(a2); // alias: i
+	sub_A3E6@L0xa3e6| [DECLARATION] // alias: v12
+	sub_A3E6@L0xa3e6| __int64 __fastcall sub_A3E6(_QWORD *a1, unsigned int a2, __int64 a3, __int64 a4, int a5, int a6) // alias: v12
+	sub_A3E6@L0xa3ea| if ( a1[13] ) // alias: v52
+	sub_A3E6@L0xa3eb| return sub_A11E(a1, a2); // alias: v52
+	sub_A3E6@L0xa3f0| sub_2FD9((unsigned int)"%s%s%s", off_21B188[0], (_DWORD)v7, *a1, a5, a6); // alias: v52
+	sub_A3E6@L0xa3f2| return sub_9CB7(a1 + 7); // alias: v52
+	sub_A3E6@L0xa3f4| return sub_9CB7(a1 + 1); // alias: v52
+	sub_A47E@L0xa47e| [DECLARATION] // alias: v36
+	sub_A47E@L0xa47e| int __fastcall sub_A47E(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6) // alias: v36
+	sub_A47E@L0xa480| sub_2FD9("%sunit list, ", (__int64)off_21B188[0], a3, a4, a5, a6); // alias: v36
+	sub_A47E@L0xa481| sub_3D12(stdout, *(_BYTE **)(a1 + 8)); // alias: v17
+	sub_A47E@L0xa483| sub_3D12(qword_21B9B8, *(_BYTE **)(a1 + 8)); // alias: v17
+	sub_A4FE@L0xa4fe| [DECLARATION] // alias: i
+	sub_A4FE@L0xa4fe| __int64 __fastcall sub_A4FE(__int64 a1, __int64 *a2, __int64 *a3) // alias: i
+	sub_A4FE@L0xa51b| v3 = (const char *)a3; // alias: i
+	sub_A4FE@L0xa51c| v28 = sub_937B((__int64)a2, (__int64)a3, 1, 0); // alias: i
+	sub_A4FE@L0xa525| if ( a3[13] ) // alias: i
+	sub_A4FE@L0xa527| v29 = (const char *)a3[15]; // alias: i
+	sub_A4FE@L0xa529| else if ( a3[9] ) // alias: i
+	sub_A4FE@L0xa52b| v29 = (const char *)a3[9]; // alias: i
+	sub_A4FE@L0xa55b| sub_2FD9("Inverse of the function '%s' is not defined\n", *a3, v4, v5, v6, v7); // alias: i
+	sub_A4FE@L0xa568| sub_2FD9("\t%s = %s(", a1, *a3, v5, v6, v7); // alias: i
+	sub_BCEA@L0xbcea| [DECLARATION] // alias: i
+	sub_BCEA@L0xbcea| __int64 __fastcall sub_BCEA(const char *a1, _BYTE *a2, const char *a3, __int64 a4) // alias: i
+	sub_BCEA@L0xbd17| sub_A831((__int64)a1, v19, (__int64)a3, (__int64 *)a4); // alias: i
+	sub_BCEA@L0xbd25| if ( strchr(a1, 47) ) // alias: v4
+	sub_BCEA@L0xbd39| sub_2FD9("\t%s%s%s = ", (__int64)v22, (__int64)a1, (__int64)v21, v8, v9); // alias: v4
+	sub_BCEA@L0xbd42| sub_BB3D(a3, 1, *((double *)v19 + 200) / *(double *)(a4 + 1600)); // alias: i
+	sub_BCEA@L0xbd4d| sub_2FD9("\n\t%s%s%s = (1 / ", (__int64)v22, (__int64)a1, (__int64)v21, v11, v12); // alias: v4
+	sub_BCEA@L0xbd5b| sub_BB3D(a3, 0, 0.0); // alias: i
+	sub_D185@L0xd185| [DECLARATION] // alias: i
+	sub_D185@L0xd185| unsigned __int64 __fastcall sub_D185(__int64 a1, __int64 a2) // alias: i
+	sub_D185@L0xd19d| if ( a1 ) // alias: i
+	sub_D185@L0xd1aa| sub_CCFE(a1, (_DWORD)v3, *j, *j, j[1], (unsigned int)&base, (__int64)&v4, (__int64)&v5, (__int64)&v6, v9); // alias: i
+	sub_D185@L0xd1b2| a1, // alias: i
+	sub_D185@L0xd1be| a1, // alias: i
+	sub_D185@L0xd1d0| a1, // alias: i
+	sub_D55E@L0xd55e| [DECLARATION] // alias: i
+	sub_D55E@L0xd55e| void __fastcall sub_D55E(char **a1, __int64 a2, const char *a3) // alias: i
+	sub_D55E@L0xd566| fputs(a3, stdout); // alias: i
+	sub_D55E@L0xd567| if ( !sub_3520(a1, a2, stdin, 0) ) // alias: v4
+	sub_D55E@L0xd56d| sub_3355(*a1); // alias: v4
+	sub_D55E@L0xd56e| v3 = sub_377C(*a1); // alias: v4
+	sub_D67B@L0xd67b| [DECLARATION] // alias: i
+	sub_D67B@L0xd67b| __int64 __fastcall sub_D67B(__int64 a1) // alias: i
+	sub_D67B@L0xd681| s = (char *)sub_6573(a1); // alias: i
+	sub_D73E@L0xd73e| [DECLARATION] // alias: a2
+	sub_D73E@L0xd73e| const char *__fastcall sub_D73E(const char *a1, _QWORD *a2) // alias: a2
+	sub_D73E@L0xd74c| if ( (unsigned int)sub_65C2(a1) || strchr(a1, 47) ) // alias: a2
+	sub_D73E@L0xd74d| v7 = (const char *)sub_36E0(a1); // alias: a2
+	sub_D73E@L0xd754| v3 = strlen(a1); // alias: a2
+	sub_D73E@L0xd764| strcpy(&dest[v6], a1); // alias: a2
+	sub_D73E@L0xd776| fprintf(stderr, "%s: cannot find program directory\n", a1); // alias: a2
+	sub_E2E7@L0xe2e7| [DECLARATION] // alias: v3
+	sub_E2E7@L0xe2e7| char *__fastcall sub_E2E7(const char *a1, const char *a2, int a3, _DWORD *a4) // alias: v3
+	sub_E2E7@L0xe2fc| if ( a3 ) // alias: v3
+	sub_E2E7@L0xe313| if ( a3 ) // alias: v3
+	sub_EB69@L0xeb69| [DECLARATION] // alias: s
+	sub_EB69@L0xeb69| __int64 __fastcall sub_EB69(int a1, char *const *a2, _QWORD *a3, char **a4) // alias: s
+	sub_EB69@L0xeb77| v10 = getopt_long(a1, a2, off_21B280[0], &longopts, &longind); // alias: a1
+	sub_EB69@L0xebf3| *a3 = a2[optind]; // alias: s
+	sub_EB69@L0xec04| *a3 = a2[optind]; // alias: s
+	sub_EB69@L0xec05| *a4 = sub_36E0(a2[optind + 1]); // alias: a1
+	sub_F16A@L0xf16a| [DECLARATION] // alias: v4
+	sub_F16A@L0xf16a| __int64 __fastcall sub_F16A(_QWORD *a1, char *a2, int a3) // alias: v4
+	sub_F16A@L0xf173| if ( unk_21D9E4 && strchr(a2, 59) ) // alias: v4
+	sub_F16A@L0xf178| v8 = sub_14246(a1, a2, v9, &v7); // alias: v4
+	sub_F16A@L0xf17d| printf("Error in '%s': ", a2); // alias: v4
+	sub_F16A@L0xf187| v6 = a2[v7]; // alias: v4
+	sub_F16A@L0xf188| a2[v7] = 0; // alias: v4
+	sub_F16A@L0xf189| v4 = sub_377C(a2); // alias: v4
+	sub_F16A@L0xf18b| a2[v7] = v6; // alias: v4
+	sub_F16A@L0xf198| v8 = sub_87BC((__int64)a1); // alias: v4
+	sub_F91F@L0xf91f| [DECLARATION] // alias: v8
+	sub_F91F@L0xf91f| unsigned __int64 __fastcall sub_F91F(unsigned int a1) // alias: v8
+	sub_F91F@L0xf936| sub_C14E(j, a1); // alias: v8
+	sub_F91F@L0xf938| sub_F834(a1); // alias: v8
+	sub_F91F@L0xf93d| if ( a1 ) // alias: v8
+	sub_F91F@L0xf959| if ( a1 ) // alias: v8
+	sub_FE6C@L0xfe6c| [DECLARATION] // alias: i
+	sub_FE6C@L0xfe6c| __int64 __fastcall sub_FE6C(char *a1, __int64 a2, char *a3) // alias: i
+	sub_FE6C@L0xfea8| if ( a3[strlen(a3) - 1] == 59 ) // alias: i
+	sub_FE6C@L0xfea9| a3[strlen(a3) - 1] = 0; // alias: i
+	sub_FE6C@L0xfeaa| v37 = strrchr(a3, 59); // alias: i
+	sub_FE6C@L0xfeae| while ( a3 ) // alias: i
+	sub_FE6C@L0xfeb0| v36 = strchr(a3, 59); // alias: i
+	sub_FE6C@L0xfeb6| sub_3BE4(a3); // alias: i
+	sub_FE6C@L0xfeb7| if ( !*a3 ) // alias: i
+	sub_FE6C@L0xfeb8| a3 = v35; // alias: i
+	sub_FE6C@L0xfeb9| if ( (unsigned int)sub_F16A(v41, a3, -1) ) // alias: i
+	sub_FE6C@L0xfec2| sub_A831(a1, a2, a3, v41); // alias: i
+	sub_FE6C@L0xfede| sub_3BE4(a1); // alias: v4
+	sub_FE6C@L0xfedf| sub_2FD9("\t%s = ", (__int64)a1, v12, v13, v14, v15); // alias: v4
+	sub_FE6C@L0xff0d| sub_BB3D(a3, 1, iptr); // alias: i
+	sub_FE6C@L0xff1c| v35 = a3; // alias: i
+	sub_FE6C@L0xff1d| a3 = v36; // alias: i
+		sub_14246@L0x14246| [DECLARATION] // alias: v4
+		sub_14246@L0x14246| __int64 __fastcall sub_14246(_QWORD *a1, const char *a2, char **a3, _DWORD *a4) // alias: v4
+		sub_14246@L0x1425c| if ( a3 ) // alias: v4
+		sub_14246@L0x14261| *a3 = strerror(*v4); // alias: v4
+		sub_14246@L0x14265| *a3 = off_21B1A0[v12]; // alias: v4
+		sub_14246@L0x14268| if ( a4 ) // alias: v4
+		sub_14246@L0x14269| *a4 = v9; // alias: v4
+		sub_14246@L0x14270| if ( a3 ) // alias: v4
+		sub_14246@L0x14271| *a3 = 0; // alias: v4
+		sub_2F36@L0x2f36| [DECLARATION] // alias: i
+		sub_2F36@L0x2f36| FILE *__fastcall sub_2F36(char *a1, const char *a2) // alias: i
+		sub_2F36@L0x2f3c| if ( (unsigned int)sub_144A0(a1, &stat_buf) || (stat_buf.st_mode & 0x4000) == 0 ) // alias: i
+		sub_2F36@L0x2f3d| return fopen(a1, a2); // alias: i
+		sub_36E0@L0x36e0| [DECLARATION] // alias: a2
+		sub_36E0@L0x36e0| char *__fastcall sub_36E0(const char *a1) // alias: a2
+		sub_36E0@L0x36e5| v1 = strlen(a1); // alias: a2
+		sub_36E0@L0x36e7| strcpy(dest, a1); // alias: a2
+		sub_3D12@L0x3d12| [DECLARATION] // alias: v4
+		sub_3D12@L0x3d12| __int64 __fastcall sub_3D12(FILE *a1, _BYTE *a2) // alias: v4
+		sub_3D12@L0x3d18| result = (unsigned __int8)*a2; // alias: v4
+		sub_3D12@L0x3d1b| fputc((char)*a2, a1); // alias: v4
+		sub_3D12@L0x3d1c| if ( *a2 == 32 ) // alias: v4
+		sub_3D12@L0x3d1e| while ( *a2 == 32 ) // alias: v4
+		sub_3D12@L0x3d1f| ++a2; // alias: v4
+		sub_3D12@L0x3d23| ++a2; // alias: v4
+		sub_6573@L0x6573| [DECLARATION] // alias: i
+		sub_6573@L0x6573| const char *__fastcall sub_6573(const char *a1) // alias: i
+		sub_6573@L0x6577| for ( i = &a1[strlen(a1)]; i > a1; --i ) // alias: i
+		sub_7817@L0x7817| [DECLARATION] // alias: i
+		sub_7817@L0x7817| unsigned __int64 __fastcall sub_7817(__int64 *a1, const char *a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6) // alias: i
+		sub_7817@L0x7825| sub_2FD9(qword_21C6F0, (__int64)a2, a1[200], a4, a5, a6, *((double *)a1 + 200), a1[200]); // alias: i
+		sub_7C1A@L0x7c1a| [DECLARATION] // alias: v4
+		sub_7C1A@L0x7c1a| char *__fastcall sub_7C1A(char *a1, unsigned int a2) // alias: v4
+		sub_7C1A@L0x7c23| v4 = sub_388C(a1); // alias: v4
+		sub_7C1A@L0x7c26| if ( (int)sub_377C(a1) > 2 && a1[strlen(a1) - 1] == 115 ) // alias: v4
+		sub_7C1A@L0x7c28| src = sub_36E0(a1); // alias: v4
+		sub_7C1A@L0x7c4b| v7 = sub_38F3(a1); // alias: v4
+		sub_7C1A@L0x7c4e| srca = &a1[*v7]; // alias: v4
+		sub_80D2@L0x80d2| [DECLARATION] // alias: i
+		sub_80D2@L0x80d2| char **__fastcall sub_80D2(char **a1, const char **a2) // alias: i
+		sub_80D2@L0x80d9| *a1 = (char *)off_21B278; // alias: i
+		sub_80D2@L0x80db| *a1 = sub_36E0(*a2); // alias: i
+		sub_80D2@L0x80dd| ++a1; // alias: i
+		sub_80D2@L0x80df| result = a1; // alias: i
+		sub_80D2@L0x80e0| *a1 = 0; // alias: i
+		sub_9CB7@L0x9cb7| [DECLARATION] // alias: v52
+		sub_9CB7@L0x9cb7| unsigned __int64 __fastcall sub_9CB7(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6) // alias: v52
+		sub_9CB7@L0x9ce2| sub_2FD9("(%s) = %s", *(_QWORD *)a1, *(_QWORD *)(a1 + 8), a4, a5, a6); // alias: v52
+		sub_A11E@L0xa11e| [DECLARATION] // alias: v52
+		sub_A11E@L0xa11e| __int64 __fastcall sub_A11E(__int64 *a1, int a2, int a3, int a4, int a5, int a6) // alias: v52
+		sub_A11E@L0xa142| sub_2FD9((unsigned int)"%sinterpolated table with points\n", off_21B188[0], a3, a4, a5, a6); // alias: v52
+		sub_A831@L0xa831| [DECLARATION] // alias: v4
+		sub_A831@L0xa831| int __fastcall sub_A831(__int64 a1, const char *a2, __int64 a3, __int64 *a4) // alias: v4
+		sub_A831@L0xa845| a2 = (const char *)a1; // alias: i
+		sub_A831@L0xa846| sub_2FD9("\t%s = ", a1, v4, v5, v6, v7); // alias: i
+		sub_A831@L0xa84f| a2 = (const char *)a3; // alias: v4
+		sub_A831@L0xa850| sub_2FD9("\n\t%s = ", a3, v8, v9, v10, v11); // alias: v4
+		sub_BB3D@L0xbb3d| [DECLARATION] // alias: i
+		sub_BB3D@L0xbb3d| unsigned __int64 __fastcall sub_BB3D(const char *a1, __int64 a2, double a3) // alias: i
+		sub_BB3D@L0xbb52| if ( (_DWORD)a2 && (!v17 || !(unsigned int)sub_3E06((unsigned int)*a1)) ) // alias: i
+		sub_BB3D@L0xbb54| if ( strpbrk(a1, "+-") ) // alias: i
+		sub_BB3D@L0xbb56| sub_2FD9(" (%s)", (__int64)a1, v6, v7, v8, v9, v15); // alias: i
+		sub_BB3D@L0xbb58| else if ( !(_DWORD)a2 || unk_21D9F8 || strncmp(a1, "1|", 2u) || !(unsigned int)sub_A90C(a1) || v17 || v16 ) // alias: i
+		sub_BB3D@L0xbb5a| if ( v17 && (unsigned int)sub_3E06((unsigned int)*a1) ) // alias: i
+		sub_BB3D@L0xbb5c| sub_3145(a1); // alias: i
+		sub_BB3D@L0xbb5e| else if ( (unsigned int)sub_3E06((unsigned int)*a1) ) // alias: i
+		sub_BB3D@L0xbb60| sub_2FD9(" * %s", (__int64)a1, v10, v11, v12, v13, v15); // alias: i
+		sub_BB3D@L0xbb64| sub_2FD9(" %s", (__int64)a1, v10, v11, v12, v13, v15); // alias: i
+		sub_BB3D@L0xbb69| sub_3145(a1 + 1); // alias: i
+		sub_C14E@L0xc14e| [DECLARATION] // alias: v8
+		sub_C14E@L0xc14e| unsigned __int64 __fastcall sub_C14E(const char **a1, int a2) // alias: v8
+		sub_C14E@L0xc169| if ( a2 ) // alias: v8
+		sub_C14E@L0xc16e| if ( a2 ) // alias: v8
+		sub_CCFE@L0xccfe| [DECLARATION] // alias: i
+		sub_CCFE@L0xcd01| const char *a3, // alias: i
+		sub_CCFE@L0xcd1b| v15 = strstr(a3, a2) != 0; // alias: i
+		sub_CCFE@L0xcd29| *((_QWORD *)*a6 + 2 * *a9) = a3; // alias: i
+		sub_F834@L0xf834| [DECLARATION] // alias: v8
+		sub_F834@L0xf834| const char **__fastcall sub_F834(int a1) // alias: v8
+		sub_F834@L0xf83c| if ( a1 ) // alias: v8
+			sub_2FD9@L0x2fd9| [DECLARATION] // alias: i
+			sub_2FD9@L0x2fd9| unsigned __int64 sub_2FD9(const char *a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, ...) // alias: i
+			sub_2FD9@L0x2fe6| v11 = a4; // alias: i
+			sub_3145@L0x3145| [DECLARATION] // alias: i
+			sub_3145@L0x3145| int __fastcall sub_3145(const char *a1) // alias: i
+			sub_3145@L0x3149| fputs(a1, stdout); // alias: i
+			sub_3145@L0x314c| return fputs(a1, qword_21B9B8); // alias: i
+			sub_388C@L0x388c| [DECLARATION] // alias: v4
+			sub_388C@L0x388c| __int64 __fastcall sub_388C(const char *a1) // alias: v4
+			sub_388C@L0x3890| for ( i = qword_21CD80[(unsigned int)sub_3832(a1)]; i; i = *(_QWORD *)(i + 32) ) // alias: v4
+			sub_388C@L0x3892| if ( !strcmp(a1, *(const char **)i) ) // alias: v4
+			sub_38F3@L0x38f3| [DECLARATION] // alias: v4
+			sub_38F3@L0x38f3| int *__fastcall sub_38F3(const char *a1) // alias: v4
+			sub_38F3@L0x38fb| for ( i = (int *)qword_21D1A0[*a1 & 0x7F]; i; i = (int *)*((_QWORD *)i + 5) ) // alias: v4
+			sub_38F3@L0x38fd| if ( v2 < *i && !strncmp(a1, *((const char **)i + 1), *i) ) // alias: v4
+
+---- Caller Trace (Backward) ----
+
+================================================================================

@@ -521,14 +521,14 @@ if __name__ == '__main__':
     )
     
     parser.add_argument(
-        '--gt_path',
+        '-g','--gt_path',
         type=str,
         required=True,
         help='Ground-Truth 根目录（将递归查找所有 .json 文件）'
     )
     
     parser.add_argument(
-        '--pred_path',
+        '-p','--pred_path',
         type=str,
         required=True,
         help='预测结果根目录（将递归查找所有 .jsonl 文件）'

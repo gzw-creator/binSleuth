@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""
-使用 IDA Pro 反编译二进制文件并提取函数信息
-"""
-
 import idapro
 import idautils
 import idc
@@ -19,8 +15,10 @@ import argparse
 import shutil
 import tempfile
 import subprocess
+import concurrent.futures
+from tqdm import tqdm
+from collections import Counter
 
-# 架构到 strip 命令的映射
 STRIP_COMMANDS = {
     'x86_64': 'strip',
     'x86_32': 'strip',
@@ -29,10 +27,6 @@ STRIP_COMMANDS = {
 }
 
 def detect_architecture(binary_path):
-    """
-    使用 file 命令检测二进制文件的架构
-    返回: 'x86_64', 'x86_32', 'arm_32', 'mips_32', 或 None
-    """
     try:
         result = subprocess.run(['file', binary_path], 
                               capture_output=True, text=True, timeout=5)
@@ -54,21 +48,11 @@ def detect_architecture(binary_path):
 
 
 def get_function_assembly(func_ea):
-    """
-    获取函数的汇编代码
-    
-    Args:
-        func_ea: 函数地址
-        
-    Returns:
-        list: 汇编指令列表
-    """
     assembly = []
     func = ida_funcs.get_func(func_ea)
     if not func:
         return assembly
     
-    # 遍历函数中的所有指令
     for head_ea in idautils.Heads(func.start_ea, func.end_ea):
         if idc.is_code(idc.get_full_flags(head_ea)):
             # 获取反汇编文本
@@ -79,15 +63,6 @@ def get_function_assembly(func_ea):
 
 
 def get_function_decompiled_code(func_ea):
-    """
-    获取函数的反编译 C 代码
-    
-    Args:
-        func_ea: 函数地址
-        
-    Returns:
-        str: 反编译的 C 代码
-    """
     try:
         cfunc = decompile(func_ea)
         if cfunc is None:
@@ -110,15 +85,6 @@ def get_function_decompiled_code(func_ea):
 
 
 def get_variable_metadata(func_ea):
-    """
-    获取函数的局部变量元数据
-    
-    Args:
-        func_ea: 函数地址
-        
-    Returns:
-        dict: 变量元数据
-    """
     var_metadata = {}
     
     try:
@@ -149,15 +115,6 @@ def get_variable_metadata(func_ea):
 
 
 def get_args_metadata(func_ea):
-    """
-    获取函数参数的元数据
-    
-    Args:
-        func_ea: 函数地址
-        
-    Returns:
-        dict: 参数元数据
-    """
     args_metadata = {}
     
     try:
@@ -190,16 +147,6 @@ def get_args_metadata(func_ea):
 
 
 def analyze_binary(binary_path, output_dir):
-    """
-    使用 IDA Pro 分析二进制文件并提取函数数据
-    
-    Args:
-        binary_path: 二进制文件路径
-        output_dir: 输出目录
-        
-    Returns:
-        bool: 是否成功
-    """
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
 
@@ -209,18 +156,15 @@ def analyze_binary(binary_path, output_dir):
     db_opened = False
     
     try:
-        # 打开数据库
         idapro.open_database(binary_path, run_auto_analysis=True)
         db_opened = True
         
         res = {}
         
-        # 遍历所有函数
         for seg_idx in range(ida_segment.get_segm_qty()):
             seg = ida_segment.getnseg(seg_idx)
             if seg:
                 seg_name = ida_segment.get_segm_name(seg)
-                # 只处理代码段
                 if "text" in seg_name.lower():
                     for func_ea in idautils.Functions(seg.start_ea, seg.end_ea):
                         func_name = idc.get_func_name(func_ea)
@@ -229,16 +173,12 @@ def analyze_binary(binary_path, output_dir):
                         if not func:
                             continue
                         
-                        # # 获取汇编代码
                         # assembly = get_function_assembly(func_ea)
                         
-                        # 获取反编译代码
                         decompiled_code = get_function_decompiled_code(func_ea)
                         
-                        # # 获取变量元数据
                         # var_metadata = get_variable_metadata(func_ea)
                         
-                        # 获取参数元数据
                         # args_metadata = get_args_metadata(func_ea)
                         
                         res[func_name] = {
@@ -249,7 +189,6 @@ def analyze_binary(binary_path, output_dir):
                             }
                         }
         
-        # 保存结果
         with open(output_file_path, 'w') as f:
             json.dump(res, f, indent=4)
         
@@ -269,10 +208,47 @@ def analyze_binary(binary_path, output_dir):
                 print(f"  ! Warning: Error closing database: {e}")
 
 
+def analyze_file_worker(args):
+    binary_file_path, unstrip_output_dir, strip_output_dir = args
+    result = {
+        "file": binary_file_path,
+        "unstrip_success": 0,
+        "unstrip_failed": 0,
+        "strip_success": 0,
+        "strip_failed": 0
+    }
+    # 1. 分析 unstripped 版本
+    if analyze_binary(binary_file_path, unstrip_output_dir):
+        result["unstrip_success"] = 1
+        # 2. 创建 stripped 版本并分析
+        with tempfile.TemporaryDirectory() as temp_dir:
+            stripped_file_path = os.path.join(temp_dir, os.path.basename(binary_file_path))
+            shutil.copy2(binary_file_path, stripped_file_path)
+            arch = detect_architecture(binary_file_path)
+            if arch is None:
+                result["strip_failed"] = 1
+            else:
+                strip_cmd = STRIP_COMMANDS.get(arch, 'strip')
+                try:
+                    proc = subprocess.run([strip_cmd, '-s', stripped_file_path],
+                                         capture_output=True, text=True, timeout=30)
+                    if proc.returncode == 0:
+                        if analyze_binary(stripped_file_path, strip_output_dir):
+                            result["strip_success"] = 1
+                        else:
+                            result["strip_failed"] = 1
+                    else:
+                        result["strip_failed"] = 1
+                except Exception:
+                    result["strip_failed"] = 1
+    else:
+        result["unstrip_failed"] = 1
+    return result
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="使用 IDA Pro 反编译二进制文件并提取函数信息")
-    parser.add_argument('--binary_path', required=True, help="二进制文件或目录路径")
-    parser.add_argument('--output_dir', required=True, help="输出 JSON 文件的目录")
+    parser.add_argument('-i','--binary_path', required=True, help="二进制文件或目录路径")
+    parser.add_argument('-o','--output_dir', required=True, help="输出 JSON 文件的目录")
     
     args = parser.parse_args()
 
@@ -284,60 +260,33 @@ if __name__ == "__main__":
     strip_failed = 0
 
     if os.path.isdir(args.binary_path):
-        # 递归遍历目录
+        file_args = []
         for root, _, files in os.walk(args.binary_path):
             for file in files:
                 binary_file_path = os.path.join(root, file)
                 relative_path = os.path.relpath(root, args.binary_path)
-                
-                # 构建输出目录
                 if relative_path == '.':
                     unstrip_output_dir = os.path.join(args.output_dir, 'unstrip')
                     strip_output_dir = os.path.join(args.output_dir, 'strip')
                 else:
                     unstrip_output_dir = os.path.join(args.output_dir, 'unstrip', relative_path)
                     strip_output_dir = os.path.join(args.output_dir, 'strip', relative_path)
-
-                total_files += 1
-                print(f"\n[{total_files}] Processing: {binary_file_path}")
-                
-                # 1. 分析 unstripped 版本
-                print(f"  → Analyzing unstripped version...")
-                if analyze_binary(binary_file_path, unstrip_output_dir):
-                    unstrip_success += 1
-                else:
-                    unstrip_failed += 1
-                    continue
-                
-                # 2. 创建 stripped 版本并分析
-                with tempfile.TemporaryDirectory() as temp_dir:
-                    stripped_file_path = os.path.join(temp_dir, file)
-                    shutil.copy2(binary_file_path, stripped_file_path)
-                    
-                    # 检测架构
-                    arch = detect_architecture(binary_file_path)
-                    if arch is None:
-                        print(f"  ✗ Cannot detect architecture, skipping strip")
-                        strip_failed += 1
-                        continue
-                    
-                    strip_cmd = STRIP_COMMANDS.get(arch, 'strip')
-                    print(f"  → Stripping symbols (arch: {arch}, using: {strip_cmd})...")
-                    
-                    result = subprocess.run([strip_cmd, '-s', stripped_file_path], 
-                                          capture_output=True, text=True, timeout=30)
-                    
-                    if result.returncode != 0:
-                        print(f"  ✗ Strip failed: {result.stderr}")
-                        strip_failed += 1
-                        continue
-                    
-                    print(f"  → Analyzing stripped version...")
-                    if analyze_binary(stripped_file_path, strip_output_dir):
-                        strip_success += 1
-                    else:
-                        strip_failed += 1
-                    
+                file_args.append((binary_file_path, unstrip_output_dir, strip_output_dir))
+        total_files = len(file_args)
+        stats = Counter()
+        print(f"\nTotal files to process: {total_files}")
+        with concurrent.futures.ProcessPoolExecutor() as executor:
+            results = []
+            for res in tqdm(executor.map(analyze_file_worker, file_args), total=total_files, desc="Analyzing"):
+                results.append(res)
+                stats["unstrip_success"] += res["unstrip_success"]
+                stats["unstrip_failed"] += res["unstrip_failed"]
+                stats["strip_success"] += res["strip_success"]
+                stats["strip_failed"] += res["strip_failed"]
+        unstrip_success = stats["unstrip_success"]
+        unstrip_failed = stats["unstrip_failed"]
+        strip_success = stats["strip_success"]
+        strip_failed = stats["strip_failed"]
     else:
         # 单个文件
         total_files = 1

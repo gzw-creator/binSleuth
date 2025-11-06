@@ -1,1114 +1,5001 @@
 [
     {
         "iteration": 1,
-        "old_name": "sub_8C6E",
-        "new_name": "compute_powered_value_or_reset",
-        "address": "0x8c6e",
+        "old_name": "sub_E6AA",
+        "new_name": "print_version_and_config_info",
+        "address": "0xe6aa",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_E6AA",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_E2E7",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_EB69",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
     },
     {
         "iteration": 2,
-        "old_name": "sub_3D12",
-        "new_name": "write_compressed_string",
-        "address": "0x3d12",
+        "old_name": "sub_3A9B",
+        "new_name": "free_function_resources",
+        "address": "0x3a9b",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3A9B",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_49D7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_4D4F",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_5D8C",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
     },
     {
         "iteration": 3,
-        "old_name": "sub_2E6A",
-        "new_name": "c\ngrow_or_alloc_buffer",
-        "address": "0x2e6a",
+        "old_name": "sub_A90C",
+        "new_name": "validate_pipe_number_format",
+        "address": "0xa90c",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_A90C",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_BCEA",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_FE6C",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_BB3D",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
     },
     {
         "iteration": 4,
-        "old_name": "sub_A90C",
-        "new_name": "validate_pipe_number",
-        "address": "0xa90c",
+        "old_name": "sub_8627",
+        "new_name": "compare_string_arrays_with_filter",
+        "address": "0x8627",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8627",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_8A28",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_8AD3",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_9277",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_937B",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_BCEA",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F91F",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_FE6C",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_8756",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
     },
     {
         "iteration": 5,
-        "old_name": "sub_10FE9",
-        "new_name": "close_file_with_newline",
-        "address": "0x10fe9",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 6,
-        "old_name": "sub_144A0",
-        "new_name": "get_file_stats",
-        "address": "0x144a0",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 7,
-        "old_name": "sub_85BF",
-        "new_name": "return_zero",
-        "address": "0x85bf",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 8,
-        "old_name": "sub_3E06",
-        "new_name": "is_char_in_table",
-        "address": "0x3e06",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 9,
-        "old_name": "sub_DB68",
-        "new_name": "locate_units_file",
-        "address": "0xdb68",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 10,
-        "old_name": "sub_EB2F",
-        "new_name": "print_units_file_path",
-        "address": "0xeb2f",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 11,
-        "old_name": "sub_65DB",
-        "new_name": "parse_units_file",
-        "address": "0x65db",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 12,
-        "old_name": "sub_3D6C",
-        "new_name": "parse_command_args",
-        "address": "0x3d6c",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 13,
-        "old_name": "sub_F7D2",
-        "new_name": "route_or_process_input",
-        "address": "0xf7d2",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 14,
-        "old_name": "sub_10E61",
-        "new_name": "parse_locale_map_file",
-        "address": "0x10e61",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 15,
-        "old_name": "sub_B42C",
-        "new_name": "format_and_round_number",
-        "address": "0xb42c",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 16,
-        "old_name": "sub_3E36",
-        "new_name": "validate_unit_name",
-        "address": "0x3e36",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 17,
-        "old_name": "sub_D67B",
-        "new_name": "trim_exe_extension",
-        "address": "0xd67b",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 18,
-        "old_name": "sub_4056",
-        "new_name": "validate_and_register_unit",
-        "address": "0x4056",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 19,
-        "old_name": "sub_3145",
-        "new_name": "write_output_duplicate",
-        "address": "0x3145",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 20,
-        "old_name": "sub_10C80",
-        "new_name": "init_locale_settings",
-        "address": "0x10c80",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 21,
-        "old_name": "sub_AC2B",
-        "new_name": "parse_number_format_spec",
-        "address": "0xac2b",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 22,
-        "old_name": "sub_80D2",
-        "new_name": "copy_and_transform_array",
-        "address": "0x80d2",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 23,
-        "old_name": "sub_D55E",
-        "new_name": "prompt_user_input",
-        "address": "0xd55e",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 24,
-        "old_name": "sub_33A3",
-        "new_name": "read_continuation_lines",
-        "address": "0x33a3",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 25,
-        "old_name": "sub_3CC9",
-        "new_name": "extract_after_hash",
-        "address": "0x3cc9",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 26,
-        "old_name": "sub_8DFC",
-        "new_name": "swap_and_normalize_arrays",
-        "address": "0x8dfc",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 27,
-        "old_name": "sub_F834",
-        "new_name": "validate_unit_lists",
-        "address": "0xf834",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 28,
-        "old_name": "sub_10737",
-        "new_name": "handle_unit_commands",
-        "address": "0x10737",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 29,
-        "old_name": "sub_DB11",
-        "new_name": "log_check_status",
-        "address": "0xdb11",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 30,
-        "old_name": "sub_3C89",
-        "new_name": "validate_and_process_header",
-        "address": "0x3c89",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 31,
-        "old_name": "sub_CCFE",
-        "new_name": "filter_and_add_to_list",
-        "address": "0xccfe",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 32,
-        "old_name": "sub_1230E",
-        "new_name": "process_special_case_or_offset",
-        "address": "0x1230e",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 33,
-        "old_name": "sub_39F6",
-        "new_name": "find_node_by_name",
-        "address": "0x39f6",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 34,
-        "old_name": "sub_85CE",
-        "new_name": "contains_exclamation_mark",
-        "address": "0x85ce",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 35,
-        "old_name": "sub_3A4C",
-        "new_name": "update_pointer_table",
-        "address": "0x3a4c",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 36,
-        "old_name": "sub_14490",
-        "new_name": "register_atexit_handler",
-        "address": "0x14490",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 37,
-        "old_name": "sub_B918",
-        "new_name": "compare_rounded_values",
-        "address": "0xb918",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 38,
-        "old_name": "sub_38F3",
-        "new_name": "find_longest_matching_entry",
-        "address": "0x38f3",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 39,
-        "old_name": "sub_9BC4",
-        "new_name": "process_and_write_strings",
-        "address": "0x9bc4",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 40,
-        "old_name": "sub_65C2",
-        "new_name": "is_forward_slash",
-        "address": "0x65c2",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 41,
-        "old_name": "sub_36E0",
-        "new_name": "duplicate_string",
-        "address": "0x36e0",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 42,
-        "old_name": "sub_3A9B",
-        "new_name": "free_struct_members",
-        "address": "0x3a9b",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 43,
-        "old_name": "sub_D012",
-        "new_name": "get_terminal_width",
-        "address": "0xd012",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 44,
-        "old_name": "sub_388C",
-        "new_name": "find_string_in_table",
-        "address": "0x388c",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 45,
-        "old_name": "sub_8627",
-        "new_name": "compare_string_lists",
-        "address": "0x8627",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 46,
-        "old_name": "sub_F131",
-        "new_name": "c\nprint_indented_caret",
-        "address": "0xf131",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 47,
-        "old_name": "sub_486A",
-        "new_name": "copy_object_data",
-        "address": "0x486a",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 48,
-        "old_name": "sub_E674",
-        "new_name": "show_usage_and_exit",
-        "address": "0xe674",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 49,
-        "old_name": "sub_8EE7",
-        "new_name": "c\napproximate_fraction",
-        "address": "0x8ee7",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 50,
-        "old_name": "sub_7817",
-        "new_name": "format_duplicate_strings",
-        "address": "0x7817",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 51,
-        "old_name": "sub_E0B3",
-        "new_name": "validate_home_directory",
-        "address": "0xe0b3",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 52,
-        "old_name": "sub_11F15",
-        "new_name": "decrement_and_free",
-        "address": "0x11f15",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 53,
-        "old_name": "sub_398A",
-        "new_name": "c\nfind_string_in_table",
-        "address": "0x398a",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 54,
-        "old_name": "sub_8801",
-        "new_name": "expand_string_array_with_power",
-        "address": "0x8801",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 55,
-        "old_name": "sub_3520",
-        "new_name": "read_and_concatenate_lines",
-        "address": "0x3520",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 56,
-        "old_name": "sub_937B",
-        "new_name": "validate_and_interpolate_values",
-        "address": "0x937b",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 57,
-        "old_name": "sub_7FF8",
-        "new_name": "transfer_string_array",
-        "address": "0x7ff8",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 58,
-        "old_name": "sub_11F51",
-        "new_name": "allocate_with_double_value",
-        "address": "0x11f51",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 59,
-        "old_name": "sub_7728",
-        "new_name": "initialize_array_fields",
-        "address": "0x7728",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 60,
-        "old_name": "sub_2E60",
-        "new_name": "call_sub_2dd0_wrapper",
-        "address": "0x2e60",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 61,
-        "old_name": "sub_A11E",
-        "new_name": "print_interpolated_table",
-        "address": "0xa11e",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 62,
-        "old_name": "sub_E57B",
-        "new_name": "c\ndisplay_help_message",
-        "address": "0xe57b",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 63,
-        "old_name": "sub_7A79",
-        "new_name": "sort_array_segments",
-        "address": "0x7a79",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 64,
-        "old_name": "sub_42D4",
-        "new_name": "update_or_add_prefix_entry",
-        "address": "0x42d4",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 65,
-        "old_name": "sub_123BE",
-        "new_name": "parse_expression_or_error",
-        "address": "0x123be",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 66,
-        "old_name": "sub_3BE4",
-        "new_name": "trim_whitespace",
-        "address": "0x3be4",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 67,
-        "old_name": "sub_82A1",
-        "new_name": "process_string_array_or_fallback",
-        "address": "0x82a1",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 68,
-        "old_name": "sub_3726",
-        "new_name": "duplicate_substring",
-        "address": "0x3726",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 69,
-        "old_name": "sub_F16A",
-        "new_name": "validate_and_print_error",
-        "address": "0xf16a",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 70,
-        "old_name": "sub_81A8",
-        "new_name": "multiply_and_transfer_arrays",
-        "address": "0x81a8",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 71,
-        "old_name": "sub_F91F",
-        "new_name": "validate_unit_definitions",
-        "address": "0xf91f",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 72,
-        "old_name": "sub_F376",
-        "new_name": "validate_and_process_unit_list",
-        "address": "0xf376",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 73,
-        "old_name": "sub_84B7",
-        "new_name": "process_string_array_wrapper",
-        "address": "0x84b7",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 74,
-        "old_name": "sub_5D8C",
-        "new_name": "parse_units_table_definition",
-        "address": "0x5d8c",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 75,
-        "old_name": "sub_87BC",
-        "new_name": "process_and_sort_array",
-        "address": "0x87bc",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 76,
-        "old_name": "sub_A4FE",
-        "new_name": "handle_function_error_or_eval",
-        "address": "0xa4fe",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 77,
-        "old_name": "sub_8756",
-        "new_name": "compare_string_lists_or",
-        "address": "0x8756",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 78,
-        "old_name": "sub_D637",
-        "new_name": "file_exists_and_readable",
-        "address": "0xd637",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 79,
-        "old_name": "sub_2FD9",
-        "new_name": "log_formatted_message",
-        "address": "0x2fd9",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 80,
-        "old_name": "sub_D960",
-        "new_name": "get_units_data_dir",
-        "address": "0xd960",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 81,
-        "old_name": "sub_14237",
-        "new_name": "noop_wrapper",
-        "address": "0x14237",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 82,
-        "old_name": "sub_11EAE",
-        "new_name": "allocate_new_unit",
-        "address": "0x11eae",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 83,
-        "old_name": "sub_EB69",
-        "new_name": "parse_command_line_options",
-        "address": "0xeb69",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 84,
-        "old_name": "sub_11FA9",
-        "new_name": "calculate_logarithm_value",
-        "address": "0x11fa9",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 85,
-        "old_name": "sub_3355",
-        "new_name": "replace_non_digits_with_space",
-        "address": "0x3355",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 86,
-        "old_name": "sub_931B",
-        "new_name": "lerp_between_values",
-        "address": "0x931b",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 87,
-        "old_name": "sub_AB2A",
-        "new_name": "generate_number_format",
-        "address": "0xab2a",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 88,
-        "old_name": "sub_E6AA",
-        "new_name": "display_version_and_config_info",
-        "address": "0xe6aa",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 89,
-        "old_name": "sub_909C",
-        "new_name": "compute_power_or_fraction",
-        "address": "0x909c",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 90,
-        "old_name": "sub_10D26",
-        "new_name": "process_node_reference",
-        "address": "0x10d26",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 91,
-        "old_name": "sub_11028",
-        "new_name": "initialize_log_file",
-        "address": "0x11028",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 92,
-        "old_name": "sub_13A81",
-        "new_name": "parse_token_or_operator",
-        "address": "0x13a81",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 93,
-        "old_name": "sub_7768",
-        "new_name": "free_double_array_elements",
-        "address": "0x7768",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 94,
-        "old_name": "sub_3103",
-        "new_name": "write_char_or_log",
-        "address": "0x3103",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 95,
-        "old_name": "sub_8565",
-        "new_name": "is_dimensionless_value",
-        "address": "0x8565",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 96,
-        "old_name": "sub_4499",
-        "new_name": "parse_definition_brackets",
-        "address": "0x4499",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 97,
-        "old_name": "sub_D148",
-        "new_name": "count_newlines",
-        "address": "0xd148",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 98,
-        "old_name": "sub_D08E",
-        "new_name": "get_paged_output_or_stdout",
-        "address": "0xd08e",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 99,
-        "old_name": "sub_3210",
-        "new_name": "sanitize_string_chars",
-        "address": "0x3210",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 100,
-        "old_name": "sub_49D7",
-        "new_name": "register_or_redefine_function",
-        "address": "0x49d7",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 101,
-        "old_name": "sub_2F36",
-        "new_name": "c\nopen_file_or_fail",
-        "address": "0x2f36",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 102,
-        "old_name": "sub_472D",
-        "new_name": "parse_interval_bounds",
-        "address": "0x472d",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 103,
-        "old_name": "sub_C14E",
-        "new_name": "validate_function_definition",
-        "address": "0xc14e",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 104,
-        "old_name": "sub_4D4F",
-        "new_name": "parse_and_validate_function_definition",
-        "address": "0x4d4f",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 105,
-        "old_name": "sub_1209B",
-        "new_name": "process_angle_conversion",
-        "address": "0x1209b",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 106,
-        "old_name": "sub_B785",
-        "new_name": "calculate_log_based_threshold",
-        "address": "0xb785",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 107,
-        "old_name": "sub_13A4E",
-        "new_name": "compute_factorial",
-        "address": "0x13a4e",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 108,
-        "old_name": "sub_D185",
-        "new_name": "list_filtered_units",
-        "address": "0xd185",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 109,
-        "old_name": "sub_A3E6",
-        "new_name": "log_or_print_table",
-        "address": "0xa3e6",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 110,
-        "old_name": "sub_2E20",
-        "new_name": "initialize_atexit_handler",
-        "address": "0x2e20",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 111,
-        "old_name": "sub_8B58",
-        "new_name": "duplicate_string_groups",
-        "address": "0x8b58",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 112,
-        "old_name": "sub_E2E7",
-        "new_name": "open_env_or_default_file",
-        "address": "0xe2e7",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 113,
-        "old_name": "sub_FE6C",
-        "new_name": "format_rounded_value_with_units",
-        "address": "0xfe6c",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 114,
-        "old_name": "sub_3832",
-        "new_name": "compute_string_hash",
-        "address": "0x3832",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 115,
         "old_name": "sub_7C1A",
         "new_name": "normalize_word_form",
         "address": "0x7c1a",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_7C1A",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_388C",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_38F3",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_7C1A",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_82A1",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_9BC4",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_7C1A",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_82A1",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9BC4",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
     },
     {
-        "iteration": 116,
-        "old_name": "sub_14246",
-        "new_name": "parse_expression_or_error_wrapper",
-        "address": "0x14246",
+        "iteration": 6,
+        "old_name": "sub_11FA9",
+        "new_name": "apply_logarithm_conversion",
+        "address": "0x11fa9",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_11FA9",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
     },
     {
-        "iteration": 117,
-        "old_name": "sub_367D",
-        "new_name": "alloc_or_die",
-        "address": "0x367d",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 118,
-        "old_name": "sub_8AD3",
-        "new_name": "check_dimensionless_values",
-        "address": "0x8ad3",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 119,
+        "iteration": 7,
         "old_name": "sub_2DD0",
         "new_name": "return_zero",
         "address": "0x2dd0",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": null,
+        "variable_count": 0
     },
     {
-        "iteration": 120,
-        "old_name": "sub_BB3D",
-        "new_name": "log_formatted_value_or_duplicate",
-        "address": "0xbb3d",
+        "iteration": 8,
+        "old_name": "sub_D55E",
+        "new_name": "read_and_validate_input",
+        "address": "0xd55e",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D55E",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_3355",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_377C",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
     },
     {
-        "iteration": 121,
-        "old_name": "sub_8A28",
-        "new_name": "validate_and_cleanup_list",
-        "address": "0x8a28",
+        "iteration": 9,
+        "old_name": "sub_11028",
+        "new_name": "initialize_log_file",
+        "address": "0x11028",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_11028",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
     },
     {
-        "iteration": 122,
-        "old_name": "sub_6573",
-        "new_name": "extract_filename",
-        "address": "0x6573",
+        "iteration": 10,
+        "old_name": "sub_3BE4",
+        "new_name": "trim_whitespace",
+        "address": "0x3be4",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3BE4",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_10D26",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_4D4F",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F7D2",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F834",
+                    "depth": -2
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10737",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10D26",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10E61",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_3C89",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_3D6C",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_4499",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_49D7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_4D4F",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_5D8C",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_FE6C",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
     },
     {
-        "iteration": 123,
-        "old_name": "sub_3195",
-        "new_name": "check_trailing_underscore",
-        "address": "0x3195",
+        "iteration": 11,
+        "old_name": "sub_8801",
+        "new_name": "apply_power_transformation",
+        "address": "0x8801",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8801",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7728",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7768",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_123BE",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_909C",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
     },
     {
-        "iteration": 124,
-        "old_name": "sub_A831",
-        "new_name": "log_conformability_error",
-        "address": "0xa831",
+        "iteration": 12,
+        "old_name": "sub_3D6C",
+        "new_name": "parse_token_pair",
+        "address": "0x3d6c",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3D6C",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_65DB",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
     },
     {
-        "iteration": 125,
-        "old_name": "sub_BCEA",
-        "new_name": "log_reciprocal_conversion",
-        "address": "0xbcea",
+        "iteration": 13,
+        "old_name": "sub_39F6",
+        "new_name": "find_unit_by_name",
+        "address": "0x39f6",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_39F6",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_65DB",
+                    "depth": -2
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10737",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10D26",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_6363",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
     },
     {
-        "iteration": 126,
-        "old_name": "sub_B864",
-        "new_name": "round_to_precision",
-        "address": "0xb864",
+        "iteration": 14,
+        "old_name": "sub_84B7",
+        "new_name": "validate_expression_or_flags",
+        "address": "0x84b7",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_84B7",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_82A1",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_81A8",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_8224",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_8A28",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_8C6E",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_9277",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_937B",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_A4FE",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F16A",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F91F",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_87BC",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
     },
     {
-        "iteration": 127,
-        "old_name": "sub_D73E",
-        "new_name": "find_program_path_or_die",
-        "address": "0xd73e",
+        "iteration": 15,
+        "old_name": "sub_14246",
+        "new_name": "parse_unit_expression",
+        "address": "0x14246",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_14246",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_11F15",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7728",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_81A8",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7768",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_D185",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_82A1",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_937B",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9CB7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_A4FE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F16A",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F91F",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 5
     },
     {
-        "iteration": 128,
+        "iteration": 16,
+        "old_name": "sub_2F36",
+        "new_name": "c\nopen_file_if_valid",
+        "address": "0x2f36",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_2F36",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_65DB",
+                    "depth": -2
+                },
+                {
+                    "name": "initialize_log_file",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10E61",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_65DB",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_D637",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_D73E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_DB68",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_E2E7",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 17,
+        "old_name": "sub_65DB",
+        "new_name": "c\nparse_units_file",
+        "address": "0x65db",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_65DB",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_2E6A",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_3145",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_3210",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_367D",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_3CC9",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_64EB",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_6573",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_65DB",
+                    "depth": -2
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_65DB",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 12
+    },
+    {
+        "iteration": 18,
         "old_name": "sub_8224",
-        "new_name": "normalize_and_transfer_data",
+        "new_name": "normalize_and_merge_units",
         "address": "0x8224",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8224",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_7FF8",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "validate_expression_or_flags",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_82A1",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_937B",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
     },
     {
-        "iteration": 129,
-        "old_name": "sub_A47E",
-        "new_name": "log_unit_list_and_write",
-        "address": "0xa47e",
+        "iteration": 19,
+        "old_name": "sub_F91F",
+        "new_name": "validate_unit_definitions",
+        "address": "0xf91f",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_F91F",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_367D",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7728",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7768",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_8756",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_87BC",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_F834",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_38F3",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_7A79",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_7B22",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 4
     },
     {
-        "iteration": 130,
-        "old_name": "sub_7B22",
-        "new_name": "compare_and_free_strings",
-        "address": "0x7b22",
-        "score": 0.0,
-        "model": "deepseek-v3:671b"
-    },
-    {
-        "iteration": 131,
+        "iteration": 20,
         "old_name": "sub_6363",
-        "new_name": "update_or_create_alias",
+        "new_name": "c\nprocess_unit_list_entry",
         "address": "0x6363",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_6363",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 5
     },
     {
-        "iteration": 132,
-        "old_name": "sub_CFE7",
-        "new_name": "compare_string_pointers",
-        "address": "0xcfe7",
+        "iteration": 21,
+        "old_name": "sub_1209B",
+        "new_name": "process_angle_operation",
+        "address": "0x1209b",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_1209B",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_7728",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7768",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_81A8",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
     },
     {
-        "iteration": 133,
-        "old_name": "sub_9CB7",
-        "new_name": "log_quantity_definition",
-        "address": "0x9cb7",
+        "iteration": 22,
+        "old_name": "sub_10E61",
+        "new_name": "parse_locale_map_file",
+        "address": "0x10e61",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_10E61",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 1
     },
     {
-        "iteration": 134,
-        "old_name": "sub_64EB",
-        "new_name": "check_env_var_in_list",
-        "address": "0x64eb",
+        "iteration": 23,
+        "old_name": "sub_3A4C",
+        "new_name": "update_function_hash_table",
+        "address": "0x3a4c",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3A4C",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_49D7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_4D4F",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_5D8C",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
     },
     {
-        "iteration": 135,
-        "old_name": "sub_A9D3",
-        "new_name": "c\nset_significant_digits",
-        "address": "0xa9d3",
+        "iteration": 24,
+        "old_name": "sub_2E20",
+        "new_name": "init_finalize_helper",
+        "address": "0x2e20",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_2E20",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
     },
     {
-        "iteration": 136,
-        "old_name": "sub_9277",
-        "new_name": "merge_and_compare_lists",
-        "address": "0x9277",
+        "iteration": 25,
+        "old_name": "sub_A4FE",
+        "new_name": "evaluate_function_or_inverse",
+        "address": "0xa4fe",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_A4FE",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_7817",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_87BC",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_937B",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7A79",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_7B22",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
     },
     {
-        "iteration": 137,
+        "iteration": 26,
         "old_name": "sub_377C",
         "new_name": "calculate_string_width",
         "address": "0x377c",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_377C",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_367D",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "normalize_word_form",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_D185",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F7D2",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_FE6C",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "normalize_word_form",
+                    "depth": -1
+                },
+                {
+                    "name": "read_and_validate_input",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9CB7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_D185",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F16A",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
     },
     {
-        "iteration": 138,
+        "iteration": 27,
+        "old_name": "sub_D73E",
+        "new_name": "resolve_program_path",
+        "address": "0xd73e",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D73E",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_6573",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "print_version_and_config_info",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 28,
+        "old_name": "sub_A3E6",
+        "new_name": "c\nformat_and_process_value",
+        "address": "0xa3e6",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_A3E6",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_9CB7",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_A11E",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 29,
+        "old_name": "sub_E57B",
+        "new_name": "show_help_message",
+        "address": "0xe57b",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_E57B",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_EB69",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 30,
+        "old_name": "sub_33A3",
+        "new_name": "read_and_concatenate_lines",
+        "address": "0x33a3",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_33A3",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -2
+                },
+                {
+                    "name": "read_and_validate_input",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_3520",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 31,
+        "old_name": "sub_49D7",
+        "new_name": "define_or_redefine_function",
+        "address": "0x49d7",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_49D7",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_367D",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_398A",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_486A",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_4D4F",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 9
+    },
+    {
+        "iteration": 32,
+        "old_name": "sub_FE6C",
+        "new_name": "c\nprocess_unit_conversion",
+        "address": "0xfe6c",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_FE6C",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_7728",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7768",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_A831",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_B864",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_BB3D",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_2FD9",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_3145",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_7817",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_B918",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 8
+    },
+    {
+        "iteration": 33,
+        "old_name": "sub_D148",
+        "new_name": "count_newlines",
+        "address": "0xd148",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D148",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_10737",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 34,
+        "old_name": "sub_9BC4",
+        "new_name": "process_and_print_output",
+        "address": "0x9bc4",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_9BC4",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_3D12",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7817",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 35,
+        "old_name": "sub_65C2",
+        "new_name": "is_absolute_path",
+        "address": "0x65c2",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_65C2",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "resolve_program_path",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_D960",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 36,
+        "old_name": "sub_937B",
+        "new_name": "evaluate_interpolated_value",
+        "address": "0x937b",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_937B",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_7728",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7768",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_81A8",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_87BC",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7A79",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_7B22",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "evaluate_function_or_inverse",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 37,
+        "old_name": "sub_11F51",
+        "new_name": "allocate_and_set_value",
+        "address": "0x11f51",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_11F51",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 38,
+        "old_name": "sub_7728",
+        "new_name": "initialize_unit_buffer",
+        "address": "0x7728",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_7728",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "evaluate_function_or_inverse",
+                    "depth": -2
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -2
+                },
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -2
+                },
+                {
+                    "name": "apply_power_transformation",
+                    "depth": -1
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -1
+                },
+                {
+                    "name": "parse_unit_expression",
+                    "depth": -1
+                },
+                {
+                    "name": "process_angle_operation",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_11EAE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8A28",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8AD3",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8C6E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 39,
+        "old_name": "sub_38F3",
+        "new_name": "find_longest_prefix_match",
+        "address": "0x38f3",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_38F3",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "normalize_word_form",
+                    "depth": -2
+                },
+                {
+                    "name": "process_and_print_output",
+                    "depth": -2
+                },
+                {
+                    "name": "normalize_word_form",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10737",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_42D4",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 40,
+        "old_name": "sub_13A4E",
+        "new_name": "compute_factorial",
+        "address": "0x13a4e",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_13A4E",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 41,
+        "old_name": "sub_7B22",
+        "new_name": "free_duplicate_strings",
+        "address": "0x7b22",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_7B22",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "evaluate_function_or_inverse",
+                    "depth": -2
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_8A28",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_8C6E",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_9277",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F16A",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -2
+                },
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_87BC",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 42,
+        "old_name": "sub_3210",
+        "new_name": "normalize_special_chars",
+        "address": "0x3210",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3210",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 43,
+        "old_name": "sub_82A1",
+        "new_name": "validate_expression_component",
+        "address": "0x82a1",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_82A1",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7768",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_81A8",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "validate_expression_or_flags",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 44,
+        "old_name": "sub_7768",
+        "new_name": "c\nfree_unit_components",
+        "address": "0x7768",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_7768",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "apply_logarithm_conversion",
+                    "depth": -2
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -2
+                },
+                {
+                    "name": "parse_unit_expression",
+                    "depth": -2
+                },
+                {
+                    "name": "process_angle_operation",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_1230E",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_123BE",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_909C",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_9CB7",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -2
+                },
+                {
+                    "name": "apply_power_transformation",
+                    "depth": -1
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "process_angle_operation",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_11F15",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8A28",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8AD3",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8C6E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9277",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_expression_component",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 45,
+        "old_name": "sub_3832",
+        "new_name": "hash_string_mod101",
+        "address": "0x3832",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3832",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "normalize_word_form",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_10737",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_4056",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_8565",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_85CE",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_F834",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_388C",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_4056",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 46,
+        "old_name": "sub_F7D2",
+        "new_name": "validate_or_process_input",
+        "address": "0xf7d2",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_F7D2",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_F16A",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_87BC",
+                    "depth": 2
+                },
+                {
+                    "name": "sub_A831",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 47,
+        "old_name": "sub_81A8",
+        "new_name": "multiply_and_merge_values",
+        "address": "0x81a8",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_81A8",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_123BE",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_909C",
+                    "depth": -2
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -1
+                },
+                {
+                    "name": "parse_unit_expression",
+                    "depth": -1
+                },
+                {
+                    "name": "process_angle_operation",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8C6E",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_expression_component",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 48,
+        "old_name": "sub_B864",
+        "new_name": "round_to_precision_helper",
+        "address": "0xb864",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_B864",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 49,
+        "old_name": "sub_10C80",
+        "new_name": "init_locale_settings",
+        "address": "0x10c80",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_10C80",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 50,
+        "old_name": "sub_B785",
+        "new_name": "calculate_logarithmic_scale",
+        "address": "0xb785",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_B785",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 51,
+        "old_name": "sub_D637",
+        "new_name": "check_file_exists",
+        "address": "0xd637",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D637",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 52,
+        "old_name": "sub_E0B3",
+        "new_name": "validate_home_directory",
+        "address": "0xe0b3",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_E0B3",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 53,
+        "old_name": "sub_A47E",
+        "new_name": "log_and_cleanup_unit",
+        "address": "0xa47e",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_A47E",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 54,
+        "old_name": "sub_11F15",
+        "new_name": "free_pointer_and_decrement",
+        "address": "0x11f15",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_11F15",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "parse_unit_expression",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_1230E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 55,
+        "old_name": "sub_42D4",
+        "new_name": "redefine_prefix_entry",
+        "address": "0x42d4",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_42D4",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 56,
+        "old_name": "sub_8EE7",
+        "new_name": "approximate_fraction",
+        "address": "0x8ee7",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8EE7",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_909C",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 57,
+        "old_name": "sub_D67B",
+        "new_name": "extract_filename_noext",
+        "address": "0xd67b",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D67B",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_3726",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_6573",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_367D",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 58,
+        "old_name": "sub_8A28",
+        "new_name": "validate_units_or_error",
+        "address": "0x8a28",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8A28",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_87BC",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7A79",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "apply_logarithm_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -1
+                },
+                {
+                    "name": "process_angle_operation",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_909C",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9CB7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 59,
+        "old_name": "sub_814A",
+        "new_name": "copy_units_data",
+        "address": "0x814a",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_814A",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_80D2",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_13A81",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 60,
+        "old_name": "sub_6573",
+        "new_name": "extract_basename",
+        "address": "0x6573",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_6573",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "extract_filename_noext",
+                    "depth": -1
+                },
+                {
+                    "name": "resolve_program_path",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_D960",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 61,
+        "old_name": "sub_3C89",
+        "new_name": "check_tilde_prefix",
+        "address": "0x3c89",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3C89",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_398A",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 62,
+        "old_name": "sub_EB2F",
+        "new_name": "print_units_data_or_error",
+        "address": "0xeb2f",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_EB2F",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 63,
+        "old_name": "sub_AC2B",
+        "new_name": "c\nvalidate_number_format",
+        "address": "0xac2b",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_AC2B",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_367D",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 64,
+        "old_name": "sub_931B",
+        "new_name": "c\ninterpolate_values",
+        "address": "0x931b",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_931B",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 65,
+        "old_name": "sub_10737",
+        "new_name": "handle_unit_command",
+        "address": "0x10737",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_10737",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_388C",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_398A",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_D08E",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_D185",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 4
+    },
+    {
+        "iteration": 66,
+        "old_name": "sub_472D",
+        "new_name": "parse_interval_bounds",
+        "address": "0x472d",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_472D",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_4D4F",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 67,
+        "old_name": "sub_388C",
+        "new_name": "c\nlookup_unit_by_name",
+        "address": "0x388c",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_388C",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "normalize_word_form",
+                    "depth": -2
+                },
+                {
+                    "name": "process_and_print_output",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_8B58",
+                    "depth": -2
+                },
+                {
+                    "name": "validate_expression_component",
+                    "depth": -2
+                },
+                {
+                    "name": "handle_unit_command",
+                    "depth": -1
+                },
+                {
+                    "name": "normalize_word_form",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_4056",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8565",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_85CE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F834",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 68,
+        "old_name": "sub_F16A",
+        "new_name": "validate_unit_or_input",
+        "address": "0xf16a",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_F16A",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_87BC",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7A79",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_or_process_input",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 69,
+        "old_name": "sub_3726",
+        "new_name": "duplicate_substring",
+        "address": "0x3726",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3726",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_367D",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "extract_filename_noext",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_13A81",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 70,
+        "old_name": "sub_F834",
+        "new_name": "validate_unit_lists",
+        "address": "0xf834",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_F834",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 71,
+        "old_name": "sub_D960",
+        "new_name": "get_or_validate_data_dir",
+        "address": "0xd960",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D960",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_367D",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 72,
+        "old_name": "sub_13A81",
+        "new_name": "parse_token_or_literal",
+        "address": "0x13a81",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_13A81",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_398A",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "parse_unit_expression",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 73,
+        "old_name": "sub_367D",
+        "new_name": "safe_malloc_or_die",
+        "address": "0x367d",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_367D",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "c_process_unit_list_entry",
+                    "depth": -1
+                },
+                {
+                    "name": "c_validate_number_format",
+                    "depth": -1
+                },
+                {
+                    "name": "calculate_string_width",
+                    "depth": -1
+                },
+                {
+                    "name": "define_or_redefine_function",
+                    "depth": -1
+                },
+                {
+                    "name": "duplicate_substring",
+                    "depth": -1
+                },
+                {
+                    "name": "get_or_validate_data_dir",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "parse_interval_bounds",
+                    "depth": -1
+                },
+                {
+                    "name": "redefine_prefix_entry",
+                    "depth": -1
+                },
+                {
+                    "name": "resolve_program_path",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_11EAE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_4056",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_486A",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_4D4F",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_5D8C",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_AB2A",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_B42C",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_B918",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_D185",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_DB68",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_E2E7",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 74,
+        "old_name": "sub_10FE9",
+        "new_name": "close_log_file",
+        "address": "0x10fe9",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_10FE9",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "handler",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 75,
+        "old_name": "sub_8756",
+        "new_name": "compare_units_or_components",
+        "address": "0x8756",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8756",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_909C",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_D185",
+                    "depth": -2
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8AD3",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9277",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_BCEA",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_units_or_error",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 76,
+        "old_name": "sub_1230E",
+        "new_name": "handle_token_cleanup",
+        "address": "0x1230e",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_1230E",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "parse_unit_expression",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_123BE",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 77,
+        "old_name": "sub_3145",
+        "new_name": "print_or_log_output",
+        "address": "0x3145",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3145",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_BCEA",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "evaluate_function_or_inverse",
+                    "depth": -1
+                },
+                {
+                    "name": "process_and_print_output",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9CB7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_A11E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_A831",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_BB3D",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_BCEA",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 78,
+        "old_name": "sub_2E6A",
+        "new_name": "grow_or_alloc_buffer",
+        "address": "0x2e6a",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_2E6A",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -2
+                },
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "read_and_validate_input",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "normalize_word_form",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10D26",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_3520",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 79,
+        "old_name": "sub_87BC",
+        "new_name": "validate_and_normalize_units",
+        "address": "0x87bc",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_87BC",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_7A79",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_123BE",
+                    "depth": -2
+                },
+                {
+                    "name": "evaluate_function_or_inverse",
+                    "depth": -1
+                },
+                {
+                    "name": "evaluate_interpolated_value",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_8C6E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9277",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_C14E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_CCFE",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_or_input",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_units_or_error",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 80,
+        "old_name": "sub_3520",
+        "new_name": "read_and_process_line",
+        "address": "0x3520",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3520",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_3355",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "read_and_validate_input",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 81,
+        "old_name": "sub_80D2",
+        "new_name": "copy_string_array_or_default",
+        "address": "0x80d2",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_80D2",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "copy_units_data",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 82,
         "old_name": "sub_2D90",
         "new_name": "get_byte_ptr",
         "address": "0x2d90",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": null,
+        "variable_count": 0
+    },
+    {
+        "iteration": 83,
+        "old_name": "sub_85BF",
+        "new_name": "return_zero",
+        "address": "0x85bf",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": null,
+        "variable_count": 0
+    },
+    {
+        "iteration": 84,
+        "old_name": "sub_4056",
+        "new_name": "register_or_validate_unit",
+        "address": "0x4056",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_4056",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 85,
+        "old_name": "sub_CCFE",
+        "new_name": "filter_and_add_unit_entry",
+        "address": "0xccfe",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_CCFE",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "handle_unit_command",
+                    "depth": -2
+                },
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_D185",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 86,
+        "old_name": "sub_C14E",
+        "new_name": "validate_function_definition",
+        "address": "0xc14e",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_C14E",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 87,
+        "old_name": "sub_486A",
+        "new_name": "copy_function_data",
+        "address": "0x486a",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_486A",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "define_or_redefine_function",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 88,
+        "old_name": "sub_7FF8",
+        "new_name": "merge_string_arrays",
+        "address": "0x7ff8",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_7FF8",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "multiply_and_merge_values",
+                    "depth": -1
+                },
+                {
+                    "name": "normalize_and_merge_units",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 89,
+        "old_name": "sub_AB2A",
+        "new_name": "c\nset_numeric_format",
+        "address": "0xab2a",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_AB2A",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 90,
+        "old_name": "sub_B918",
+        "new_name": "compare_rounded_values",
+        "address": "0xb918",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_B918",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_BCEA",
+                    "depth": -2
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_BB3D",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 91,
+        "old_name": "sub_3355",
+        "new_name": "sanitize_whitespace",
+        "address": "0x3355",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3355",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "read_and_process_line",
+                    "depth": -1
+                },
+                {
+                    "name": "read_and_validate_input",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 92,
+        "old_name": "sub_4D4F",
+        "new_name": "c\nparse_function_definition",
+        "address": "0x4d4f",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_4D4F",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_398A",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 7
+    },
+    {
+        "iteration": 93,
+        "old_name": "sub_7A79",
+        "new_name": "sort_string_arrays",
+        "address": "0x7a79",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_7A79",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "filter_and_add_unit_entry",
+                    "depth": -2
+                },
+                {
+                    "name": "validate_function_definition",
+                    "depth": -2
+                },
+                {
+                    "name": "validate_and_normalize_units",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 94,
+        "old_name": "sub_123BE",
+        "new_name": "c\nevaluate_unit_expression",
+        "address": "0x123be",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_123BE",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_8DFC",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_909C",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_9277",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_8C6E",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "parse_unit_expression",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 95,
+        "old_name": "sub_8DFC",
+        "new_name": "invert_and_swap_units",
+        "address": "0x8dfc",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8DFC",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_evaluate_unit_expression",
+                    "depth": -2
+                },
+                {
+                    "name": "c_evaluate_unit_expression",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_909C",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 96,
+        "old_name": "sub_D012",
+        "new_name": "get_tty_width",
+        "address": "0xd012",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D012",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 97,
+        "old_name": "sub_8C6E",
+        "new_name": "compute_nth_root_helper",
+        "address": "0x8c6e",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8C6E",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_8B58",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 2
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_evaluate_unit_expression",
+                    "depth": -2
+                },
+                {
+                    "name": "c_evaluate_unit_expression",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_909C",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 98,
+        "old_name": "sub_909C",
+        "new_name": "evaluate_power_operation",
+        "address": "0x909c",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_909C",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_evaluate_unit_expression",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 99,
+        "old_name": "sub_DB68",
+        "new_name": "locate_units_file_or_error",
+        "address": "0xdb68",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_DB68",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "handle_unit_command",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "print_units_data_or_error",
+                    "depth": -1
+                },
+                {
+                    "name": "print_version_and_config_info",
+                    "depth": -1
+                },
+                {
+                    "name": "show_help_message",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_EB69",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 100,
+        "old_name": "sub_14490",
+        "new_name": "register_atexit_handler",
+        "address": "0x14490",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_14490",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "initialize_log_file",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 101,
+        "old_name": "sub_A831",
+        "new_name": "report_conformability_error",
+        "address": "0xa831",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_A831",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_2FD9",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_7817",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "sub_10D26",
+                    "depth": -2
+                },
+                {
+                    "name": "validate_or_process_input",
+                    "depth": -2
+                },
+                {
+                    "name": "validate_unit_lists",
+                    "depth": -2
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_BCEA",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 9
+    },
+    {
+        "iteration": 102,
+        "old_name": "sub_5D8C",
+        "new_name": "parse_units_table_definition",
+        "address": "0x5d8c",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_5D8C",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_398A",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 7
+    },
+    {
+        "iteration": 103,
+        "old_name": "sub_3103",
+        "new_name": "output_char_or_log",
+        "address": "0x3103",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3103",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "evaluate_function_or_inverse",
+                    "depth": -1
+                },
+                {
+                    "name": "log_and_cleanup_unit",
+                    "depth": -1
+                },
+                {
+                    "name": "process_and_print_output",
+                    "depth": -1
+                },
+                {
+                    "name": "report_conformability_error",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9CB7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_A11E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_BCEA",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 104,
+        "old_name": "sub_2E60",
+        "new_name": "call_sub_2dd0_wrapper",
+        "address": "0x2e60",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": null,
+        "variable_count": 0
+    },
+    {
+        "iteration": 105,
+        "old_name": "sub_14237",
+        "new_name": "noop_handler",
+        "address": "0x14237",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": null,
+        "variable_count": 0
+    },
+    {
+        "iteration": 106,
+        "old_name": "sub_8B58",
+        "new_name": "normalize_repeated_units",
+        "address": "0x8b58",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8B58",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_36E0",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "evaluate_power_operation",
+                    "depth": -2
+                },
+                {
+                    "name": "compute_nth_root_helper",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 107,
+        "old_name": "sub_8AD3",
+        "new_name": "validate_power_operand",
+        "address": "0x8ad3",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8AD3",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "evaluate_power_operation",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 108,
+        "old_name": "sub_D185",
+        "new_name": "search_and_display_units",
+        "address": "0xd185",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D185",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_3D12",
+                    "depth": 1
+                },
+                {
+                    "name": "sub_D08E",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "handle_unit_command",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 4
+    },
+    {
+        "iteration": 109,
+        "old_name": "sub_F131",
+        "new_name": "print_error_marker",
+        "address": "0xf131",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_F131",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_F376",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_or_input",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 110,
+        "old_name": "sub_3D12",
+        "new_name": "write_trimmed_string",
+        "address": "0x3d12",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3D12",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "log_and_cleanup_unit",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "process_and_print_output",
+                    "depth": -1
+                },
+                {
+                    "name": "search_and_display_units",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 111,
+        "old_name": "sub_398A",
+        "new_name": "lookup_function_by_name",
+        "address": "0x398a",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_398A",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_function_definition",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_function_definition",
+                    "depth": -1
+                },
+                {
+                    "name": "check_tilde_prefix",
+                    "depth": -1
+                },
+                {
+                    "name": "define_or_redefine_function",
+                    "depth": -1
+                },
+                {
+                    "name": "handle_unit_command",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "parse_token_or_literal",
+                    "depth": -1
+                },
+                {
+                    "name": "parse_units_table_definition",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_definitions",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_lists",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 112,
+        "old_name": "sub_8565",
+        "new_name": "is_dimensionless_unit",
+        "address": "0x8565",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_8565",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "normalize_repeated_units",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 113,
+        "old_name": "sub_64EB",
+        "new_name": "check_env_var_match",
+        "address": "0x64eb",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_64EB",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 114,
+        "old_name": "sub_7817",
+        "new_name": "format_and_count_duplicates",
+        "address": "0x7817",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_7817",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_2FD9",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "evaluate_function_or_inverse",
+                    "depth": -1
+                },
+                {
+                    "name": "process_and_print_output",
+                    "depth": -1
+                },
+                {
+                    "name": "report_conformability_error",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 7
+    },
+    {
+        "iteration": 115,
+        "old_name": "sub_3E36",
+        "new_name": "validate_unit_name_syntax",
+        "address": "0x3e36",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3E36",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_function_definition",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_function_definition",
+                    "depth": -1
+                },
+                {
+                    "name": "define_or_redefine_function",
+                    "depth": -1
+                },
+                {
+                    "name": "parse_units_table_definition",
+                    "depth": -1
+                },
+                {
+                    "name": "redefine_prefix_entry",
+                    "depth": -1
+                },
+                {
+                    "name": "register_or_validate_unit",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 4
+    },
+    {
+        "iteration": 116,
+        "old_name": "sub_36E0",
+        "new_name": "duplicate_string",
+        "address": "0x36e0",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_36E0",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_function_definition",
+                    "depth": -2
+                },
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -2
+                },
+                {
+                    "name": "normalize_word_form",
+                    "depth": -2
+                },
+                {
+                    "name": "process_and_print_output",
+                    "depth": -2
+                },
+                {
+                    "name": "validate_expression_component",
+                    "depth": -2
+                },
+                {
+                    "name": "apply_power_transformation",
+                    "depth": -1
+                },
+                {
+                    "name": "c_parse_function_definition",
+                    "depth": -1
+                },
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "c_process_unit_list_entry",
+                    "depth": -1
+                },
+                {
+                    "name": "copy_function_data",
+                    "depth": -1
+                },
+                {
+                    "name": "copy_string_array_or_default",
+                    "depth": -1
+                },
+                {
+                    "name": "define_or_redefine_function",
+                    "depth": -1
+                },
+                {
+                    "name": "init_locale_settings",
+                    "depth": -1
+                },
+                {
+                    "name": "normalize_repeated_units",
+                    "depth": -1
+                },
+                {
+                    "name": "normalize_word_form",
+                    "depth": -1
+                },
+                {
+                    "name": "parse_locale_map_file",
+                    "depth": -1
+                },
+                {
+                    "name": "parse_units_table_definition",
+                    "depth": -1
+                },
+                {
+                    "name": "process_angle_operation",
+                    "depth": -1
+                },
+                {
+                    "name": "redefine_prefix_entry",
+                    "depth": -1
+                },
+                {
+                    "name": "register_or_validate_unit",
+                    "depth": -1
+                },
+                {
+                    "name": "resolve_program_path",
+                    "depth": -1
+                },
+                {
+                    "name": "search_and_display_units",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_10D26",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_EB69",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_expression_component",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_home_directory",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 117,
+        "old_name": "sub_3E06",
+        "new_name": "is_valid_unit_char",
+        "address": "0x3e06",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3E06",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_9CB7",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_A11E",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_BB3D",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 118,
+        "old_name": "sub_E2E7",
+        "new_name": "get_env_or_config_file",
+        "address": "0xe2e7",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_E2E7",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                },
+                {
+                    "name": "print_version_and_config_info",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 119,
+        "old_name": "sub_DB11",
+        "new_name": "log_file_check_status",
+        "address": "0xdb11",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_DB11",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "locate_units_file_or_error",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 120,
+        "old_name": "sub_85CE",
+        "new_name": "check_exclamation_in_string",
+        "address": "0x85ce",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_85CE",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 121,
+        "old_name": "sub_3CC9",
+        "new_name": "extract_comment_and_terminate",
+        "address": "0x3cc9",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3CC9",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -1
+                },
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 122,
+        "old_name": "sub_EB69",
+        "new_name": "parse_command_line_args",
+        "address": "0xeb69",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_EB69",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 123,
+        "old_name": "sub_F376",
+        "new_name": "validate_unit_list_entries",
+        "address": "0xf376",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_F376",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "sub_10D26",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_or_process_input",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_unit_lists",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 124,
+        "old_name": "sub_A11E",
+        "new_name": "print_interpolated_table",
+        "address": "0xa11e",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_A11E",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_2FD9",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_format_and_process_value",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 125,
+        "old_name": "sub_3195",
+        "new_name": "validate_unit_suffix",
+        "address": "0x3195",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_3195",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "parse_token_or_literal",
+                    "depth": -1
+                },
+                {
+                    "name": "register_or_validate_unit",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 126,
+        "old_name": "sub_11EAE",
+        "new_name": "c\nallocate_new_unit",
+        "address": "0x11eae",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_11EAE",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 127,
+        "old_name": "sub_10D26",
+        "new_name": "validate_or_adjust_unit_list",
+        "address": "0x10d26",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_10D26",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 128,
+        "old_name": "sub_144A0",
+        "new_name": "c\nstat_file_or_error",
+        "address": "0x144a0",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_144A0",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_parse_units_file",
+                    "depth": -2
+                },
+                {
+                    "name": "check_file_exists",
+                    "depth": -2
+                },
+                {
+                    "name": "get_env_or_config_file",
+                    "depth": -2
+                },
+                {
+                    "name": "locate_units_file_or_error",
+                    "depth": -2
+                },
+                {
+                    "name": "parse_locale_map_file",
+                    "depth": -2
+                },
+                {
+                    "name": "resolve_program_path",
+                    "depth": -2
+                },
+                {
+                    "name": "c_open_file_if_valid",
+                    "depth": -1
+                },
+                {
+                    "name": "validate_home_directory",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 129,
+        "old_name": "sub_9277",
+        "new_name": "merge_unit_values",
+        "address": "0x9277",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_9277",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_evaluate_unit_expression",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 130,
+        "old_name": "sub_9CB7",
+        "new_name": "format_and_print_variable_info",
+        "address": "0x9cb7",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_9CB7",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_2FD9",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "c_format_and_process_value",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 2
+    },
+    {
+        "iteration": 131,
+        "old_name": "sub_A9D3",
+        "new_name": "validate_significant_digits",
+        "address": "0xa9d3",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_A9D3",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "parse_command_line_args",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 132,
+        "old_name": "sub_E674",
+        "new_name": "show_usage_and_exit",
+        "address": "0xe674",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": null,
+        "variable_count": 0
+    },
+    {
+        "iteration": 133,
+        "old_name": "sub_B42C",
+        "new_name": "round_and_format_number",
+        "address": "0xb42c",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_B42C",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
+    },
+    {
+        "iteration": 134,
+        "old_name": "sub_BB3D",
+        "new_name": "format_unit_value_with_sign",
+        "address": "0xbb3d",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_BB3D",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_2FD9",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -2
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "sub_BCEA",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 135,
+        "old_name": "sub_BCEA",
+        "new_name": "calculate_reciprocal_conversion",
+        "address": "0xbcea",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_BCEA",
+                    "depth": 0
+                },
+                {
+                    "name": "sub_2FD9",
+                    "depth": 1
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "main",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 3
+    },
+    {
+        "iteration": 136,
+        "old_name": "sub_2FD9",
+        "new_name": "format_and_print_message",
+        "address": "0x2fd9",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_2FD9",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "calculate_reciprocal_conversion",
+                    "depth": -2
+                },
+                {
+                    "name": "c_format_and_process_value",
+                    "depth": -1
+                },
+                {
+                    "name": "c_process_unit_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "calculate_reciprocal_conversion",
+                    "depth": -1
+                },
+                {
+                    "name": "evaluate_function_or_inverse",
+                    "depth": -1
+                },
+                {
+                    "name": "format_and_count_duplicates",
+                    "depth": -1
+                },
+                {
+                    "name": "format_and_print_variable_info",
+                    "depth": -1
+                },
+                {
+                    "name": "format_unit_value_with_sign",
+                    "depth": -1
+                },
+                {
+                    "name": "log_and_cleanup_unit",
+                    "depth": -1
+                },
+                {
+                    "name": "print_interpolated_table",
+                    "depth": -1
+                },
+                {
+                    "name": "report_conformability_error",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 6
+    },
+    {
+        "iteration": 137,
+        "old_name": "sub_D08E",
+        "new_name": "get_output_stream_for_count",
+        "address": "0xd08e",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_D08E",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": [
+                {
+                    "name": "handle_unit_command",
+                    "depth": -1
+                },
+                {
+                    "name": "search_and_display_units",
+                    "depth": -1
+                },
+                {
+                    "name": "show_help_message",
+                    "depth": -1
+                }
+            ]
+        },
+        "variable_count": 1
+    },
+    {
+        "iteration": 138,
+        "old_name": "sub_4499",
+        "new_name": "parse_definition_brackets",
+        "address": "0x4499",
+        "score": 0.0,
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_4499",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
     },
     {
         "iteration": 139,
-        "old_name": "sub_814A",
-        "new_name": "copy_transformed_arrays",
-        "address": "0x814a",
+        "old_name": "sub_CFE7",
+        "new_name": "compare_string_pointers",
+        "address": "0xcfe7",
         "score": 0.0,
-        "model": "deepseek-v3:671b"
+        "model": "deepseek-v3:671b",
+        "dataflow_context": {
+            "callee_funcs": [
+                {
+                    "name": "sub_CFE7",
+                    "depth": 0
+                }
+            ],
+            "caller_funcs": []
+        },
+        "variable_count": 0
     }
 ]
