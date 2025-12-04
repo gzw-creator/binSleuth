@@ -2,13 +2,13 @@
 import os
 import sys
 import json
-from openai import OpenAI
 import random
 import argparse
 from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'anchor_selector'))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'information_compressor'))
+sys.path.append(os.path.join(os.path.dirname(__file__), "llm_config"))
 
 import idapro
 import idc
@@ -18,16 +18,13 @@ import ida_lines
 import ida_hexrays
 from ida_hexrays import decompile, DecompilationFailure
 from info_calc import generate_recovery_order, get_functions_in_text_like_seg, collect_import_funcs
+from llm_client import LLMClient
 
 try:
     from data_flow import DataFlowAnalyzer
 except ImportError:
-    print("[!] Warning: Could not import DataFlowAnalyzer from data_flow.py")
     DataFlowAnalyzer = None
 
-
-DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "6e46dca4b5e3f103e5731110fde9e2021154637c7e16de31bb344d63de828ef1")
-DEEPSEEK_BASE_URL = "https://uni-api.cstcloud.cn/v1"
 
 MODEL_NAME = "deepseek-v3:671b"
 
@@ -39,7 +36,6 @@ def get_function_decompiled_code(func_ea, force_refresh=False):
         
         cfunc = decompile(func_ea)
         if cfunc is None:
-            print(f"[!] Failed to decompile function at {hex(func_ea)}")
             return None
         
         pseudocode_lines = []
@@ -53,16 +49,12 @@ def get_function_decompiled_code(func_ea, force_refresh=False):
         return decompiled_code
         
     except DecompilationFailure:
-        print(f"[!] Decompilation failed for function at {hex(func_ea)}")
         return None
     except Exception as e:
-        print(f"[!] Error getting decompiled code: {e}")
         return None
 
 
 def get_dataflow_context(func_ea, max_callee_depth=2, max_caller_depth=2):
-
-    print(f"[*] Getting dataflow context for function at {hex(func_ea)}...")
     if DataFlowAnalyzer is None:
         return None
     try:
@@ -92,7 +84,6 @@ def get_dataflow_context(func_ea, max_callee_depth=2, max_caller_depth=2):
         }
         
     except Exception as e:
-        print(f"[!] Error getting dataflow context: {e}")
         return None
 
 
@@ -103,7 +94,9 @@ def format_dataflow_context(dataflow_context):
     lines = []
     
     callee_funcs = dataflow_context.get('callee_funcs', [])
-    callee_funcs = [f for f in callee_funcs if f['depth'] > 0]
+    # 过滤掉 depth > 0 且名称不以 "sub_" 开头的函数
+    callee_funcs = [f for f in callee_funcs if f['depth'] > 0 and not f['name'].startswith('sub_')]
+    
     
     if callee_funcs:
         lines.append("Functions called by this function (callee):")
@@ -112,6 +105,9 @@ def format_dataflow_context(dataflow_context):
             lines.append(f"{indent}- {func['name']}")
     
     caller_funcs = dataflow_context.get('caller_funcs', [])
+    # 过滤掉名称以 "sub_" 开头的函数
+    caller_funcs = [f for f in caller_funcs if not f['name'].startswith('sub_')]
+    
     if caller_funcs:
         if lines:
             lines.append("")
@@ -149,94 +145,20 @@ def format_variable_snippets(snippets_dict):
     return '\n'.join(lines)
 
 
-def generate_function_name_with_deepseek(decompiled_code, original_name, dataflow_context=None, variable_snippets=None, model=MODEL_NAME):
-    client = OpenAI(
-        api_key=DEEPSEEK_API_KEY,
-        base_url=DEEPSEEK_BASE_URL
-    )
-    
-    context_section = ""
-    if dataflow_context:
-        context_str = format_dataflow_context(dataflow_context)
-        context_section = f"""
-
-Dataflow Context:
-{context_str}
-"""
-    
-    variable_section = ""
-    if variable_snippets:
-        var_snippet_str = format_variable_snippets(variable_snippets)
-        variable_section = f"""
-
-Variable Code Snippets (showing how variables are used across functions):
-{var_snippet_str}
-"""
-    
-    prompt = f"""You are an expert reverse engineer. Given the following decompiled function code{', its dataflow context' if dataflow_context else ''}{', and variable usage patterns' if variable_snippets else ''}, suggest a meaningful and descriptive function name that reflects its purpose.
-
-Original function name: {original_name}
-{context_section}{variable_section}
-Decompiled code:
-```c
-{decompiled_code}
-```
-
-Requirements:
-1. The name should be concise but descriptive (2-4 words)
-2. Use snake_case format (e.g., parse_input_data)
-3. Focus on WHAT the function does, not HOW
-4. If the function is a wrapper or helper, indicate that (e.g., validate_helper)
-5. Consider the dataflow context when naming (e.g., if it calls parse_* functions, it might be a parser)
-6. Consider how variables flow through the function and related functions
-7. Only output the function name, no explanation
-
-Function name:"""
-
-    try:
-        response = client.chat.completions.create(
-            model=model,
-            messages=[
-                {"role": "system", "content": "You are a helpful assistant that generates concise function names."},
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.3,
-            max_tokens=50
-        )
-        
-        suggested_name = response.choices[0].message.content.strip()
-        suggested_name = suggested_name.replace('`', '').replace('"', '').replace("'", "")
-        suggested_name = suggested_name.strip()
-        
-        if not suggested_name or suggested_name == original_name:
-            return None
-            
-        return suggested_name
-        
-    except Exception as e:
-        print(f"[!] Error calling DeepSeek API: {e}")
-        return None
-
-
 def rename_function_and_references(func_ea, new_name):
-
     try:
-
         import re
         clean_name = re.sub(r'[^\w]', '_', new_name)
         clean_name = re.sub(r'^(\d)', r'_\1', clean_name) 
         
         if not clean_name or clean_name.strip('_') == '':
-            print(f"[!] Invalid function name after cleaning: '{new_name}'")
             return False
         
         existing_ea = idc.get_name_ea_simple(clean_name)
         if existing_ea != idc.BADADDR and existing_ea != func_ea:
             clean_name = f"{clean_name}_{hex(func_ea)[2:]}"
-            print(f"[*] Name conflict, using: {clean_name}")
         
         if not idc.set_name(func_ea, clean_name, idc.SN_CHECK):
-            print(f"[!] Failed to rename function to {clean_name}")
             return False
         
         try:
@@ -249,7 +171,6 @@ def rename_function_and_references(func_ea, new_name):
         return True
         
     except Exception as e:
-        print(f"[!] Error renaming function: {e}")
         return False
 
 
@@ -286,9 +207,13 @@ def select_target_function(all_funcs, strategy="info_gain", verbose=True):
                 func_obj = ida_funcs.get_func(func_ea)
                 if func_obj:
                     details = {
-                        "ea": hex(func_ea),
-                        "name": func_name,
-                        "pcode_lines": 0  
+                    'ea': hex(func_ea),
+                    'name': func_name,
+                    'pcode_lines': 0,
+                    'total_score': 0,
+                    'identifiability':0,
+                    'dependency_penalty': 0,
+                    'propagation_value': 0,
                     }
                     sub_functions.append((func_ea, 0.0, details))
         
@@ -315,8 +240,6 @@ def count_sub_functions(all_funcs):
 
 
 def export_all_functions_to_jsonl(output_file):
-    print(f"\n[*] Exporting all functions to JSONL: {output_file}")
-    
     all_funcs = get_functions_in_text_like_seg()
     exported_count = 0
     failed_count = 0
@@ -352,9 +275,7 @@ def export_all_functions_to_jsonl(output_file):
             f.write(json.dumps(func_data, ensure_ascii=False) + '\n')
             exported_count += 1
     
-    print(f"[✓] Exported {exported_count} functions")
-    if failed_count > 0:
-        print(f"[!] Failed to decompile {failed_count} functions")
+    print(f"  Exported {exported_count} functions")
     
     return exported_count
 
@@ -392,7 +313,22 @@ def find_binary_files(root_dir):
 
 
 def get_relative_path(file_path, root_dir):
-    return os.path.relpath(file_path, root_dir)
+    if os.path.isdir(root_dir):
+        return os.path.relpath(file_path, root_dir)
+    else:
+        # root_dir 是文件路径，提取 /binary 与文件名之间的部分
+        abs_path = os.path.abspath(file_path)
+        
+        # 查找 'binary' 在路径中的位置
+        path_parts = Path(abs_path).parts
+        try:
+            binary_idx = path_parts.index('binary')
+            # 获取 binary 之后到文件名之前的部分
+            relative_parts = path_parts[binary_idx + 1:]
+            return os.path.join(*relative_parts)
+        except (ValueError, IndexError):
+            # 如果找不到 'binary'，返回文件名
+            return os.path.basename(file_path)
 
 
 def get_model_short_name(model_name):
@@ -400,13 +336,16 @@ def get_model_short_name(model_name):
     return short_name
 
 
-def create_output_path(binary_path, binary_root, output_root, strategy='info_gain', model=MODEL_NAME, suffix='.jsonl'):
+def create_output_path(binary_path, binary_root, output_root, strategy='info_gain', model=MODEL_NAME, use_context=True, suffix='.jsonl'):
     rel_path = get_relative_path(binary_path, binary_root)
     
     model_short = get_model_short_name(model)
     
+    # 添加 context 标识
+    context_suffix = '_ctx' if use_context else '_no_ctx'
+    
     base_path = os.path.join(output_root, rel_path)
-    output_path = f"{base_path}_{strategy}_{model_short}{suffix}"
+    output_path = f"{base_path}_{strategy}_{model_short}{context_suffix}{suffix}"
     
     output_dir = os.path.dirname(output_path)
     os.makedirs(output_dir, exist_ok=True)
@@ -415,24 +354,18 @@ def create_output_path(binary_path, binary_root, output_root, strategy='info_gai
 
 
 def cleanup_ida_database(binary_path):
-
     db_extensions = ['.i64', '.idb', '.id0', '.id1', '.id2', '.nam', '.til']
     
-    deleted_files = []
     for ext in db_extensions:
         db_file = binary_path + ext
         if os.path.exists(db_file):
             try:
                 os.remove(db_file)
-                deleted_files.append(os.path.basename(db_file))
-            except Exception as e:
-                print(f"Failed to delete {db_file}: {e}")
-    
-    if deleted_files:
-        print(f"Cleaned up: {', '.join(deleted_files)}")
+            except:
+                pass
 
 
-def process_all_functions(binary_path, output_jsonl, strategy="info_gain", model=MODEL_NAME):
+def process_all_functions(binary_path, output_jsonl, strategy="info_gain", model=MODEL_NAME, use_context=True):
     db_opened = False
     
     try:
@@ -443,16 +376,11 @@ def process_all_functions(binary_path, output_jsonl, strategy="info_gain", model
         temp_dir = tempfile.mkdtemp(prefix="binSleuth_")
         temp_binary_path = os.path.join(temp_dir, os.path.basename(binary_path))
         shutil.copy2(binary_path, temp_binary_path)
-        print(f"[*] Copied binary to temp dir: {temp_binary_path}")
 
         # 2.检测binary的架构，然后对binary_path进行strip -s操作，注意不同架构strip命令不同
         import subprocess
 
         def detect_architecture(binary_path):
-            """
-            使用 file 命令检测二进制文件的架构
-            返回: 'x86_64', 'x86_32', 'arm_32', 'mips_32', 或 None
-            """
             try:
                 result = subprocess.run(['file', binary_path], 
                                     capture_output=True, text=True, timeout=5)
@@ -468,12 +396,10 @@ def process_all_functions(binary_path, output_jsonl, strategy="info_gain", model
                     return 'mips_32'
                 else:
                     return None
-            except Exception as e:
-                print(f"  ! Warning: Failed to detect architecture: {e}")
+            except:
                 return None
 
         arch = detect_architecture(temp_binary_path)
-        print(f"[*] Detected architecture: {arch}")
 
         strip_cmd = None
         if arch == 'x86_64' or arch == 'x86_32':
@@ -482,17 +408,13 @@ def process_all_functions(binary_path, output_jsonl, strategy="info_gain", model
             strip_cmd = ['arm-linux-gnueabi-strip', '-s', temp_binary_path]
         elif arch == 'mips_32':
             strip_cmd = ['mips-linux-gnu-strip', '-s', temp_binary_path]
-        else:
-            print("[!] Unknown architecture, skipping strip.")
         
         if strip_cmd:
             try:
-                subprocess.check_call(strip_cmd)
-                print(f"[*] Stripped binary: {' '.join(strip_cmd)}")
-            except Exception as e:
-                print(f"[!] Strip failed: {e}")
+                subprocess.check_call(strip_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            except:
+                pass
 
-        print(f"[*] Opening database: {binary_path}")
         idapro.open_database(temp_binary_path, run_auto_analysis=True)
         db_opened = True
         
@@ -501,23 +423,29 @@ def process_all_functions(binary_path, output_jsonl, strategy="info_gain", model
         renamed_functions = []
         collect_import_funcs()
         
-        all_funcs = get_functions_in_text_like_seg()
-        initial_sub_count = count_sub_functions(all_funcs)
-        print(f"[*] Initial sub_ functions: {initial_sub_count}")
-        print(f"[*] Using model: {model}")
+        # 初始化 LLM 客户端
+        llm_client = LLMClient(model=model)
+        
+        # 准备输出文件路径
+        history_file = output_jsonl.replace('.jsonl', '_history.json')
+        
+        # 创建输出文件，如果文件存在则清空
+        with open(history_file, 'w', encoding='utf-8') as f:
+            f.write('[\n')  # JSON 数组开始
+        
+        first_entry = True  # 标记是否是第一个条目（用于处理 JSON 逗号）
         
         while iteration < max_iterations:
             iteration += 1
             
             all_funcs = get_functions_in_text_like_seg()
-            sub_count = count_sub_functions(all_funcs)
+            sub_count = len(all_funcs)
             
             if sub_count == 0:
-                print("[✓] All functions have been renamed!")
                 break
             
-            if iteration == 1 or iteration % 10 == 0:
-                print(f"[*] Iteration {iteration}: {sub_count} sub_ functions remaining")
+            if iteration % 10 == 0:
+                print(f"  Progress: {iteration} iterations, {sub_count} remaining")
             
             target_func = select_target_function(all_funcs, strategy, verbose=False)
             
@@ -528,87 +456,97 @@ def process_all_functions(binary_path, output_jsonl, strategy="info_gain", model
             
             decompiled_code = get_function_decompiled_code(func_ea)
             if not decompiled_code:
-                print(f"[!] Failed to decompile {details['name']}")
                 unknown_name = f"unknown_{hex(func_ea)[2:]}"
                 rename_function_and_references(func_ea, unknown_name)
                 continue
             
             dataflow_context = None
-            if DataFlowAnalyzer is not None:
+            variable_snippets = None
+            
+            # 只有在 use_context=True 时才构建上下文
+            if use_context and DataFlowAnalyzer is not None:
                 try:
                     dataflow_context = get_dataflow_context(func_ea, max_callee_depth=2, max_caller_depth=2)
-                    if dataflow_context:
-                        print(f"[*] Dataflow context: {len(dataflow_context.get('callee_funcs', []))} callees, "
-                              f"{len(dataflow_context.get('caller_funcs', []))} callers")
-                except Exception as e:
-                    print(f"[!] Failed to get dataflow context: {e}")
-            
-            variable_snippets = None
-            if DataFlowAnalyzer is not None:
+                except:
+                    pass
+                
                 try:
                     analyzer = DataFlowAnalyzer(max_callee_depth=2, max_caller_depth=2)
                     variable_snippets = analyzer.collect_variable_code_snippets(func_ea, var_names=None)
-                    
-                    if variable_snippets:
-                        total_snippets = sum(len(snippets) for snippets in variable_snippets.values())
-                        print(f"[*] Collected {len(variable_snippets)} variables with {total_snippets} code snippets")
-                    else:
-                        print("[*] No variable snippets collected (function may not have cross-function variable flow)")
-                        
-                except Exception as e:
-                    print(f"[!] Failed to collect variable snippets: {e}")
-                    import traceback
-                    traceback.print_exc()
+                except:
+                    pass
             
-            new_name = generate_function_name_with_deepseek(
+            # 使用 LLM 客户端生成函数名
+            new_name = llm_client.generate_function_name(
                 decompiled_code, 
                 details['name'], 
                 dataflow_context=dataflow_context,
-                variable_snippets=variable_snippets,
-                model=model
+                variable_snippets=variable_snippets
             )
             
             if not new_name:
-                print(f"[!] Failed to generate name for {details['name']}")
                 unnamed_name = f"unnamed_{hex(func_ea)[2:]}"
                 rename_function_and_references(func_ea, unnamed_name)
                 continue
             
-            print(f"[*] Renaming {details['name']} -> {new_name}")
-            
             success = rename_function_and_references(func_ea, new_name)
             
             if success:
-                renamed_functions.append({
+                # 打印重命名信息和过滤后的调用关系
+                context_info = ""
+                if dataflow_context:
+                    callee_funcs = [f for f in dataflow_context.get('callee_funcs', []) 
+                                   if f['depth'] > 0 and not f['name'].startswith('sub_')]
+                    caller_funcs = [f for f in dataflow_context.get('caller_funcs', [])
+                                   if not f['name'].startswith('sub_')]
+                    
+                    if callee_funcs or caller_funcs:
+                        context_info = f" | Callees: {[f['name'] for f in callee_funcs[:3]]} | Callers: {[f['name'] for f in caller_funcs[:3]]}"
+                
+                print(f"  [{iteration}] {details['name']} -> {new_name}{context_info}")
+                
+                # 构建函数重命名记录
+                func_obj = ida_funcs.get_func(func_ea)
+                func_record = {
                     'iteration': iteration,
                     'old_name': details['name'],
                     'new_name': new_name,
-                    'address': details['ea'],
+                    'address': {
+                        'start': details['ea'],
+                        'end': hex(func_obj.end_ea) if func_obj else None
+                    },
                     'score': score,
                     'model': model,
+                    'decompiled_code': decompiled_code,
                     'dataflow_context': dataflow_context,
                     'variable_count': len(variable_snippets) if variable_snippets else 0
-                })
-                print(f"[✓] Successfully renamed to {new_name}")
-            else:
-                print(f"[!] Failed to rename {details['name']}")
+                }
+                
+                # 立即追加到文件
+                with open(history_file, 'a', encoding='utf-8') as f:
+                    if not first_entry:
+                        f.write(',\n')  # 添加 JSON 数组分隔符
+                    else:
+                        first_entry = False
+                    
+                    json.dump(func_record, f, indent=4, ensure_ascii=False)
+                
+                renamed_functions.append(func_record)
         
-        print(f"[✓] Renamed {len(renamed_functions)} functions in {iteration} iterations")
+        # 关闭 JSON 数组
+        with open(history_file, 'a', encoding='utf-8') as f:
+            f.write('\n]')
+        
+        print(f"  Renamed {len(renamed_functions)} functions in {iteration} iterations")
         
         idaapi.auto_wait()
         
-        export_all_functions_to_jsonl(output_jsonl)
-        
-        history_file = output_jsonl.replace('.jsonl', '_history.json')
-        with open(history_file, 'w', encoding='utf-8') as f:
-            json.dump(renamed_functions, f, indent=4, ensure_ascii=False)
+        print(f"  Saved history to: {history_file}")
         
         return True
         
     except Exception as e:
-        print(f"[!] Error processing {binary_path}: {str(e)}")
-        import traceback
-        traceback.print_exc()
+        print(f"  Error: {str(e)}")
         return False
         
     finally:
@@ -617,62 +555,58 @@ def process_all_functions(binary_path, output_jsonl, strategy="info_gain", model
         
         try:
             cleanup_ida_database(binary_path)
-        except Exception as e:
-            print(f"[!] Error during cleanup: {e}")
+        except:
+            pass
         # 清理临时目录
         try:
             shutil.rmtree(temp_dir)
-        except Exception as e:
-            print(f"[!] Failed to remove temp dir: {e}")
+        except:
+            pass
 
 
-def process_batch(binary_root, output_root, strategy="info_gain", model=MODEL_NAME):
-
-    print(f"[*] Scanning for binary files in: {binary_root}")
-    binary_files = find_binary_files(binary_root)
+def process_batch(binary_root, output_root, strategy="info_gain", model=MODEL_NAME, use_context=True):
+    # 判断输入是文件还是目录
+    if os.path.isfile(binary_root):
+        binary_files = [binary_root]
+    elif os.path.isdir(binary_root):
+        binary_files = find_binary_files(binary_root)
+    else:
+        print(f"[!] Error: Path not found: {binary_root}")
+        return
     
     if not binary_files:
         print("[!] No binary files found!")
         return
     
-    print(f"[*] Found {len(binary_files)} binary files")
-    print(f"[*] Strategy: {strategy}")
-    print(f"[*] Model: {model}")
+    print(f"[*] Found {len(binary_files)} binary file(s)")
+    print(f"[*] Strategy: {strategy} | Model: {model} | Use Context: {use_context}")
     
     total = len(binary_files)
     success_count = 0
-    failed_count = 0
     
     for idx, binary_path in enumerate(binary_files, 1):
         rel_path = get_relative_path(binary_path, binary_root)
-        print(f"\n{'='*60}")
-        print(f"[{idx}/{total}] Processing: {rel_path}")
-        print(f"{'='*60}")
+        print(f"\n[{idx}/{total}] Processing: {rel_path}")
         
-        output_jsonl = create_output_path(binary_path, binary_root, output_root, strategy, model, '.jsonl')
+        output_jsonl = create_output_path(binary_path, binary_root, output_root, strategy, model, use_context, '.jsonl')
         
-        success = process_all_functions(binary_path, output_jsonl, strategy, model)
+        success = process_all_functions(binary_path, output_jsonl, strategy, model, use_context)
         
         if success:
             success_count += 1
-            print(f"[✓] Successfully processed: {rel_path}")
+            print(f"  ✓ Completed")
         else:
-            failed_count += 1
-            print(f"[!] Failed to process: {rel_path}")
+            print(f"  ✗ Failed")
     
     print(f"\n{'='*60}")
-    print("Batch Processing Summary")
-    print(f"{'='*60}")
-    print(f"Total files:      {total}")
-    print(f"Successfully:     {success_count}")
-    print(f"Failed:           {failed_count}")
-    print(f"Output directory: {output_root}")
+    print(f"Batch Complete: {success_count}/{total} successful")
+    print(f"Output: {output_root}")
     print(f"{'='*60}")
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="二进制函数重命名工具 - 支持批量处理",
+        description="二进制函数重命名工具 - 支持批量处理和单文件处理",
         formatter_class=argparse.RawDescriptionHelpFormatter
     )
     
@@ -680,7 +614,7 @@ def main():
         '-i', '--input',
         required=True,
         type=str,
-        help="二进制文件根目录（将递归查找所有二进制文件）"
+        help="二进制文件路径或根目录（目录将递归查找所有二进制文件）"
     )
     
     parser.add_argument(
@@ -698,27 +632,30 @@ def main():
         help="函数选择策略（默认: info_gain）"
     )
     
+    parser.add_argument(
+        '--use-context',
+        action='store_true',
+        default=False,
+        help="是否使用上下文构建方法（dataflow context 和 variable snippets）"
+    )
+    
     args = parser.parse_args()
     
     if not os.path.exists(args.input):
-        print(f"[!] Error: Directory not found: {args.input}")
+        print(f"[!] Error: Path not found: {args.input}")
         sys.exit(1)
     
     os.makedirs(args.output, exist_ok=True)
     
     print("=" * 60)
-    print(f"Binary Root: {args.input}")
-    print(f"Output Root: {args.output}")
-    print(f"Strategy:    {args.strategy}")
-    print(f"Model:       {MODEL_NAME}")
+    print(f"Binary Input: {args.input}")
+    print(f"Output Root:  {args.output}")
+    print(f"Strategy:     {args.strategy}")
+    print(f"Model:        {MODEL_NAME}")
+    print(f"Use Context:  {args.use_context}")
     print("=" * 60)
     
-    process_batch(args.input, args.output, args.strategy, MODEL_NAME)
-    
-    print("\n" + "=" * 60)
-    print("[✓] Batch processing completed!")
-    print("=" * 60)
-
+    process_batch(args.input, args.output, args.strategy, MODEL_NAME, args.use_context)
 
 if __name__ == "__main__":
     main()

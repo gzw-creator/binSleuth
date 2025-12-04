@@ -217,23 +217,30 @@ def analyze_file_worker(args):
         "strip_success": 0,
         "strip_failed": 0
     }
-    # 1. 分析 unstripped 版本
-    if analyze_binary(binary_file_path, unstrip_output_dir):
-        result["unstrip_success"] = 1
-        # 2. 创建 stripped 版本并分析
-        with tempfile.TemporaryDirectory() as temp_dir:
-            stripped_file_path = os.path.join(temp_dir, os.path.basename(binary_file_path))
-            shutil.copy2(binary_file_path, stripped_file_path)
+    
+    # 使用临时目录处理所有分析，避免污染原始文件目录
+    with tempfile.TemporaryDirectory() as temp_dir:
+        # 1. 分析 unstripped 版本（在临时目录中）
+        temp_unstrip_path = os.path.join(temp_dir, 'unstrip_' + os.path.basename(binary_file_path))
+        shutil.copy2(binary_file_path, temp_unstrip_path)
+        
+        if analyze_binary(temp_unstrip_path, unstrip_output_dir):
+            result["unstrip_success"] = 1
+            
+            # 2. 创建 stripped 版本并分析（在临时目录中）
+            temp_strip_path = os.path.join(temp_dir, 'strip_' + os.path.basename(binary_file_path))
+            shutil.copy2(binary_file_path, temp_strip_path)
+            
             arch = detect_architecture(binary_file_path)
             if arch is None:
                 result["strip_failed"] = 1
             else:
                 strip_cmd = STRIP_COMMANDS.get(arch, 'strip')
                 try:
-                    proc = subprocess.run([strip_cmd, '-s', stripped_file_path],
+                    proc = subprocess.run([strip_cmd, '-s', temp_strip_path],
                                          capture_output=True, text=True, timeout=30)
                     if proc.returncode == 0:
-                        if analyze_binary(stripped_file_path, strip_output_dir):
+                        if analyze_binary(temp_strip_path, strip_output_dir):
                             result["strip_success"] = 1
                         else:
                             result["strip_failed"] = 1
@@ -241,8 +248,9 @@ def analyze_file_worker(args):
                         result["strip_failed"] = 1
                 except Exception:
                     result["strip_failed"] = 1
-    else:
-        result["unstrip_failed"] = 1
+        else:
+            result["unstrip_failed"] = 1
+    
     return result
 
 if __name__ == "__main__":
@@ -275,14 +283,14 @@ if __name__ == "__main__":
         total_files = len(file_args)
         stats = Counter()
         print(f"\nTotal files to process: {total_files}")
-        with concurrent.futures.ProcessPoolExecutor() as executor:
-            results = []
-            for res in tqdm(executor.map(analyze_file_worker, file_args), total=total_files, desc="Analyzing"):
-                results.append(res)
-                stats["unstrip_success"] += res["unstrip_success"]
-                stats["unstrip_failed"] += res["unstrip_failed"]
-                stats["strip_success"] += res["strip_success"]
-                stats["strip_failed"] += res["strip_failed"]
+
+        # ====== 串行分析，避免IDA崩溃 ======
+        for args_tuple in tqdm(file_args, total=total_files, desc="Analyzing"):
+            res = analyze_file_worker(args_tuple)
+            stats["unstrip_success"] += res["unstrip_success"]
+            stats["unstrip_failed"] += res["unstrip_failed"]
+            stats["strip_success"] += res["strip_success"]
+            stats["strip_failed"] += res["strip_failed"]
         unstrip_success = stats["unstrip_success"]
         unstrip_failed = stats["unstrip_failed"]
         strip_success = stats["strip_success"]
@@ -296,13 +304,19 @@ if __name__ == "__main__":
         
         print(f"Processing: {binary_file_path}")
         
-        print(f"  → Analyzing unstripped version...")
-        if analyze_binary(binary_file_path, unstrip_output_dir):
-            unstrip_success = 1
+        # 使用临时目录处理单个文件
+        with tempfile.TemporaryDirectory() as temp_dir:
+            # 1. 分析 unstripped 版本
+            print(f"  → Analyzing unstripped version...")
+            temp_unstrip_path = os.path.join(temp_dir, 'unstrip_' + os.path.basename(binary_file_path))
+            shutil.copy2(binary_file_path, temp_unstrip_path)
             
-            with tempfile.TemporaryDirectory() as temp_dir:
-                stripped_file_path = os.path.join(temp_dir, os.path.basename(binary_file_path))
-                shutil.copy2(binary_file_path, stripped_file_path)
+            if analyze_binary(temp_unstrip_path, unstrip_output_dir):
+                unstrip_success = 1
+                
+                # 2. 创建并分析 stripped 版本
+                temp_strip_path = os.path.join(temp_dir, 'strip_' + os.path.basename(binary_file_path))
+                shutil.copy2(binary_file_path, temp_strip_path)
                 
                 arch = detect_architecture(binary_file_path)
                 if arch is None:
@@ -312,20 +326,20 @@ if __name__ == "__main__":
                     strip_cmd = STRIP_COMMANDS.get(arch, 'strip')
                     print(f"  → Stripping symbols (arch: {arch}, using: {strip_cmd})...")
                     
-                    result = subprocess.run([strip_cmd, '-s', stripped_file_path], 
+                    result = subprocess.run([strip_cmd, '-s', temp_strip_path], 
                                           capture_output=True, text=True, timeout=30)
                     
                     if result.returncode == 0:
                         print(f"  → Analyzing stripped version...")
-                        if analyze_binary(stripped_file_path, strip_output_dir):
+                        if analyze_binary(temp_strip_path, strip_output_dir):
                             strip_success = 1
                         else:
                             strip_failed = 1
                     else:
                         print(f"  ✗ Strip failed: {result.stderr}")
                         strip_failed = 1
-        else:
-            unstrip_failed = 1
+            else:
+                unstrip_failed = 1
     
     # 打印统计信息
     print("\n" + "="*60)

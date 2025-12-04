@@ -1,5 +1,6 @@
 import json
 import argparse
+import os
 
 
 def split_words(line):
@@ -64,7 +65,6 @@ def main(args):
     targets = []
     predictions = []
 
-
     with open(input_file, 'r') as f:
         for i, line in enumerate(f):
             total += 1
@@ -82,9 +82,24 @@ def main(args):
             false_positive += fp
             false_negative += fn
 
-    
     precision, recall, f1 = calculate_results(true_positive, false_positive, false_negative)
-    print("Probability Precision: {}, Recall: {}, F1: {}".format(precision, recall, f1))
+    
+    result_text = "Probability Precision: {}, Recall: {}, F1: {}".format(precision, recall, f1)
+    print(result_text)
+    
+    # 提取输入文件名（不含路径）
+    input_filename = os.path.basename(input_file)
+    
+    # 写入结果到文件（追加模式）
+    output_file = './score.txt'
+    output_dir = os.path.dirname(output_file)
+    os.makedirs(output_dir, exist_ok=True)
+    
+    # 以追加模式写入单行结果，格式：filename,precision,recall,f1,total,tp,fp,fn
+    with open(output_file, 'a', encoding='utf-8') as f:
+        f.write(f"{input_filename},{precision:.6f},{recall:.6f},{f1:.6f},{total},{true_positive},{false_positive},{false_negative}\n")
+    
+    print(f"\n[✓] Results appended to: {output_file}")
 
 
 if __name__ == '__main__':

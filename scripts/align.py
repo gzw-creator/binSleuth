@@ -111,7 +111,18 @@ def find_file_pairs(strip_dir, unstrip_dir):
     for strip_file in strip_path.rglob('*.json'):
         relative_path = strip_file.relative_to(strip_path)
         
-        unstrip_file = unstrip_path / relative_path
+        # 处理文件名中的 strip_ 前缀
+        # 如果文件名以 strip_ 开头，尝试匹配 unstrip_ 开头的文件
+        filename = relative_path.name
+        if filename.startswith('strip_'):
+            # 移除 strip_ 前缀，查找对应的 unstrip_ 文件
+            base_name = filename[6:]  # 移除 'strip_'
+            unstrip_filename = 'unstrip_' + base_name
+            unstrip_relative = relative_path.parent / unstrip_filename
+            unstrip_file = unstrip_path / unstrip_relative
+        else:
+            # 如果没有前缀，直接匹配
+            unstrip_file = unstrip_path / relative_path
         
         if unstrip_file.exists():
             file_pairs.append((str(strip_file), str(unstrip_file), str(relative_path)))

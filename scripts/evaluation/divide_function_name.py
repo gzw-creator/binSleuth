@@ -15,7 +15,7 @@ nltk.download('omw-1.4', quiet=True)
 
 
 sp = spm.SentencePieceProcessor()
-sp.load('/home/zzw/Desktop/binSleuth/scripts/evaluation/segmentation_model/segmentation.model')
+sp.load('/mnt/data/binsleuth/binSleuth/scripts/evaluation/segmentation_model/segmentation.model')
 lem = WordNetLemmatizer()
 
 
@@ -160,10 +160,10 @@ def load_ground_truth(filepath: str) -> Dict[str, str]:
 
 def load_predictions(filepath: str) -> Dict[str, str]:
     """
-    加载模型预测结果 (renamed_functions.jsonl)
+    加载模型预测结果 (支持 JSON 数组格式和 JSONL 格式)
     
     Args:
-        filepath: 预测结果 JSONL 文件路径
+        filepath: 预测结果文件路径 (.json 或 .jsonl)
         
     Returns:
         一个字典，映射关系为 {函数地址: 预测函数名}
@@ -173,28 +173,71 @@ def load_predictions(filepath: str) -> Dict[str, str]:
     
     try:
         with open(filepath, 'r', encoding='utf-8') as f:
-            for line_num, line in enumerate(f, 1):
-                line = line.strip()
-                if not line:
-                    continue
+            # 尝试读取整个文件作为 JSON 数组
+            try:
+                data = json.load(f)
                 
-                try:
-                    obj = json.loads(line)
-                    address = obj.get('address', {}).get('start', '').lower()
-                    func_name = obj.get('func_name', '').strip()
-                    
-                    if address and func_name:
-                        predictions[address] = func_name
+                # 如果是 JSON 数组格式
+                if isinstance(data, list):
+                    for item in data:
+                        if not isinstance(item, dict):
+                            continue
                         
-                except json.JSONDecodeError:
-                    print(f"[!] 解析第 {line_num} 行时出错")
-                    continue
+                        # 提取地址和新函数名
+                        address_info = item.get('address', {})
+                        if isinstance(address_info, dict):
+                            address = address_info.get('start', '').lower()
+                        else:
+                            address = str(address_info).lower()
+                        
+                        # 使用 new_name 而不是 func_name
+                        func_name = item.get('new_name', '').strip()
+                        
+                        if address and func_name:
+                            predictions[address] = func_name
                     
+                    print(f"[✓] 成功加载 {len(predictions)} 个预测函数 (JSON 数组格式)")
+                    return predictions
+                    
+            except json.JSONDecodeError:
+                # 如果不是有效的 JSON 数组，尝试作为 JSONL 处理
+                f.seek(0)  # 重置文件指针
+                
+                for line_num, line in enumerate(f, 1):
+                    line = line.strip()
+                    if not line or line in ['[', ']', '[,', ',']:
+                        continue
+                    
+                    # 移除可能的尾随逗号
+                    if line.endswith(','):
+                        line = line[:-1]
+                    
+                    try:
+                        obj = json.loads(line)
+                        
+                        # 提取地址和新函数名
+                        address_info = obj.get('address', {})
+                        if isinstance(address_info, dict):
+                            address = address_info.get('start', '').lower()
+                        else:
+                            address = str(address_info).lower()
+                        
+                        # 使用 new_name 而不是 func_name
+                        func_name = obj.get('new_name', '').strip()
+                        
+                        if address and func_name:
+                            predictions[address] = func_name
+                            
+                    except json.JSONDecodeError:
+                        print(f"[!] 解析第 {line_num} 行时出错")
+                        continue
+                
+                print(f"[✓] 成功加载 {len(predictions)} 个预测函数 (JSONL 格式)")
+                        
     except FileNotFoundError as e:
         print(f"[!] 文件未找到: {e}")
         return {}
         
-    print(f"[✓] 成功加载 {len(predictions)} 个预测函数")
     return predictions
 
 def extract_relative_path_and_filename(gt_path, pred_path):
@@ -289,38 +332,16 @@ def find_json_files(root_dir):
     return json_files
 
 
-def find_jsonl_files(root_dir):
-    """
-    递归查找目录下的所有 JSONL 文件（排除 .json 文件）
-    
-    Args:
-        root_dir: 根目录路径
-        
-    Returns:
-        list: JSONL 文件路径列表，包含相对路径信息
-    """
-    jsonl_files = []
-    
-    for root, dirs, files in os.walk(root_dir):
-        for file in files:
-            # 只匹配 .jsonl 结尾的文件，排除 .json
-            if file.endswith('.jsonl') and not file.endswith('.json'):
-                file_path = os.path.join(root, file)
-                # 获取相对于根目录的路径
-                rel_path = os.path.relpath(file_path, root_dir)
-                jsonl_files.append((file_path, rel_path))
-    
-    return jsonl_files
-
-
 def match_files(gt_files, pred_files):
     """
     匹配 ground-truth 和预测文件
     
     匹配规则：
-    - GT 文件: aligned/x86_64/O0/units-2.22/units.json
-    - Pred 文件: results/x86_64/O0/units-2.22/units_info_gain_deepseek-v3.jsonl
-    - 匹配条件: 相对路径的目录部分相同（x86_64/O0/units-2.22）
+    - GT 文件: aligned/.../strip_aborttest.json
+    - Pred 文件: results/.../aborttest_info_gain_deepseek-v3.jsonl
+    - 匹配条件: 
+        1. 相对目录路径相同
+        2. GT 文件名去除 'strip_' 前缀后，是 Pred 文件名的开头部分
     
     Args:
         gt_files: ground-truth 文件列表 [(path, rel_path), ...]
@@ -331,31 +352,34 @@ def match_files(gt_files, pred_files):
     """
     matches = []
     
+    # 为了提高效率，将 pred_files 按目录分组
+    pred_map = {}
+    for pred_path, pred_rel in pred_files:
+        pred_dir = str(Path(pred_rel).parent)
+        if pred_dir not in pred_map:
+            pred_map[pred_dir] = []
+        pred_map[pred_dir].append((pred_path, pred_rel))
+
     for gt_path, gt_rel in gt_files:
-        # 提取 GT 文件的目录部分
-        # 例如: aligned/x86_64/O0/units-2.22/units.json -> x86_64/O0/units-2.22
-        gt_parts = Path(gt_rel).parts
-        
-        # 去掉第一个目录（如 'aligned'）和文件名
-        if len(gt_parts) > 2:
-            gt_dir = os.path.join(*gt_parts[1:-1])
+        gt_dir = str(Path(gt_rel).parent)
+        gt_filename = Path(gt_rel).name
+
+        # 获取 GT 文件的基础名 (去除 'strip_' 和 '.json')
+        if gt_filename.startswith('strip_'):
+            gt_base_name = gt_filename[6:-5]  # 移除 'strip_' 和 '.json'
         else:
-            continue
-        
-        # 查找匹配的预测文件
-        for pred_path, pred_rel in pred_files:
-            # 提取预测文件的目录部分
-            pred_parts = Path(pred_rel).parts
-            
-            # 去掉第一个目录（如 'results'）和文件名
-            if len(pred_parts) > 2:
-                pred_dir = os.path.join(*pred_parts[1:-1])
-            else:
-                continue
-            
-            # 检查目录是否匹配
-            if gt_dir == pred_dir:
-                matches.append((gt_path, pred_path, gt_dir))
+            gt_base_name = gt_filename[:-5] # 移除 '.json'
+
+        # 在 pred_map 中查找匹配目录的文件
+        if gt_dir in pred_map:
+            for pred_path, pred_rel in pred_map[gt_dir]:
+                pred_filename = Path(pred_rel).name
+                
+                # 检查预测文件名是否以 GT 基础名开头
+                if pred_filename.startswith(gt_base_name):
+                    # 提取公共的相对目录用于输出
+                    relative_dir = gt_dir
+                    matches.append((gt_path, pred_path, relative_dir))
     
     return matches
 
@@ -452,7 +476,7 @@ def main(args):
     print(f"[✓] 找到 {len(gt_files)} 个 JSON 文件")
     
     print(f"\n[*] 扫描预测结果目录: {pred_root}")
-    pred_files = find_jsonl_files(pred_root)
+    pred_files = find_json_files(pred_root)
     print(f"[✓] 找到 {len(pred_files)} 个 JSONL 文件")
     
     # 匹配文件
