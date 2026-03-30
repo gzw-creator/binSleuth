@@ -1,0 +1,17 @@
+modelscope
+torch
+transformers
+sentencepiece==0.2.1
+sacremoses
+tqdm==4.67.3
+click==8.3.1
+joblib==1.5.3
+nltk==3.9.2
+regex==2026.1.15
+evaluate
+absl-py
+rouge_score
+scipy
+gdown
+pytorch-lightning
+pytest

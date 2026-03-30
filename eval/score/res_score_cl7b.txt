@@ -1,0 +1,268 @@
+File: /mnt/data/care/binsleuth/res/cl7B/codellama7B/arm_32_O0_test_pre.jsonl
+Function Name - Precision: 0.4278, Recall: 0.4612, F1 Score: 0.4438
+BLEU-1 Average Score: 0.3923
+BLEU-2 Average Score: 0.3274
+BLEU-3 Average Score: 0.2339
+BLEU-4 Average Score: 0.1247
+ROUGE-L Average F1: 0.4087
+VarCLR Average Similarity: 0.6645
+evaluate BLEU Average: 0.5791
+evaluate ROUGE-L Average: 0.4087
+
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/noctx_zip/arm_32_O0_test_no_newlines_pre.jsonl
+Function Name - Precision: 0.4006, Recall: 0.4382, F1 Score: 0.4186
+BLEU-1 Average Score: 0.3699
+BLEU-2 Average Score: 0.3015
+BLEU-3 Average Score: 0.2147
+BLEU-4 Average Score: 0.1172
+ROUGE-L Average F1: 0.3855
+VarCLR Average Similarity: 0.6495
+evaluate BLEU Average: 0.5597
+evaluate ROUGE-L Average: 0.3855
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/noctx_zip/arm_32_O0_test_no_spaces_pre.jsonl
+Function Name - Precision: 0.3965, Recall: 0.4333, F1 Score: 0.4141
+BLEU-1 Average Score: 0.3670
+BLEU-2 Average Score: 0.2988
+BLEU-3 Average Score: 0.2095
+BLEU-4 Average Score: 0.1134
+ROUGE-L Average F1: 0.3841
+VarCLR Average Similarity: 0.6453
+evaluate BLEU Average: 0.5552
+evaluate ROUGE-L Average: 0.3841
+
+
+
+File: /mnt/data/care/binsleuth/res/cl7B/codellama7B/mips_32_O0_test_pre.jsonl
+Function Name - Precision: 0.4829, Recall: 0.5063, F1 Score: 0.4943
+BLEU-1 Average Score: 0.4251
+BLEU-2 Average Score: 0.3497
+BLEU-3 Average Score: 0.2611
+BLEU-4 Average Score: 0.1410
+ROUGE-L Average F1: 0.4445
+VarCLR Average Similarity: 0.6831
+evaluate BLEU Average: 0.6012
+evaluate ROUGE-L Average: 0.4445
+
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/noctx_zip/mips_32_O0_test_no_newlines_pre.jsonl
+Function Name - Precision: 0.4317, Recall: 0.4622, F1 Score: 0.4464
+BLEU-1 Average Score: 0.3882
+BLEU-2 Average Score: 0.3104
+BLEU-3 Average Score: 0.2233
+BLEU-4 Average Score: 0.1149
+ROUGE-L Average F1: 0.4080
+VarCLR Average Similarity: 0.6577
+evaluate BLEU Average: 0.5684
+evaluate ROUGE-L Average: 0.4080
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/noctx_zip/mips_32_O0_test_no_spaces_pre.jsonl
+Function Name - Precision: 0.4194, Recall: 0.4469, F1 Score: 0.4327
+BLEU-1 Average Score: 0.3770
+BLEU-2 Average Score: 0.2995
+BLEU-3 Average Score: 0.2156
+BLEU-4 Average Score: 0.1099
+ROUGE-L Average F1: 0.3970
+VarCLR Average Similarity: 0.6514
+evaluate BLEU Average: 0.5621
+evaluate ROUGE-L Average: 0.3970
+
+File: /mnt/data/care/binsleuth/res/cl7B/codellama7B/x86_32_O0_test_pre.jsonl
+Function Name - Precision: 0.3393, Recall: 0.3983, F1 Score: 0.3665
+BLEU-1 Average Score: 0.3289
+BLEU-2 Average Score: 0.2628
+BLEU-3 Average Score: 0.1795
+BLEU-4 Average Score: 0.0878
+ROUGE-L Average F1: 0.3464
+VarCLR Average Similarity: 0.6269
+evaluate BLEU Average: 0.5167
+evaluate ROUGE-L Average: 0.3464
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/noctx_zip/x86_32_O0_test_no_newlines_pre.jsonl
+Function Name - Precision: 0.3057, Recall: 0.3641, F1 Score: 0.3323
+BLEU-1 Average Score: 0.3031
+BLEU-2 Average Score: 0.2371
+BLEU-3 Average Score: 0.1562
+BLEU-4 Average Score: 0.0738
+ROUGE-L Average F1: 0.3214
+VarCLR Average Similarity: 0.6074
+evaluate BLEU Average: 0.4930
+evaluate ROUGE-L Average: 0.3214
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/noctx_zip/x86_32_O0_test_no_spaces_pre.jsonl
+Function Name - Precision: 0.3030, Recall: 0.3613, F1 Score: 0.3296
+BLEU-1 Average Score: 0.3006
+BLEU-2 Average Score: 0.2346
+BLEU-3 Average Score: 0.1557
+BLEU-4 Average Score: 0.0738
+ROUGE-L Average F1: 0.3195
+VarCLR Average Similarity: 0.6083
+evaluate BLEU Average: 0.4893
+evaluate ROUGE-L Average: 0.3195
+
+File: /mnt/data/care/binsleuth/res/cl7B/codellama7B/x86_64_O0_test_pre.jsonl
+Function Name - Precision: 0.4919, Recall: 0.5209, F1 Score: 0.5060
+BLEU-1 Average Score: 0.4438
+BLEU-2 Average Score: 0.3732
+BLEU-3 Average Score: 0.2664
+BLEU-4 Average Score: 0.1495
+ROUGE-L Average F1: 0.4601
+VarCLR Average Similarity: 0.6984
+evaluate BLEU Average: 0.6101
+evaluate ROUGE-L Average: 0.4601
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/noctx_zip/x86_64_O0_test_no_newlines_pre.jsonl
+Function Name - Precision: 0.4543, Recall: 0.4862, F1 Score: 0.4697
+BLEU-1 Average Score: 0.4091
+BLEU-2 Average Score: 0.3408
+BLEU-3 Average Score: 0.2418
+BLEU-4 Average Score: 0.1359
+ROUGE-L Average F1: 0.4273
+VarCLR Average Similarity: 0.6780
+evaluate BLEU Average: 0.5841
+evaluate ROUGE-L Average: 0.4273
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/noctx_zip/x86_64_O0_test_no_spaces_pre.jsonl
+Function Name - Precision: 0.4472, Recall: 0.4762, F1 Score: 0.4613
+BLEU-1 Average Score: 0.4015
+BLEU-2 Average Score: 0.3304
+BLEU-3 Average Score: 0.2324
+BLEU-4 Average Score: 0.1322
+ROUGE-L Average F1: 0.4198
+VarCLR Average Similarity: 0.6694
+evaluate BLEU Average: 0.5792
+evaluate ROUGE-L Average: 0.4198
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nocomments/arm_32_O0_test_no_comments_pre.jsonl
+Function Name - Precision: 0.4230, Recall: 0.4615, F1 Score: 0.4414
+BLEU-1 Average Score: 0.3882
+BLEU-2 Average Score: 0.3177
+BLEU-3 Average Score: 0.2264
+BLEU-4 Average Score: 0.1199
+ROUGE-L Average F1: 0.4052
+VarCLR Average Similarity: 0.6642
+evaluate BLEU Average: 0.5717
+evaluate ROUGE-L Average: 0.4052
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nocomments/mips_32_O0_test_no_comments_pre.jsonl
+Function Name - Precision: 0.4666, Recall: 0.4925, F1 Score: 0.4792
+BLEU-1 Average Score: 0.4144
+BLEU-2 Average Score: 0.3346
+BLEU-3 Average Score: 0.2488
+BLEU-4 Average Score: 0.1274
+ROUGE-L Average F1: 0.4352
+VarCLR Average Similarity: 0.6789
+evaluate BLEU Average: 0.5892
+evaluate ROUGE-L Average: 0.4352
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nocomments/x86_32_O0_test_no_comments_pre.jsonl
+Function Name - Precision: 0.3567, Recall: 0.4130, F1 Score: 0.3828
+BLEU-1 Average Score: 0.3415
+BLEU-2 Average Score: 0.2698
+BLEU-3 Average Score: 0.1910
+BLEU-4 Average Score: 0.0951
+ROUGE-L Average F1: 0.3596
+VarCLR Average Similarity: 0.6365
+evaluate BLEU Average: 0.5257
+evaluate ROUGE-L Average: 0.3596
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nocomments/x86_64_O0_test_no_comments_pre.jsonl
+Function Name - Precision: 0.4773, Recall: 0.5066, F1 Score: 0.4915
+BLEU-1 Average Score: 0.4282
+BLEU-2 Average Score: 0.3523
+BLEU-3 Average Score: 0.2506
+BLEU-4 Average Score: 0.1429
+ROUGE-L Average F1: 0.4464
+VarCLR Average Similarity: 0.6894
+evaluate BLEU Average: 0.5961
+evaluate ROUGE-L Average: 0.4464
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nolines/arm_32_O0_test_no_newlines_pre.jsonl
+Function Name - Precision: 0.4154, Recall: 0.4529, F1 Score: 0.4334
+BLEU-1 Average Score: 0.3804
+BLEU-2 Average Score: 0.3100
+BLEU-3 Average Score: 0.2213
+BLEU-4 Average Score: 0.1196
+ROUGE-L Average F1: 0.3986
+VarCLR Average Similarity: 0.6587
+evaluate BLEU Average: 0.5653
+evaluate ROUGE-L Average: 0.3986
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nolines/mips_32_O0_test_no_newlines_pre.jsonl
+Function Name - Precision: 0.4563, Recall: 0.4915, F1 Score: 0.4733
+BLEU-1 Average Score: 0.4106
+BLEU-2 Average Score: 0.3312
+BLEU-3 Average Score: 0.2455
+BLEU-4 Average Score: 0.1314
+ROUGE-L Average F1: 0.4314
+VarCLR Average Similarity: 0.6767
+evaluate BLEU Average: 0.5843
+evaluate ROUGE-L Average: 0.4314
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nolines/x86_32_O0_test_no_newlines_pre.jsonl
+Function Name - Precision: 0.3556, Recall: 0.4085, F1 Score: 0.3802
+BLEU-1 Average Score: 0.3401
+BLEU-2 Average Score: 0.2699
+BLEU-3 Average Score: 0.1882
+BLEU-4 Average Score: 0.0969
+ROUGE-L Average F1: 0.3566
+VarCLR Average Similarity: 0.6321
+evaluate BLEU Average: 0.5249
+evaluate ROUGE-L Average: 0.3566
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nolines/x86_64_O0_test_no_newlines_pre.jsonl
+Function Name - Precision: 0.4719, Recall: 0.5070, F1 Score: 0.4888
+BLEU-1 Average Score: 0.4275
+BLEU-2 Average Score: 0.3527
+BLEU-3 Average Score: 0.2512
+BLEU-4 Average Score: 0.1406
+ROUGE-L Average F1: 0.4481
+VarCLR Average Similarity: 0.6895
+evaluate BLEU Average: 0.5929
+evaluate ROUGE-L Average: 0.4481
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nospaces/arm_32_O0_test_no_spaces_pre.jsonl
+Function Name - Precision: 0.4374, Recall: 0.4761, F1 Score: 0.4560
+BLEU-1 Average Score: 0.4086
+BLEU-2 Average Score: 0.3418
+BLEU-3 Average Score: 0.2424
+BLEU-4 Average Score: 0.1269
+ROUGE-L Average F1: 0.4253
+VarCLR Average Similarity: 0.6737
+evaluate BLEU Average: 0.5830
+evaluate ROUGE-L Average: 0.4253
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nospaces/mips_32_O0_test_no_spaces_pre.jsonl
+Function Name - Precision: 0.4937, Recall: 0.5279, F1 Score: 0.5102
+BLEU-1 Average Score: 0.4468
+BLEU-2 Average Score: 0.3647
+BLEU-3 Average Score: 0.2739
+BLEU-4 Average Score: 0.1420
+ROUGE-L Average F1: 0.4654
+VarCLR Average Similarity: 0.6946
+evaluate BLEU Average: 0.6077
+evaluate ROUGE-L Average: 0.4654
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nospaces/x86_32_O0_test_no_spaces_pre.jsonl
+Function Name - Precision: 0.3796, Recall: 0.4376, F1 Score: 0.4065
+BLEU-1 Average Score: 0.3690
+BLEU-2 Average Score: 0.2983
+BLEU-3 Average Score: 0.2123
+BLEU-4 Average Score: 0.1092
+ROUGE-L Average F1: 0.3857
+VarCLR Average Similarity: 0.6458
+evaluate BLEU Average: 0.5432
+evaluate ROUGE-L Average: 0.3857
+
+File: /mnt/data/care/binsleuth/train/infer/res/cl7B/nospaces/x86_64_O0_test_no_spaces_pre.jsonl
+Function Name - Precision: 0.4919, Recall: 0.5318, F1 Score: 0.5111
+BLEU-1 Average Score: 0.4521
+BLEU-2 Average Score: 0.3776
+BLEU-3 Average Score: 0.2703
+BLEU-4 Average Score: 0.1523
+ROUGE-L Average F1: 0.4690
+VarCLR Average Similarity: 0.7011
+evaluate BLEU Average: 0.6092
+evaluate ROUGE-L Average: 0.4690
+
