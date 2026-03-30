@@ -36,11 +36,7 @@ def split_words(line):
     return line.lower().strip().split(' ')
 
 
-# =======================
-# BLEU
-# =======================
 def bleu_score_n(reference_tokens, prediction_tokens, n):
-    """计算指定 n-gram 的 BLEU 分数"""
     if not reference_tokens or not prediction_tokens:
         return 0.0
     if n > len(prediction_tokens):
@@ -55,11 +51,7 @@ def bleu_score_n(reference_tokens, prediction_tokens, n):
     )
 
 
-# =======================
-# ROUGE-L
-# =======================
 def lcs_length(x, y):
-    """Compute length of LCS between token lists x and y."""
     m, n = len(x), len(y)
     dp = [[0] * (n + 1) for _ in range(m + 1)]
     for i in range(m):
@@ -84,9 +76,6 @@ def rouge_l_score(reference_tokens, prediction_tokens):
     return (2 * prec * rec) / (prec + rec)
 
 
-# =======================
-# Symlm
-# =======================
 def get_correct_predictions_word_cluster(target, prediction, word_cluster):
     true_positive, false_positive, false_negative = 0, 0, 0
     replacement = dict()
@@ -127,14 +116,7 @@ def calculate_results(true_positive, false_positive, false_negative):
     return precision, recall, f1
 
 
-# =======================
-# predicted_function_name.json 处理
-# =======================
 def extract_predicted_func_name(predicted_name_str):
-    """
-    从 predicted_name 字段中提取函数名
-    格式: "The predicted function name is <name>.</s>"
-    """
     if not predicted_name_str:
         return ""
     match = re.search(r'The predicted function name is\s+([^\s.<][^\.<]*?)\s*\.\s*</s>', predicted_name_str)
@@ -147,10 +129,7 @@ def extract_predicted_func_name(predicted_name_str):
 
 
 def extract_func_name_from_sentence(sentence):
-    """
-    从 "The predicted function name is <name>" 格式中提取函数名
-    兼容末尾有无句号、</s> 等情况
-    """
+
     if not sentence:
         return ""
     match = re.search(r'The predicted function name is\s+([^\s.<][^.<]*?)\s*(?:\.|</s>|$)', sentence, re.DOTALL)
@@ -160,10 +139,6 @@ def extract_func_name_from_sentence(sentence):
 
 
 def _compute_metrics_for_pair(n, d, word_cluster):
-    """
-    计算单对 (ground_truth, predicted) 的所有指标
-    返回 (tp, fp, fn, symlm_score, bleu_1~4, rouge_l, bleuR, rougeR)
-    """
     tp, fp, fn = 0, 0, 0
     symlm_score = (0, 0, 0)
     bleu_1 = bleu_2 = bleu_3 = bleu_4 = rouge_l = 0.0
@@ -239,7 +214,6 @@ def _finalize_results(input_file, total, true_positive, false_positive, false_ne
 
 
 def process_func_name_file(input_file, word_cluster, log_file, log_dir):
-    """处理 predicted_function_name.json 格式"""
     logger, fh = _setup_logger(log_file, log_dir)
 
     total = 0
@@ -310,17 +284,7 @@ def process_func_name_file(input_file, word_cluster, log_file, log_dir):
 
 
 def process_jsonl_file(input_file, word_cluster, log_file, log_dir):
-    """
-    处理 jsonl 格式文件，评估 gt 与 prediction 字段
-    支持多种格式:
-      1) {"instruction": "...", "input": "...", "proj": "...", "gt": "...", "prediction": "..."}
-      2) {"instruction": "...", "input": "...", "proj": "...",
-          "output": "The predicted function name is gt", 
-          "prediction": "The predicted function name is pred"}
-      3) {"instruction": "...", "input": "...", "proj": "...",
-          "output": "The predicted function name is gt", 
-          "prediction": "<output>pred</output>"}
-    """
+
     logger, fh = _setup_logger(log_file, log_dir)
 
     total = 0
@@ -339,7 +303,7 @@ def process_jsonl_file(input_file, word_cluster, log_file, log_dir):
             print(f"Warning: Failed to load VarCLR model: {e}")
 
     def extract_from_output_tag(s):
-        # 提取<output>xxx</output>中的xxx
+        # Extract xxx from <output>xxx</output>
         if not s:
             return ""
         match = re.search(r"<output>(.*?)</output>", s, re.DOTALL)
@@ -357,7 +321,7 @@ def process_jsonl_file(input_file, word_cluster, log_file, log_dir):
             print(f"Line {line_num} failed to parse: {e}")
             continue
 
-        # 兼容多种格式
+        # Compatible with multiple formats
         raw_gt = obj.get("gt", "")
         raw_pred = obj.get("prediction", "") or obj.get("output", "")
 
@@ -449,8 +413,8 @@ def main(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('-i', '--input_file', type=str, required=True)
-    parser.add_argument('--log_dir', type=str, required=True, help='日志文件目录')
-    parser.add_argument('--score_file', type=str, required=True, help='分数结果文件路径')
+    parser.add_argument('--log_dir', type=str, required=True, help='Log file directory')
+    parser.add_argument('--score_file', type=str, required=True, help='Score result file path')
     args = parser.parse_args()
     main(args)
 

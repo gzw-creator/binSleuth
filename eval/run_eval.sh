@@ -1,9 +1,9 @@
 #!/bin/bash
 
-RES_DIR="/mnt/data/care/binsleuth/train/infer/res/cl7B/nospaces"
+RES_DIR="/path/to/res/"
 PY_SCRIPT="python3 calc_score.py"
-LOG_DIR="/mnt/data/care/binSleuth/eval/logs/cl7b/noctx_zip/nospaces"
-SCORE_FILE="/mnt/data/care/binSleuth/eval/score/res_score_cl7b.txt"
+LOG_DIR="/path/to/eval/logs/"
+SCORE_FILE="/path/to/eval/score/res_score.txt"
 
 mkdir -p "$LOG_DIR"
 mkdir -p "$(dirname "$SCORE_FILE")"

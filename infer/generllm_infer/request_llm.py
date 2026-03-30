@@ -11,7 +11,6 @@ def main(
     input_path,
     output_path
 ):
-    # 构造请求头
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {api_key}"
@@ -22,7 +21,6 @@ def main(
     output_filename = f"{name}_pre{ext}"
     output_file = os.path.join(output_path, output_filename)
 
-    # 先统计总行数以便 tqdm 显示进度
     with open(input_path, "r", encoding="utf-8") as f_in:
         lines = f_in.readlines()
 
@@ -60,7 +58,7 @@ def main(
                 print("="*40)
                 item["prediction"] = output_text
             else:
-                print(f"请求失败，状态码: {response.status_code}")
+                print(f"Request failed, status code: {response.status_code}")
                 print(response.text)
                 item["prediction"] = f"Error {response.status_code}: {response.text}"
             f_out.write(json.dumps(item, ensure_ascii=False) + "\n")

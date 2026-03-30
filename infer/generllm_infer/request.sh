@@ -1,10 +1,10 @@
 #!/bin/bash
 
-MODEL="qwen3:235b"
-BASE_URL="https://api.yunnet.top/v1/chat/completions"
-API_KEY="6e46dca4b5e3f103e5731110fde9e2021154637c7e16de31bb344d63de828ef1"
-INPUT_DIR="/mnt/data/care/binsleuth/data/test3"
-OUTPUT_PATH="/mnt/data/care/binsleuth/train/infer/res/qw35"
+MODEL=""
+BASE_URL=""
+API_KEY=""
+INPUT_DIR="/path/to/dataset/test/normalctx/xxx.jsonl"
+OUTPUT_PATH="/path/to/res/xxx.jsonl"
 
 for file in "$INPUT_DIR"/*_test.jsonl; do
   fname=$(basename "$file")
