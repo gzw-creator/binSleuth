@@ -1,7 +1,10 @@
 import os
 import json
 import argparse
-import sentencepiece as spm
+try:
+    import sentencepiece as spm
+except ImportError:
+    spm = None
 from nltk.stem.wordnet import WordNetLemmatizer
 from nltk.corpus import wordnet
 import nltk
@@ -14,8 +17,23 @@ nltk.download('wordnet', quiet=True)
 nltk.download('omw-1.4', quiet=True)
 
 
-sp = spm.SentencePieceProcessor()
-sp.load('./segmentation_model/segmentation.model')
+_DEFAULT_SEGMENTATION_MODEL = Path(__file__).resolve().parent / "segmentation_model" / "segmentation.model"
+_SEGMENTATION_MODEL = Path(os.environ.get("SEGMENTATION_MODEL_PATH", _DEFAULT_SEGMENTATION_MODEL))
+if spm is None:
+    sp = None
+    print(
+        "Warning: sentencepiece is not installed. "
+        "Function-name preprocessing will skip subword segmentation."
+    )
+elif _SEGMENTATION_MODEL.exists():
+    sp = spm.SentencePieceProcessor()
+    sp.load(str(_SEGMENTATION_MODEL))
+else:
+    sp = None
+    print(
+        f"Warning: SentencePiece segmentation model not found: {_SEGMENTATION_MODEL}. "
+        "Function-name preprocessing will skip subword segmentation."
+    )
 lem = WordNetLemmatizer()
 
 
@@ -39,6 +57,8 @@ def func_name_segmentation(word):
     """
     Segment concatenated words into individual words
     """
+    if sp is None:
+        return [word]
     res = sp.encode_as_pieces(word)
     res[0] = res[0][1:]
     return res

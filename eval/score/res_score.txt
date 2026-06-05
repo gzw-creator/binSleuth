@@ -1,0 +1,88 @@
+File: /mnt/v2/binSleuth/infer/generllm_infer/output/gpt/nozip/pre_arm_32_O0_test.jsonl
+Function Name - Precision: 0.3639, Recall: 0.3252, F1 Score: 0.3435
+BLEU-1 Average Score: 0.2717
+BLEU-2 Average Score: 0.1872
+BLEU-3 Average Score: 0.0972
+BLEU-4 Average Score: 0.0308
+ROUGE-L Average F1: 0.3068
+VarCLR Average Similarity: 0.6211
+evaluate BLEU Average: 0.4793
+evaluate ROUGE-L Average: 0.3068
+
+File: /mnt/v2/binSleuth/infer/generllm_infer/output/gpt/nozip/pre_mips_32_O0_test.jsonl
+Function Name - Precision: 0.3712, Recall: 0.3483, F1 Score: 0.3594
+BLEU-1 Average Score: 0.2910
+BLEU-2 Average Score: 0.1987
+BLEU-3 Average Score: 0.1051
+BLEU-4 Average Score: 0.0434
+ROUGE-L Average F1: 0.3194
+VarCLR Average Similarity: 0.6234
+evaluate BLEU Average: 0.4914
+evaluate ROUGE-L Average: 0.3194
+
+File: /mnt/v2/binSleuth/infer/generllm_infer/output/gpt/nozip/pre_x86_32_O0_test.jsonl
+Function Name - Precision: 0.3778, Recall: 0.3378, F1 Score: 0.3567
+BLEU-1 Average Score: 0.2828
+BLEU-2 Average Score: 0.1970
+BLEU-3 Average Score: 0.0991
+BLEU-4 Average Score: 0.0331
+ROUGE-L Average F1: 0.3184
+VarCLR Average Similarity: 0.6266
+evaluate BLEU Average: 0.4915
+evaluate ROUGE-L Average: 0.3184
+
+File: /mnt/v2/binSleuth/infer/generllm_infer/output/gpt/nozip/x86_64_O0_test_pre.jsonl
+Function Name - Precision: 0.3869, Recall: 0.3473, F1 Score: 0.3660
+BLEU-1 Average Score: 0.2974
+BLEU-2 Average Score: 0.2096
+BLEU-3 Average Score: 0.1088
+BLEU-4 Average Score: 0.0346
+ROUGE-L Average F1: 0.3340
+VarCLR Average Similarity: 0.6329
+evaluate BLEU Average: 0.4846
+evaluate ROUGE-L Average: 0.3340
+
+File: /mnt/v2/binSleuth/infer/generllm_infer/output/gpt/zip/pre_arm_32_test_zip.jsonl
+Function Name - Precision: 0.3495, Recall: 0.3187, F1 Score: 0.3334
+BLEU-1 Average Score: 0.2647
+BLEU-2 Average Score: 0.1832
+BLEU-3 Average Score: 0.0946
+BLEU-4 Average Score: 0.0300
+ROUGE-L Average F1: 0.2948
+VarCLR Average Similarity: 0.6102
+evaluate BLEU Average: 0.4793
+evaluate ROUGE-L Average: 0.2948
+
+File: /mnt/v2/binSleuth/infer/generllm_infer/output/gpt/zip/pre_mips_32_test_zip.jsonl
+Function Name - Precision: 0.3726, Recall: 0.3512, F1 Score: 0.3616
+BLEU-1 Average Score: 0.2945
+BLEU-2 Average Score: 0.2071
+BLEU-3 Average Score: 0.1149
+BLEU-4 Average Score: 0.0461
+ROUGE-L Average F1: 0.3226
+VarCLR Average Similarity: 0.6202
+evaluate BLEU Average: 0.4964
+evaluate ROUGE-L Average: 0.3226
+
+File: /mnt/v2/binSleuth/infer/generllm_infer/output/gpt/zip/pre_x86_32_test_zip.jsonl
+Function Name - Precision: 0.3671, Recall: 0.3316, F1 Score: 0.3485
+BLEU-1 Average Score: 0.2750
+BLEU-2 Average Score: 0.1907
+BLEU-3 Average Score: 0.1000
+BLEU-4 Average Score: 0.0307
+ROUGE-L Average F1: 0.3094
+VarCLR Average Similarity: 0.6216
+evaluate BLEU Average: 0.4876
+evaluate ROUGE-L Average: 0.3094
+
+File: /mnt/v2/binSleuth/infer/generllm_infer/output/gpt/zip/pre_x86_64_test_zip.jsonl
+Function Name - Precision: 0.3171, Recall: 0.3186, F1 Score: 0.3179
+BLEU-1 Average Score: 0.2628
+BLEU-2 Average Score: 0.1817
+BLEU-3 Average Score: 0.0943
+BLEU-4 Average Score: 0.0305
+ROUGE-L Average F1: 0.2947
+VarCLR Average Similarity: 0.6128
+evaluate BLEU Average: 0.4701
+evaluate ROUGE-L Average: 0.2947
+

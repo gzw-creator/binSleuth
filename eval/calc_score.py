@@ -388,7 +388,8 @@ def process_jsonl_file(input_file, word_cluster, log_file, log_dir):
 
 
 def main(args):
-    with open('./CodeWordNet/word_cluster.json', 'r') as f:
+    word_cluster_path = os.path.join(script_dir, 'CodeWordNet', 'word_cluster.json')
+    with open(word_cluster_path, 'r') as f:
         word_cluster = json.load(f)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -417,4 +418,3 @@ if __name__ == '__main__':
     parser.add_argument('--score_file', type=str, required=True, help='Score result file path')
     args = parser.parse_args()
     main(args)
-
