@@ -10,6 +10,7 @@ from transformers import AutoTokenizer, AutoModel
 from models import Model
 from varclr.data.vocab import Vocab
 from varclr.data.preprocessor import CodePreprocessor
+from varclr.models import urls_pretrained_model
 from varclr.utils.options import add_options
 
 
@@ -50,7 +51,7 @@ if __name__ == "__main__":
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
-    tokenizer = AutoTokenizer.from_pretrained("microsoft/codebert-base")
+    tokenizer = AutoTokenizer.from_pretrained(urls_pretrained_model.PRETRAINED_TOKENIZER)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = Model(args)
     model = model.load_from_checkpoint(args.load_file, args=args, strict=False)

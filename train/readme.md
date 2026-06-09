@@ -1,10 +1,10 @@
-# LLaMAFactory Training Guide
+# Training Guide
 
-Follow these steps to train your model using LLaMAFactory:
+Follow these steps to train your model with your chosen SFT framework:
 
 ## 1. Environment Setup
 
-Refer to the [LLaMAFactory environment setup tutorial](https://github.com/hiyouga/LLaMAFactory) and set up the llamafactory environment.
+Set up the training environment required by your SFT framework.
 
 ## 2. Download Model
 
@@ -29,5 +29,5 @@ Edit the `sft.yaml` file and set the following parameters:
 Run the following command to start model training:
 
 ```bash
-llamafactory-cli train sft.yaml
+your-training-cli train sft.yaml
 ```

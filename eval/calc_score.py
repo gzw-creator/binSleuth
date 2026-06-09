@@ -226,7 +226,7 @@ def process_func_name_file(input_file, word_cluster, log_file, log_dir):
     model = None
     if VARCLR_AVAILABLE:
         try:
-            model = Encoder.from_pretrained("varclr-codebert")
+            model = Encoder.from_pretrained("varclr-transformer")
             print("VarCLR model loaded successfully")
         except Exception as e:
             print(f"Warning: Failed to load VarCLR model: {e}")
@@ -297,7 +297,7 @@ def process_jsonl_file(input_file, word_cluster, log_file, log_dir):
     model = None
     if VARCLR_AVAILABLE:
         try:
-            model = Encoder.from_pretrained("varclr-codebert")
+            model = Encoder.from_pretrained("varclr-transformer")
             print("VarCLR model loaded successfully")
         except Exception as e:
             print(f"Warning: Failed to load VarCLR model: {e}")

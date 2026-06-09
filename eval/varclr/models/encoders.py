@@ -27,8 +27,8 @@ class Encoder(nn.Module):
         return {
             "varclr-avg": Averaging,
             "varclr-lstm": LSTM,
-            "varclr-codebert": BERT,
-            "codebert": CodeBERT,
+            "varclr-transformer": BERT,
+            "transformer": PretrainedTransformer,
         }[model_name].load(save_path)
 
     @staticmethod
@@ -262,7 +262,7 @@ class LSTM(Encoder):
 
 
 class BERT(Encoder):
-    """VarCLR-CodeBERT Model."""
+    """VarCLR transformer encoder."""
 
     def __init__(self, bert_model: str, last_n_layer_output: int = 4):
         super().__init__()
@@ -276,14 +276,14 @@ class BERT(Encoder):
     @staticmethod
     def load(save_path: str) -> "BERT":
         gdown.cached_download(
-            urls_pretrained_model.PRETRAINED_CODEBERT_URL,
+            urls_pretrained_model.PRETRAINED_TRANSFORMER_URL,
             os.path.join(save_path, "bert.zip"),
-            md5=urls_pretrained_model.PRETRAINED_CODEBERT_MD5,
+            md5=urls_pretrained_model.PRETRAINED_TRANSFORMER_MD5,
             postprocess=gdown.extractall,
         )
         return BERT(
             bert_model=os.path.join(
-                save_path, urls_pretrained_model.PRETRAINED_CODEBERT_FOLDER
+                save_path, urls_pretrained_model.PRETRAINED_TRANSFORMER_FOLDER
             )
         )
 
@@ -301,9 +301,9 @@ class BERT(Encoder):
     encode = Encoder.decor_bert_forward(forward)
 
 
-class CodeBERT(BERT):
-    """Original CodeBERT model https://github.com/microsoft/CodeBERT."""
+class PretrainedTransformer(BERT):
+    """External pretrained transformer encoder."""
 
     @staticmethod
     def load(save_path: str) -> BERT:
-        return BERT(bert_model="microsoft/codebert-base")
+        return BERT(bert_model=urls_pretrained_model.PRETRAINED_TOKENIZER)

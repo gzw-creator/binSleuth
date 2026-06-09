@@ -20,8 +20,8 @@ def parse_args():
     parser.add_argument(
         "--template_type",
         type=str,
-        default="qwen",
-        choices=["qwen", "llama2", "deepseek"],
+        default="chatml",
+        choices=["chatml", "instruct", "role_tags"],
         help="Prompt template type"
     )
 
@@ -54,7 +54,7 @@ def build_prompt(instruction, input_text, tokenizer, template_type):
     user_content = f"{instruction}\n\n{input_text}"
     user_content = get_code(user_content, tokenizer)
 
-    if template_type == "qwen":
+    if template_type == "chatml":
         messages = [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_content}
@@ -75,7 +75,7 @@ def build_prompt(instruction, input_text, tokenizer, template_type):
         )
         return prompt
 
-    elif template_type == "llama2":
+    elif template_type == "instruct":
         prompt = f"""<s>[INST] <<SYS>>
 {system_prompt}
 <</SYS>>
@@ -83,7 +83,7 @@ def build_prompt(instruction, input_text, tokenizer, template_type):
 {user_content} [/INST]"""
         return prompt
 
-    elif template_type == "deepseek":
+    elif template_type == "role_tags":
         prompt = f"""<|system|>
 {system_prompt}
 <|user|>

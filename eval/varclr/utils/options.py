@@ -7,13 +7,13 @@ def add_options(parser):
     parser.add_argument("--zero-unk", default=1, type=int, help="whether to ignore unknown tokens")
     parser.add_argument("--ngrams", default=3, type=int, help="whether to use character n-grams")
     parser.add_argument("--tokenization", default="sp", type=str, choices=["sp", "ngrams"], help="which tokenization to use")
-    parser.add_argument("--sp-model", default="microsoft/codebert-base-mlm", help="SP model to load for evaluation")
-    parser.add_argument("--vocab-path", default="cs-cs.var.tok.txt.codebert.vocab", type=str, help="Path to vocabulary")
+    parser.add_argument("--sp-model", default="your-pretrained-tokenizer", help="SP model to load for evaluation")
+    parser.add_argument("--vocab-path", default="cs-cs.var.tok.txt.pretrained.vocab", type=str, help="Path to vocabulary")
     parser.add_argument("--num-workers", default=4, type=int, help="Path to vocabulary")
 
     # Model
     parser.add_argument("--model", default="avg", choices=["avg", "lstm", "attn", "bert"], help="type of base model to train.")
-    parser.add_argument("--bert-model", default="microsoft/codebert-base-mlm", help="type of bert model to load.")
+    parser.add_argument("--bert-model", default="your-pretrained-transformer", help="type of transformer model to load.")
     parser.add_argument("--dim", default=768, type=int, help="dimension of input embeddings")
     parser.add_argument("--hidden-dim", default=150, type=int, help="hidden dim size of LSTM")
     parser.add_argument("--scramble-rate", default=0, type=float, help="rate of scrambling in for LSTM")

@@ -66,9 +66,9 @@ def main(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", required=True, help="OpenAI model name")
-    parser.add_argument("--base_url", default=None, help="OpenAI API base url")
-    parser.add_argument("--api_key", default=None, help="OpenAI API key")
+    parser.add_argument("--model", required=True, help="Model name")
+    parser.add_argument("--base_url", required=True, help="Chat-completions API URL")
+    parser.add_argument("--api_key", default=None, help="API key")
     parser.add_argument("--input_path", required=True, help="Input jsonl file path")
     parser.add_argument("--output_path", required=True, help="Output directory path")
     args = parser.parse_args()

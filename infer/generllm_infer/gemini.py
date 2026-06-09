@@ -86,8 +86,8 @@ def main(model, api_key, input_path, output_path, temperature=0.2, max_tokens=25
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", required=True, help="Gemini model name")
-    parser.add_argument("--api_key", default=None, help="Gemini API key")
+    parser.add_argument("--model", required=True, help="Model name")
+    parser.add_argument("--api_key", default=None, help="API key")
     parser.add_argument("--input_path", required=True, help="Input jsonl file path")
     parser.add_argument("--output_path", required=True, help="Output directory path")
     parser.add_argument("--temperature", type=float, default=0.2)

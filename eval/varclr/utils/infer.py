@@ -5,6 +5,7 @@ from tqdm import tqdm
 from transformers import AutoTokenizer, AutoModel
 
 from varclr.data.preprocessor import CodePreprocessor
+from varclr.models import urls_pretrained_model
 
 
 def forward(model, input_ids, attention_mask):
@@ -38,7 +39,7 @@ def batcher(batch_size):
 
 if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    tokenizer = AutoTokenizer.from_pretrained("microsoft/codebert-base")
+    tokenizer = AutoTokenizer.from_pretrained(urls_pretrained_model.PRETRAINED_TOKENIZER)
     model = AutoModel.from_pretrained("bert_saved/")
     model.to(device)
     processor = CodePreprocessor(MockArgs())
