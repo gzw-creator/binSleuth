@@ -1,0 +1,11 @@
+Length,Variant,Tokens,F1,Comp. Time (s),Infer. Time (s),Total Time (s)
+short,NormalCtx,913.23,0.462,0.00,0.81,0.81
+short,CtxZip w/o SC,811.76,0.465,0.10,0.77,0.87
+short,CtxZip w/o FR,885.83,0.501,2.21,0.73,2.94
+short,CtxZip,790.29,0.521,2.53,0.71,3.24
+long,NormalCtx (Head Truncation),2321.12,0.424,0.00,1.02,1.02
+long,Random Chunk Selection,2000.04,0.486,3.44,0.71,4.15
+long,String/Library-Call Priority Heuristic,1988.33,0.508,2.89,0.86,3.75
+long,CtxZip w/o SC,1624.78,0.515,0.12,0.84,0.96
+long,CtxZip w/o FR,1787.26,0.552,4.74,0.75,5.49
+long,CtxZip,1041.42,0.558,5.56,0.77,6.33

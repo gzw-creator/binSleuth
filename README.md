@@ -2,108 +2,104 @@
 
 **Binary Function Name Recovery with Context Compression**
 
-BinSleuth recovers meaningful function names from stripped binaries by combining task-specific modeling with compressed decompiled-code context. The repository contains the core context-compression pipeline, training and inference entry points, evaluation scripts, and the plotting scripts used for the main experimental figures.
+BinSleuth predicts function names from decompiled binaries using compressed caller/callee context and a fine-tuned recovery model. This repository provides data construction, context compression, LoRA training configuration, inference, evaluation, and experiment reproduction scripts.
 
-## Results Overview
-
-### General LLM Baselines vs. BinSleuth
-
-![General LLM comparison](eval/general_llm_mult_arch.png)
-
-BinSleuth consistently outperforms general-purpose LLM baselines across ARM-32, MIPS-32, x86-32, and x86-64. The figure reports F1, BLEU, ROUGE-L, and VarCLR under different context settings. General-purpose baselines are compared under `NoCtx` and `CtxZip`, while BinSleuth reports its compressed-context setting.
-
-### Context Compression Trade-off
-
-![Compression trade-off](eval/compression_tradeoff.png)
-
-The compression trade-off figure compares `NoCtx`, `NormalCtx`, and `CtxZip`. It shows that compressed context preserves or improves function-name recovery performance while substantially reducing the token budget compared with full normal context.
+[General-model comparison (Fig. 3)](RQs/scripts/RQ4/general_llm_mult_arch.pdf)
 
 ## Repository Structure
 
-- `ctx_zip/`: context extraction and compression utilities.
-- `dataset/`: dataset documentation and expected dataset placement.
-- `train/`: training configuration and instructions.
-- `infer/`: inference scripts for BinSleuth and general baseline APIs.
-- `eval/`: scoring scripts, plotting scripts, and paper-ready figures.
-- `model/`: model download helpers.
-- `preliminary_lab/`: auxiliary preliminary experiments.
+| Directory | Contents |
+| --- | --- |
+| `data_gen/` | Binary decompilation, project splitting, and AST similarity filtering |
+| `data_gen/ctx_zip/` | Context compression and prompt generation |
+| `common/` | Shared prompt formatting and compression-stage timing |
+| `train/` | LLaMA-Factory SFT configuration and instructions |
+| `infer/` | Shared local-model inference and general-model API inference |
+| `eval/` | Function-name scoring and lightweight result export |
+| `model/` | Model download helpers and adapter location |
+| `RQs/scripts/` | Preliminary study and RQ1–RQ4 preparation/reporting scripts |
+| `RQs/res/` | Experiment data downloaded separately from Google Drive |
 
 ## Quick Start
 
-### 1. Create Conda Environment
+Run commands from the repository root.
 
-```bash
+### 1. Environment
+
+```console
 conda create -n binsleuth python=3.10
 conda activate binsleuth
-```
-
-### 2. Install Dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 3. Prepare Dataset
+Binary decompilation additionally requires IDALib and licensed Hex-Rays decompilers for the target architectures. Local LoRA inference requires `peft`, which is also installed with LLaMA-Factory below.
 
-Place the dataset under:
+### 2. Prepare Data
 
-```text
-dataset/dataset/
+Follow [data construction](data_gen/readme.md) to generate **NoCtx**, then **NormalCtx**. Use a project-level train/test partition and apply AST similarity filtering before training. For RQ3, use the [five-fold project split](RQs/scripts/RQ3/readme.md) instead of the canonical 9:1 split.
+
+Compress NormalCtx and serialize the final **CtxZip** inputs using [context compression](data_gen/ctx_zip/readme.md). Compression uses a frozen base checkpoint; use the same tokenizer and prompt template for downstream inference. The default budget is 2048 tokens for the complete serialized input.
+
+### 3. Train the Recovery Model
+
+Install [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory):
+
+```console
+pip install "llamafactory[torch,metrics]"
 ```
 
-Large dataset files are intentionally excluded from Git. See `dataset/readme.md` for dataset-specific notes.
+Edit [train/sft.yaml](train/sft.yaml): set `model_name_or_path`, `dataset_dir`, `dataset`, `template`, and `output_dir`; adjust batch size to GPU memory. Register the training JSONL in `dataset_info.json` as shown in [training instructions](train/readme.md). The supplied configuration uses Qwen, LoRA, and a 2048-token cutoff. Install FlashAttention 2 for `flash_attn: fa2`, or change it to `auto`.
 
-### 4. Context Compression
-
-```bash
-cd ctx_zip
-bash run_compression.sh
+```console
+llamafactory-cli train train/sft.yaml
 ```
 
-The context-compression module provides the compressed caller--callee context used by BinSleuth and the `CtxZip` general-LLM setting.
+### 4. Local-model Inference
 
-### 5. General Baseline Inference
+Use the trained LoRA adapter with its base model:
 
-```bash
-cd infer/generllm_infer
-
-# Chat-completions compatible endpoint
-BACKEND=chat \
-MODEL=your-model-name \
-BASE_URL=https://your-compatible-endpoint/v1/chat/completions \
-API_KEY=your_api_key \
-bash request.sh
-
-# Content-generation endpoint
-BACKEND=content \
-MODEL=your-model-name \
-API_KEY=your_api_key \
-bash request.sh
+```console
+python infer/binsleuth_infer/infer.py \
+  --base_model /path/to/base_model --lora_path /path/to/adapter \
+  --input_file /path/to/ctxzip.jsonl --output_file /path/to/test_pre.jsonl \
+  --max_input_len 2048 --template_type chatml --batch_size 1
 ```
 
-By default, `request.sh` processes all `.jsonl` files under `dataset/dataset/test/zip` and writes `pre_*.jsonl` outputs to the corresponding backend output directory.
+Add `--truncate_input` when evaluating oversized NormalCtx or formatting-only inputs, and `--resume` to continue an interrupted run. Predictions include `tokens` and `inference_time_sec`. Compression inputs retain stage timings and `compress_time_sec`; inference adds their sum as `end_to_end_time_sec`. Generation timing excludes model loading and prompt preparation. With larger batches, generation time is divided among samples.
 
-### 6. Evaluation
+### 5. General-model API Inference
 
-```bash
-cd eval
-bash run_eval.sh
+Set the provider credential in the environment variable `API_KEY`:
+
+```console
+python infer/generllm_infer/request_llm.py \
+  --model MODEL_NAME --base_url https://YOUR_PROVIDER/v1/chat/completions \
+  --input_path /path/to/input.jsonl --output_path /path/to/predictions \
+  --mode zero-shot --resume
 ```
 
-The evaluation script reports F1, BLEU, ROUGE-L, and VarCLR. If the SentencePiece segmentation model is not available, evaluation falls back to non-segmented function-name preprocessing.
+Use an OpenAI-compatible Chat Completions endpoint. For few-shot inference, use `--mode few-shot --demo_path /path/to/training.jsonl`; `--demo_indices` selects the fixed training demonstrations. Keep demonstration identities consistent across models and context settings.
 
-### 7. Reproduce Figures
+### 6. Evaluate Predictions
 
-```bash
-cd eval
-python draw.py
-python draw2.py
+```console
+python -m nltk.downloader averaged_perceptron_tagger_eng wordnet omw-1.4
+python eval/calc_score.py \
+  --input /path/to/test_pre.jsonl --output /path/to/test_light.jsonl
 ```
 
-The scripts generate both PDF and PNG files:
+Light results exclude code and instructions, retaining TP/FP/FN, BLEU, ROUGE-L, VarCLR, and available token/timing fields. Micro-F1 is calculated from pooled TP/FP/FN. See [evaluation instructions](eval/readme.md) for VarCLR weights and device options.
 
-- `eval/compression_tradeoff.pdf`
-- `eval/compression_tradeoff.png`
-- `eval/general_llm_mult_arch.pdf`
-- `eval/general_llm_mult_arch.png`
+## Reproduce Experiments
 
+Results are distributed separately through Google Drive. Download cloud `/res/` into local `RQs/res/`, preserving its subdirectories. The experiment READMEs contain data-link placeholders to be completed with the release URLs.
+
+| Experiment | Instructions | Default local result input |
+| --- | --- | --- |
+| Preliminary study, Table 2 | [README](RQs/scripts/preliminary_lab/readme.md) | `RQs/res/preliminary_lab/prediction_light.jsonl` |
+| RQ1, Tables 1 and 3 | [README](RQs/scripts/RQ1/readme.md) | `RQs/res/RQ1/table1/`, `table3/` |
+| RQ2, Table 4 | [README](RQs/scripts/RQ2/readme.md) | `RQs/res/RQ2/table4/` |
+| RQ3, project-level five-fold evaluation | [README](RQs/scripts/RQ3/readme.md) | Project splits: `RQs/res/RQ3/folds/` |
+| RQ4, Fig. 3 | [README](RQs/scripts/RQ4/readme.md) | `RQs/res/RQ4/` |
+
+RQ3 documentation links to the public SymGen, HexT5, and BLens implementations. RQ2 preparation produces paired ablation inputs and compression timings; run inference and evaluation before generating Table 4.

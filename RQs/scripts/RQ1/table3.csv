@@ -1,0 +1,9 @@
+Model,Arch,w/o Comments Delta F1,w/o Comments Delta Token,w/o Newlines Delta F1,w/o Newlines Delta Token,w/o Spaces Delta F1,w/o Spaces Delta Token,Total Delta Token
+Format Model,arm_32,+1.13%,-9.22%,-2.52%,-17.76%,-2.97%,-3.62%,-30.60%
+Format Model,mips_32,-0.55%,-9.09%,-4.79%,-17.89%,-6.16%,-4.07%,-31.05%
+Format Model,x86_32,+0.08%,-9.18%,-3.42%,-17.50%,-3.69%,-3.71%,-30.39%
+Format Model,x86_64,+0.26%,-9.94%,-3.63%,-17.12%,-4.47%,-3.57%,-30.63%
+Unformat Model,arm_32,+1.24%,-9.22%,-1.04%,-17.76%,+1.22%,-3.62%,-30.60%
+Unformat Model,mips_32,+0.51%,-9.09%,-2.10%,-17.89%,+1.59%,-4.07%,-31.05%
+Unformat Model,x86_32,+1.63%,-9.18%,+1.37%,-17.50%,+4.00%,-3.71%,-30.39%
+Unformat Model,x86_64,+0.45%,-9.94%,-1.72%,-17.12%,+0.51%,-3.57%,-30.63%

@@ -1,79 +1,24 @@
-import json
+"""Evaluate prediction JSONL and export scored light records without code text."""
 import argparse
-import os
-from tqdm import tqdm
-import sys
-import logging
-from datetime import datetime
-from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
-import evaluate
+from collections import Counter
+from itertools import islice
+import json
+import math
+from pathlib import Path
 import re
 
-script_dir = os.path.dirname(__file__)
-if script_dir not in sys.path:
-    sys.path.insert(0, script_dir)
-
-parent_dir = os.path.dirname(script_dir)
-if parent_dir not in sys.path:
-    sys.path.insert(0, parent_dir)
-
-from utils import func_name_preprocessing
-
-try:
-    from varclr.models.model import Encoder
-    VARCLR_AVAILABLE = True
-except ImportError as e:
-    VARCLR_AVAILABLE = False
-    print(f"Warning: VarCLR not available. VarCLR similarity scores will be skipped. Error: {e}")
-
-metricRouge = evaluate.load('rouge')
-metricBleu = evaluate.load("bleu")
+HERE = Path(__file__).resolve().parent
 
 
-def split_words(line):
-    if line is None:
-        return []
-    return line.lower().strip().split(' ')
-
-
-def bleu_score_n(reference_tokens, prediction_tokens, n):
-    if not reference_tokens or not prediction_tokens:
-        return 0.0
-    if n > len(prediction_tokens):
-        return 0.0
-    smoothie = SmoothingFunction().method1
-    weights = tuple([1.0/n if i < n else 0.0 for i in range(4)])
-    return sentence_bleu(
-        [reference_tokens],
-        prediction_tokens,
-        weights=weights,
-        smoothing_function=smoothie
-    )
-
-
-def lcs_length(x, y):
-    m, n = len(x), len(y)
-    dp = [[0] * (n + 1) for _ in range(m + 1)]
-    for i in range(m):
-        for j in range(n):
-            if x[i] == y[j]:
-                dp[i + 1][j + 1] = dp[i][j] + 1
-            else:
-                dp[i + 1][j + 1] = max(dp[i][j + 1], dp[i + 1][j])
-    return dp[m][n]
-
-
-def rouge_l_score(reference_tokens, prediction_tokens):
-    if not reference_tokens or not prediction_tokens:
-        return 0.0
-
-    lcs = lcs_length(reference_tokens, prediction_tokens)
-    prec = lcs / len(prediction_tokens)
-    rec = lcs / len(reference_tokens)
-
-    if prec + rec == 0:
-        return 0.0
-    return (2 * prec * rec) / (prec + rec)
+def extract_name(text):
+    if not isinstance(text, str):
+        raise ValueError('Function names and predictions must be strings')
+    tagged = re.search(r'<output>(.*?)</output>', text, re.DOTALL | re.IGNORECASE)
+    if tagged:
+        return tagged.group(1).strip()
+    text = text.split('</s>', 1)[0].strip()
+    text = re.sub(r'^The predicted function name is\s+', '', text)
+    return text.strip().rstrip('.')
 
 
 def get_correct_predictions_word_cluster(target, prediction, word_cluster):
@@ -107,314 +52,131 @@ def get_correct_predictions_word_cluster(target, prediction, word_cluster):
     return true_positive, false_positive, false_negative
 
 
-def calculate_results(true_positive, false_positive, false_negative):
-    if true_positive + false_positive == 0:
-        return 0, 0, 0
-    precision = true_positive / (true_positive + false_positive)
-    recall = true_positive / (true_positive + false_negative)
-    f1 = 2 * precision * recall / (precision + recall) if precision + recall > 0 else 0
-    return precision, recall, f1
 
-
-def extract_predicted_func_name(predicted_name_str):
-    if not predicted_name_str:
-        return ""
-    match = re.search(r'The predicted function name is\s+([^\s.<][^\.<]*?)\s*\.\s*</s>', predicted_name_str)
-    if match:
-        return match.group(1).strip()
-    match = re.search(r'The predicted function name is\s+(.*?)(?:\.\s*</s>|</s>|$)', predicted_name_str, re.DOTALL)
-    if match:
-        return match.group(1).strip().rstrip('.')
-    return predicted_name_str.strip()
-
-
-def extract_func_name_from_sentence(sentence):
-
-    if not sentence:
-        return ""
-    match = re.search(r'The predicted function name is\s+([^\s.<][^.<]*?)\s*(?:\.|</s>|$)', sentence, re.DOTALL)
-    if match:
-        return match.group(1).strip().rstrip('.')
-    return sentence.strip()
-
-
-def _compute_metrics_for_pair(n, d, word_cluster):
-    tp, fp, fn = 0, 0, 0
-    symlm_score = (0, 0, 0)
-    bleu_1 = bleu_2 = bleu_3 = bleu_4 = rouge_l = 0.0
-    bleuR = rougeR = None
-
-    if not d or d.strip() == "":
-        t_proc = func_name_preprocessing(n)
-        if t_proc:
-            t_tokens = split_words(t_proc)
-            if t_tokens:
-                fn = len(t_tokens)
+def score_pair(truth, prediction, clusters, preprocess):
+    target = (preprocess(truth) or '').split() if truth else []
+    predicted = (preprocess(prediction) or '').split() if prediction else []
+    if target and predicted:
+        counts = get_correct_predictions_word_cluster(target, predicted.copy(), clusters)
     else:
-        t_proc = func_name_preprocessing(n)
-        p_proc = func_name_preprocessing(d)
-        if t_proc and p_proc:
-            t_tokens = split_words(t_proc)
-            p_tokens = split_words(p_proc)
-            if t_tokens and p_tokens:
-                tp, fp, fn = get_correct_predictions_word_cluster(t_tokens, p_tokens.copy(), word_cluster)
-                symlm_score = calculate_results(tp, fp, fn)
-
-                bleu_1 = bleu_score_n(t_tokens, p_tokens, 1)
-                bleu_2 = bleu_score_n(t_tokens, p_tokens, 2)
-                bleu_3 = bleu_score_n(t_tokens, p_tokens, 3)
-                bleu_4 = bleu_score_n(t_tokens, p_tokens, 4)
-                rouge_l = rouge_l_score(t_tokens, p_tokens)
-
-                try:
-                    bleuR = metricBleu.compute(predictions=[" ".join(p_tokens)], references=[[" ".join(t_tokens)]], smooth=True)
-                except Exception as e:
-                    bleuR = {"bleu": None, "error": str(e)}
-
-                try:
-                    rougeR = metricRouge.compute(predictions=[" ".join(p_tokens)], references=[" ".join(t_tokens)])
-                except Exception as e:
-                    rougeR = {"rougeL": None, "error": str(e)}
-
-    return tp, fp, fn, symlm_score, bleu_1, bleu_2, bleu_3, bleu_4, rouge_l, bleuR, rougeR
+        counts = (0, len(set(predicted)), len(set(target)))
+    return counts, target, predicted
 
 
-def _setup_logger(log_file, log_dir):
-    logs_dir = log_dir
-    os.makedirs(logs_dir, exist_ok=True)
-    logger = logging.getLogger(log_file)
-    logger.setLevel(logging.INFO)
-    logger.handlers.clear()
-    fh = logging.FileHandler(os.path.join(logs_dir, log_file), mode='w', encoding='utf-8')
-    fh.setLevel(logging.INFO)
-    fh.setFormatter(logging.Formatter('%(message)s'))
-    logger.addHandler(fh)
-    return logger, fh
+def evaluate_file(input_path, output_path, clusters, preprocess, encoder=None,
+                  batch_size=64):
+    if input_path.resolve() == output_path.resolve():
+        raise ValueError('Input and output must differ')
+    if output_path.exists():
+        raise FileExistsError(f'Output already exists: {output_path}')
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output_path.with_suffix(output_path.suffix+'.tmp')
+    import evaluate
+    metric_bleu = evaluate.load("bleu")
+    metric_rouge = evaluate.load("rouge")
+    totals = Counter()
+    try:
+        with input_path.open(encoding='utf-8') as source, temporary.open('w', encoding='utf-8') as target:
+            numbered = ((i, line) for i, line in enumerate(source, 1) if line.strip())
+            while batch := list(islice(numbered, batch_size)):
+                results = []
+                for line_no, line in batch:
+                    row = json.loads(line)
+                    if 'ground-truth' not in row and 'output' in row:
+                        row['ground-truth'] = row['output']
+                    for field in ('ground-truth', 'prediction'):
+                        if not isinstance(row.get(field), str):
+                            raise ValueError(f'{input_path}:{line_no}: {field} must be a string')
+                    truth = extract_name(row['ground-truth'])
+                    predicted = extract_name(row['prediction'])
+                    counts, ref, pred = score_pair(truth, predicted, clusters, preprocess)
+                    result = {key: row[key] for key in
+                              ('id', 'proj', 'arch', 'opt', 'input_tokens', 'tokens', 'code_tokens', 'user_tokens',
+                               'chunk_time_sec', 'selection_time_sec', 'formatting_time_sec',
+                               'compress_time_sec', 'inference_time_sec', 'end_to_end_time_sec')
+                              if key in row}
+                    result.update({'ground-truth': truth, 'prediction': predicted})
+                    result.update(zip(('tp', 'fp', 'fn'), counts))
+                    reference, prediction = ' '.join(ref), ' '.join(pred)
+                    bleu = (metric_bleu.compute(predictions=[prediction],
+                                               references=[[reference]], smooth=True)['bleu']
+                            if ref and pred else None)
+                    rouge = metric_rouge.compute(
+                        predictions=[prediction], references=[reference],
+                        rouge_types=['rougeL'], use_aggregator=False)['rougeL'][0]
+                    result.update(bleu=bleu, rouge_l=rouge, varclr=0.)
+                    results.append(result)
+                if encoder is None:
+                    raise RuntimeError('Full evaluation requires a VarCLR encoder')
+                valid = [r for r in results if r['ground-truth'] and r['prediction']]
+                if valid:
+                    import torch
+                    with torch.no_grad():
+                        scores = encoder.score([r['ground-truth'] for r in valid], [r['prediction'] for r in valid])
+                    if len(scores) != len(valid):
+                        raise ValueError('VarCLR returned the wrong number of scores')
+                    for result, score in zip(valid, scores):
+                        if not math.isfinite(float(score)):
+                            raise ValueError('VarCLR returned a nonfinite score')
+                        result['varclr'] = float(score)
+                for result in results:
+                    target.write(json.dumps(result, ensure_ascii=False)+'\n')
+                    totals['samples'] += 1
+                    for key in ('tp', 'fp', 'fn'):
+                        totals[key] += result[key]
+                    totals['rouge_l_sum'] += result['rouge_l']
+                    totals['varclr_sum'] += result['varclr']
+                    if result['bleu'] is not None:
+                        totals['bleu_sum'] += result['bleu']
+                        totals['bleu_samples'] += 1
+                if totals['samples'] % (batch_size*20) == 0:
+                    print(f"Scored {totals['samples']} rows", flush=True)
+        if not totals['samples']:
+            raise ValueError('Input contains no records')
+        temporary.replace(output_path)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+    denominator = 2*totals['tp']+totals['fp']+totals['fn']
+    summary = dict(samples=totals['samples'], tp=totals['tp'], fp=totals['fp'], fn=totals['fn'],
+                   f1=2*totals['tp']/denominator if denominator else 0.)
+    summary.update(bleu=totals['bleu_sum']/totals['bleu_samples'] if totals['bleu_samples'] else None,
+                   rouge_l=totals['rouge_l_sum']/totals['samples'],
+                   varclr=totals['varclr_sum']/totals['samples'])
+    print(json.dumps(summary, indent=2))
+    print(f'Saved {output_path}')
+    return summary
 
 
-def _finalize_results(input_file, total, true_positive, false_positive, false_negative,
-                      bleu_1_sum, bleu_2_sum, bleu_3_sum, bleu_4_sum, rouge_l_sum,
-                      bleuR_sum, bleuR_count, rougeR_sum, rougeR_count,
-                      varclr_sim_sum, model):
-    precision, recall, f1 = calculate_results(true_positive, false_positive, false_negative)
-    result_lines = [
-        f"File: {input_file}",
-        f"Function Name - Precision: {precision:.4f}, Recall: {recall:.4f}, F1 Score: {f1:.4f}",
-        f"BLEU-1 Average Score: {bleu_1_sum / total:.4f}",
-        f"BLEU-2 Average Score: {bleu_2_sum / total:.4f}",
-        f"BLEU-3 Average Score: {bleu_3_sum / total:.4f}",
-        f"BLEU-4 Average Score: {bleu_4_sum / total:.4f}",
-        f"ROUGE-L Average F1: {rouge_l_sum / total:.4f}",
-    ]
-    if model is not None:
-        result_lines.append(f"VarCLR Average Similarity: {varclr_sim_sum / total:.4f}")
-    result_lines.append(f"evaluate BLEU Average: {bleuR_sum / bleuR_count if bleuR_count > 0 else 0.0:.4f}")
-    result_lines.append(f"evaluate ROUGE-L Average: {rougeR_sum / rougeR_count if rougeR_count > 0 else 0.0:.4f}")
-    return "\n".join(result_lines)
-
-
-def process_func_name_file(input_file, word_cluster, log_file, log_dir):
-    logger, fh = _setup_logger(log_file, log_dir)
-
-    total = 0
-    varclr_sim_sum = 0.0
-    true_positive, false_positive, false_negative = 0, 0, 0
-    bleu_1_sum = bleu_2_sum = bleu_3_sum = bleu_4_sum = rouge_l_sum = 0.0
-    bleuR_sum = rougeR_sum = 0.0
-    bleuR_count = rougeR_count = 0
-
-    model = None
-    if VARCLR_AVAILABLE:
-        try:
-            model = Encoder.from_pretrained("varclr-transformer")
-            print("VarCLR model loaded successfully")
-        except Exception as e:
-            print(f"Warning: Failed to load VarCLR model: {e}")
-
-    with open(input_file, 'r', encoding='utf-8') as f:
-        data = json.load(f)
-
-    for obj in tqdm(data, desc="Processing"):
-        n = obj.get('ground_truth', '')
-        predicted_raw = obj.get('predicted_name', '')
-        d = extract_predicted_func_name(predicted_raw)
-
-        total += 1
-        varclr_sim = 0.0
-        if model is not None and n and d:
-            try:
-                varclr_sim = float(model.score(n, d)[0])
-                varclr_sim_sum += varclr_sim
-            except Exception as e:
-                logger.warning(f"VarCLR failed for ({n}, {d}): {e}")
-
-        tp, fp, fn, symlm_score, bleu_1, bleu_2, bleu_3, bleu_4, rouge_l, bleuR, rougeR = \
-            _compute_metrics_for_pair(n, d, word_cluster)
-
-        bleu_1_sum += bleu_1; bleu_2_sum += bleu_2; bleu_3_sum += bleu_3; bleu_4_sum += bleu_4
-        rouge_l_sum += rouge_l
-        true_positive += tp; false_positive += fp; false_negative += fn
-        if bleuR and bleuR.get("bleu") is not None:
-            bleuR_sum += bleuR["bleu"]; bleuR_count += 1
-        if rougeR and rougeR.get("rougeL") is not None:
-            rougeR_sum += rougeR["rougeL"]; rougeR_count += 1
-
-        log_entry = {
-            "ground_truth": n, "predicted": d, "predicted_raw": predicted_raw,
-            "symlm_score": symlm_score,
-            "bleu_1": bleu_1, "bleu_2": bleu_2, "bleu_3": bleu_3, "bleu_4": bleu_4,
-            "rouge_l": rouge_l, "bleuR": bleuR, "rougeR": rougeR,
-        }
-        if model is not None:
-            log_entry["varclr_similarity"] = varclr_sim
-        logger.info(json.dumps(log_entry, ensure_ascii=False))
-
-    if total == 0:
-        msg = "Warning: No data processed."
-        logger.warning(msg); print(msg)
-        logger.removeHandler(fh); fh.close()
-        return msg
-
-    result_str = _finalize_results(input_file, total, true_positive, false_positive, false_negative,
-                                   bleu_1_sum, bleu_2_sum, bleu_3_sum, bleu_4_sum, rouge_l_sum,
-                                   bleuR_sum, bleuR_count, rougeR_sum, rougeR_count, varclr_sim_sum, model)
-    logger.info(result_str); print(result_str)
-    logger.removeHandler(fh); fh.close()
-    return result_str
-
-
-def process_jsonl_file(input_file, word_cluster, log_file, log_dir):
-
-    logger, fh = _setup_logger(log_file, log_dir)
-
-    total = 0
-    varclr_sim_sum = 0.0
-    true_positive, false_positive, false_negative = 0, 0, 0
-    bleu_1_sum = bleu_2_sum = bleu_3_sum = bleu_4_sum = rouge_l_sum = 0.0
-    bleuR_sum = rougeR_sum = 0.0
-    bleuR_count = rougeR_count = 0
-
-    model = None
-    if VARCLR_AVAILABLE:
-        try:
-            model = Encoder.from_pretrained("varclr-transformer")
-            print("VarCLR model loaded successfully")
-        except Exception as e:
-            print(f"Warning: Failed to load VarCLR model: {e}")
-
-    def extract_from_output_tag(s):
-        # Extract xxx from <output>xxx</output>
-        if not s:
-            return ""
-        match = re.search(r"<output>(.*?)</output>", s, re.DOTALL)
-        if match:
-            return match.group(1).strip()
-        return s.strip()
-
-    with open(input_file, 'r', encoding='utf-8') as f:
-        lines = [l.strip() for l in f if l.strip()]
-
-    for line_num, line in enumerate(tqdm(lines, desc="Processing"), 1):
-        try:
-            obj = json.loads(line)
-        except json.JSONDecodeError as e:
-            print(f"Line {line_num} failed to parse: {e}")
-            continue
-
-        # Compatible with multiple formats
-        raw_gt = obj.get("gt", "")
-        raw_pred = obj.get("prediction", "") or obj.get("output", "")
-
-        # ground truth
-        if raw_gt:
-            n = raw_gt
-        else:
-            out_sentence = obj.get("output", "")
-            n = extract_func_name_from_sentence(out_sentence)
-
-        # prediction
-        if "prediction" in obj and isinstance(obj["prediction"], str) and obj["prediction"].strip().startswith("<output>"):
-            d = extract_from_output_tag(obj["prediction"])
-        elif "prediction" in obj:
-            d = extract_func_name_from_sentence(obj["prediction"])
-        elif "output" in obj:
-            d = extract_func_name_from_sentence(obj["output"])
-        else:
-            d = ""
-
-        total += 1
-        varclr_sim = 0.0
-        if model is not None and n and d:
-            try:
-                varclr_sim = float(model.score(n, d)[0])
-                varclr_sim_sum += varclr_sim
-            except Exception as e:
-                logger.warning(f"VarCLR failed for ({n}, {d}): {e}")
-
-        tp, fp, fn, symlm_score, bleu_1, bleu_2, bleu_3, bleu_4, rouge_l, bleuR, rougeR = \
-            _compute_metrics_for_pair(n, d, word_cluster)
-
-        bleu_1_sum += bleu_1; bleu_2_sum += bleu_2; bleu_3_sum += bleu_3; bleu_4_sum += bleu_4
-        rouge_l_sum += rouge_l
-        true_positive += tp; false_positive += fp; false_negative += fn
-        if bleuR and bleuR.get("bleu") is not None:
-            bleuR_sum += bleuR["bleu"]; bleuR_count += 1
-        if rougeR and rougeR.get("rougeL") is not None:
-            rougeR_sum += rougeR["rougeL"]; rougeR_count += 1
-
-        log_entry = {
-            "ground_truth": n, "predicted": d,
-            "proj": obj.get("proj", ""),
-            "symlm_score": symlm_score,
-            "bleu_1": bleu_1, "bleu_2": bleu_2, "bleu_3": bleu_3, "bleu_4": bleu_4,
-            "rouge_l": rouge_l, "bleuR": bleuR, "rougeR": rougeR,
-        }
-        if model is not None:
-            log_entry["varclr_similarity"] = varclr_sim
-        logger.info(json.dumps(log_entry, ensure_ascii=False))
-
-    if total == 0:
-        msg = "Warning: No data processed."
-        logger.warning(msg); print(msg)
-        logger.removeHandler(fh); fh.close()
-        return msg
-
-    result_str = _finalize_results(input_file, total, true_positive, false_positive, false_negative,
-                                   bleu_1_sum, bleu_2_sum, bleu_3_sum, bleu_4_sum, rouge_l_sum,
-                                   bleuR_sum, bleuR_count, rougeR_sum, rougeR_count, varclr_sim_sum, model)
-    logger.info(result_str); print(result_str)
-    logger.removeHandler(fh); fh.close()
-    return result_str
-
-
-def main(args):
-    word_cluster_path = os.path.join(script_dir, 'CodeWordNet', 'word_cluster.json')
-    with open(word_cluster_path, 'r') as f:
-        word_cluster = json.load(f)
-
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    res_score_path = args.score_file
-    input_path = args.input_file
-
-    input_basename = os.path.splitext(os.path.basename(input_path))[0]
-    log_file = f"{input_basename}_{timestamp}.log"
-    log_dir = args.log_dir
-    print(f"Logging to: {os.path.join(log_dir, log_file)}")
-
-    if input_path.endswith('.jsonl'):
-        result_str = process_jsonl_file(input_path, word_cluster, log_file, log_dir)
-    else:
-        result_str = process_func_name_file(input_path, word_cluster, log_file, log_dir)
-
-    with open(res_score_path, "a", encoding="utf-8") as f:
-        f.write(result_str + "\n\n")
-    print(f"Result saved to {res_score_path}")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('-i', '--input', type=Path, required=True)
+    parser.add_argument('-o', '--output', type=Path, help='Default: <input_stem>_light.jsonl; strips trailing _pre')
+    parser.add_argument('--batch-size', type=int, default=64)
+    parser.add_argument('--device', default='cpu', help='VarCLR device, e.g. cpu or cuda:0')
+    parser.add_argument('--varclr-cache', type=Path, default=HERE/'saved')
+    parser.add_argument('--varclr-model-path', type=Path, help='Local VarCLR-CodeBERT checkpoint directory')
+    args = parser.parse_args()
+    if args.batch_size < 1:
+        parser.error('--batch-size must be positive')
+    if args.output is None:
+        stem = args.input.stem.removesuffix('_pre')
+        args.output = args.input.with_name(stem+'_light.jsonl')
+    if args.input.resolve() == args.output.resolve():
+        parser.error("Input and output must differ")
+    if args.output.exists():
+        parser.error(f"Output already exists: {args.output}")
+    from utils import func_name_preprocessing, sp
+    if sp is None:
+        raise RuntimeError('SentencePiece and eval/segmentation_model/segmentation.model are required')
+    clusters = json.loads((HERE/'CodeWordNet'/'word_cluster.json').read_text())
+    from varclr.models.encoders import BERT, Encoder
+    encoder = (BERT(str(args.varclr_model_path)) if args.varclr_model_path else
+               Encoder.from_pretrained('varclr-codebert', save_path=str(args.varclr_cache)))
+    encoder.to(args.device).eval()
+    evaluate_file(args.input, args.output, clusters, func_name_preprocessing,
+                  encoder, args.batch_size)
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('-i', '--input_file', type=str, required=True)
-    parser.add_argument('--log_dir', type=str, required=True, help='Log file directory')
-    parser.add_argument('--score_file', type=str, required=True, help='Score result file path')
-    args = parser.parse_args()
-    main(args)
+    main()

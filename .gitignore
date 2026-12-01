@@ -1,5 +1,15 @@
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.log
+logs/
+*.tmp
+
+# Experiment data are distributed separately through Google Drive.
+/RQs/res/
 
 .vscode/
 .idea/

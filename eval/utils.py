@@ -1,6 +1,4 @@
 import os
-import json
-import argparse
 try:
     import sentencepiece as spm
 except ImportError:
@@ -8,13 +6,12 @@ except ImportError:
 from nltk.stem.wordnet import WordNetLemmatizer
 from nltk.corpus import wordnet
 import nltk
-from typing import Dict, List, Tuple
 from pathlib import Path
 
 
-nltk.download('averaged_perceptron_tagger_eng', quiet=True)
-nltk.download('wordnet', quiet=True)
-nltk.download('omw-1.4', quiet=True)
+
+
+
 
 
 _DEFAULT_SEGMENTATION_MODEL = Path(__file__).resolve().parent / "segmentation_model" / "segmentation.model"
@@ -60,7 +57,8 @@ def func_name_segmentation(word):
     if sp is None:
         return [word]
     res = sp.encode_as_pieces(word)
-    res[0] = res[0][1:]
+    if res:
+        res[0] = res[0][1:]
     return res
 
 
@@ -124,6 +122,6 @@ def func_name_preprocessing(func_name):
 
     if len(final_words) == 0:
         return None
-    
+
     resulting_name = ' '.join(final_words)
     return resulting_name.lower()
