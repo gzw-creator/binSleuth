@@ -1,6 +1,6 @@
 # RQ4: General-model comparison (Fig. 3)
 
-Data: [Google Drive](RQ4_GOOGLE_DRIVE_URL) (link to be added), folder `/res/RQ4/`.
+Data: [Google Drive](https://drive.google.com/drive/folders/1k4lH2BTytur1PrcXvz_zgcW2Q7zOFkID?usp=drive_link), folder `/res/RQ4/`.
 
 Download that folder into local `RQs/res/RQ4/`, placing the scored JSONL files directly in that directory. Run from the repository root:
 

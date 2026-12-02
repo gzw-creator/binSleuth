@@ -1,6 +1,6 @@
 # Preliminary study (Table 2)
 
-Data: [Google Drive](PRELIMINARY_LAB_GOOGLE_DRIVE_URL) (link to be added), folder `/res/preliminary_lab/`.
+Data: [Google Drive](https://drive.google.com/drive/folders/1k4lH2BTytur1PrcXvz_zgcW2Q7zOFkID?usp=drive_link), folder `/res/preliminary_lab/`.
 
 Download that folder into local `RQs/res/preliminary_lab/`, including `prediction_light.jsonl`. Run from the repository root:
 

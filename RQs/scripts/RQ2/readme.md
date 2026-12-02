@@ -33,7 +33,7 @@ All files preserve the six source fields, labels, multiplicity, and sample order
 
 ## Inference and Table 4
 
-Download scored results from [Google Drive](RQ2_GOOGLE_DRIVE_URL) (link to be added), cloud folder `/res/RQ2/`, into local `RQs/res/RQ2/`, preserving the directory structure. The default result input is `RQs/res/RQ2/table4/`, resolved independently of the working directory.
+Download scored results from [Google Drive](https://drive.google.com/drive/folders/1k4lH2BTytur1PrcXvz_zgcW2Q7zOFkID?usp=drive_link), cloud folder `/res/RQ2/`, into local `RQs/res/RQ2/`, preserving the directory structure. The default result input is `RQs/res/RQ2/table4/`, resolved independently of the working directory.
 
 Use [the shared inference script](../../../infer/binsleuth_infer/infer.py) with the fine-tuned Qwen recovery model, the same tokenizer/template, and `--max_input_len 2048`. Add `--truncate_input` for `normalctx` and `ctxzip_wo_sc`.
 

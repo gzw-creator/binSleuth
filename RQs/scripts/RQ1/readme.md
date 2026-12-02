@@ -27,7 +27,7 @@ Use `train/sft.yaml` for training and `infer/binsleuth_infer/infer.py` for infer
 
 ## Generate tables
 
-Data: [Google Drive](RQ1_GOOGLE_DRIVE_URL) (link to be added), folder `/res/RQ1/`.
+Data: [Google Drive](https://drive.google.com/drive/folders/1k4lH2BTytur1PrcXvz_zgcW2Q7zOFkID?usp=drive_link), folder `/res/RQ1/`.
 
 Download that folder into local `RQs/res/RQ1/`, preserving `table1/` and `table3/`. Run from the repository root:
 

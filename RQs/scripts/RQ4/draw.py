@@ -75,7 +75,9 @@ def load_results_from_dir(input_dir):
                     if not isinstance(arch, str) or not arch:
                         raise ValueError("arch must be a nonempty string")
                     values = {field: float(row[field]) for field in
-                              ("tp", "fp", "fn", "rouge_l", "varclr")}
+                              ("tp", "fp", "fn", "varclr")}
+                    rouge_key = "rouge-l" if "rouge-l" in row else "rouge_l"
+                    values["rouge-l"] = float(row[rouge_key])
                     if row["bleu"] is not None:
                         values["bleu"] = float(row["bleu"])
                     if not all(math.isfinite(value) for value in values.values()):
@@ -105,7 +107,7 @@ def _finalize_stats(stats):
         out[arch] = {
             "F1": 2 * totals["tp"] / denominator if denominator else 0.0,
             "BLEU": totals["bleu"] / totals["bleu_count"] if totals["bleu_count"] else np.nan,
-            "ROUGE-L": totals["rouge_l"] / totals["count"],
+            "ROUGE-L": totals["rouge-l"] / totals["count"],
             "VarCLR": totals["varclr"] / totals["count"],
         }
     return out

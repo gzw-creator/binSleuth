@@ -4,7 +4,9 @@
 
 BinSleuth predicts function names from decompiled binaries using compressed caller/callee context and a fine-tuned recovery model. This repository provides data construction, context compression, LoRA training configuration, inference, evaluation, and experiment reproduction scripts.
 
-[General-model comparison (Fig. 3)](RQs/scripts/RQ4/general_llm_mult_arch.pdf)
+![General-model comparison (Fig. 3)](RQs/scripts/RQ4/general_llm_mult_arch.png)
+
+[Download Fig. 3 (PDF)](RQs/scripts/RQ4/general_llm_mult_arch.pdf)
 
 ## Repository Structure
 
@@ -92,7 +94,7 @@ Light results exclude code and instructions, retaining TP/FP/FN, BLEU, ROUGE-L, 
 
 ## Reproduce Experiments
 
-Results are distributed separately through Google Drive. Download cloud `/res/` into local `RQs/res/`, preserving its subdirectories. The experiment READMEs contain data-link placeholders to be completed with the release URLs.
+Experiment results are available on [Google Drive](https://drive.google.com/drive/folders/1k4lH2BTytur1PrcXvz_zgcW2Q7zOFkID?usp=drive_link). Download cloud `/res/` into local `RQs/res/`, preserving its subdirectories. See the experiment READMEs for the required files and reproduction commands.
 
 | Experiment | Instructions | Default local result input |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 ## Reproduce Tables 5 and 8
 
-Data: [Google Drive](RQ3_GOOGLE_DRIVE_URL) (link to be added), cloud folder `/res/RQ3/`. Experiment data under `RQs/res/` are distributed separately through Google Drive.
+Data: [Google Drive](https://drive.google.com/drive/folders/1k4lH2BTytur1PrcXvz_zgcW2Q7zOFkID?usp=drive_link), cloud folder `/res/RQ3/`. Experiment data under `RQs/res/` are distributed separately through Google Drive.
 
 Download `/res/RQ3/` into local `RQs/res/RQ3/`, preserving the method directories `BLens/`, `Binsleuth/`, `hext5/`, `symgen-O/`, and `symgen-R/`. Each directory directly contains `k1_prediction_light.jsonl` through `k5_prediction_light.jsonl`.
 
